@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="StepSub" width="1280" height="360" titletext="New Form">
+    <Layouts>
+      <Layout height="360" mobileorientation="landscape" width="1280" stepcount="2">
+        <Static id="sta_sub_image1" taborder="0" text="1번 이미지" top="0" width="60%" right="0" height="360" border="3px solid pink"/>
+        <Static id="sta_sub_image2" taborder="1" text="2번 이미지" top="0" width="60%" positionstep="1" right="0" height="360" border="3px solid lightblue"/>
+        <TextArea id="textArea_sub1" taborder="2" left="3%" height="58%" width="34%" background="white" top="12%"/>
+        <Button id="btn_sub1" taborder="3" text="구매하러 가기" top="75%" width="180" height="50" right="63%" background="magenta"/>
+        <TextArea id="textArea_sub2" taborder="4" left="3%" top="12%" width="34%" height="58%" positionstep="1"/>
+        <Button id="btn_sub2" taborder="5" text="구매하러 가기" top="75%" width="180" height="50" positionstep="1" right="63%" background="magenta"/>
+      </Layout>
+    </Layouts>
+  </Form>
+</FDL>

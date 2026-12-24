@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_Review" width="800" height="300" titletext="리뷰작성" onload="Temp_Review_onload">
+    <Layouts>
+      <Layout height="300" mobileorientation="landscape" width="800">
+        <TextArea id="textArea" taborder="0" left="20" top="20" width="760" height="200" maxlength="50"/>
+        <Button id="btn_save" taborder="1" text="저장" top="240" height="40" cssclass="btn_mymy" right="20" width="117" onclick="btn_save_onclick"/>
+        <Static id="Static00" taborder="2" text="50자 이내로 입력하세요" top="170" width="132" height="40" right="25" verticalAlign="bottom"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	리뷰작성
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_Review.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/18
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/18		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Temp_Review_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	//공통함수 불러오기
+	this.gfnFormOnLoad(this);
+	
+	this.dsReview.setColumn(0, "PURCHASE_NO", this.fv_objApp.av_purchaseNO);
+	this.dsReview.setColumn(0, "PRODUCT_NO", this.fv_objApp.av_productNo);
+	this.dsReview.setColumn(0, "PRODUCT_NAME", this.fv_objApp.av_productName);
+	this.dsReview.setColumn(0, "PRODUCT_BRAND", this.fv_objApp.av_brand);
+	this.dsReview.setColumn(0, "USER_ID", this.fv_objApp.av_id);
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "saveReview":
+				this.gfnAlert("msg.save");
+				this.close();
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 저장
+this.btn_save_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.dsReview.setColumn(0, "REVIEW", this.textArea.value);
+	
+	var strSvcUrl = "edu/saveReview.do"
+	var inData = "dsReview=dsReview"
+	var outData = ""
+	var strArg = ""
+
+	this.gfnTransaction("saveReview", strSvcUrl, inData, outData, strArg, "fn_callback", false);
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsReview">
+        <ColumnInfo>
+          <Column id="PURCHASE_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="REVIEW" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

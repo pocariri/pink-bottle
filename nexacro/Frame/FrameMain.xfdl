@@ -1,0 +1,687 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FrameMain" width="1920" height="2530" titletext="New Form" onload="FrameMain_onload" onsize="FrameMain_onsize">
+    <Layouts>
+      <Layout height="2530" mobileorientation="landscape" width="1920" stepcount="0">
+        <Div id="div_main_top" taborder="0" left="280" top="40" height="60" width="1480">
+          <Layouts>
+            <Layout>
+              <Edit id="edit_main_search" taborder="0" top="5" width="600" height="50" onchanged="div_main_top_edit_main_search_onchanged" border="0px, 0px, 1px solid black" right="500" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Button id="btn_main_search" taborder="1" left="edit_main_search:-50" top="5" width="50" height="50" onclick="div_main_top_btn_main_search_onclick" text="" cssclass="btn_search" hotkey="RETURN"/>
+              <Button id="btn_cart" taborder="3" text="Button00" top="5" width="50" height="50" cssclass="btn_shoppingCart" right="5" onclick="div_main_top_btn_cart_onclick"/>
+              <Button id="btn_myPage" taborder="2" top="5" width="50" height="50" right="btn_cart:5" cssclass="btn_myPage" onclick="div_main_top_btn_myPage_onclick"/>
+              <Button id="btn_wish" taborder="4" top="7" height="50" cssclass="btn_wishlist" right="btn_myPage:5" width="50" onclick="div_main_top_btn_wish_onclick" text=""/>
+              <Button id="btn_admin" taborder="5" top="5" height="50" right="btn_wish:5" width="50" cssclass="btn_admin" visible="false" onclick="div_main_top_btn_admin_onclick"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="div_main_category" taborder="2" left="280" top="100" text="" height="60" width="1480" border="0px solid" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;">
+          <Layouts>
+            <Layout>
+              <Button id="btn_tea" taborder="2" text="차" top="10" width="22" height="40" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" right="931" cssclass="btn_category_menu" onclick="div_main_category_btn_onclick"/>
+              <Button id="btn_coffee" taborder="1" text="커피" top="10" width="42" height="40" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" right="btn_tea:70" cssclass="btn_category_menu" onclick="div_main_category_btn_onclick"/>
+              <Button id="btn_brand" taborder="0" text="브랜드" top="10" width="62" height="40" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" right="btn_coffee:70" cssclass="btn_category_menu"/>
+              <Button id="btn_drink" taborder="3" text="음료" top="10" width="42" height="40" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" right="819" cssclass="btn_category_menu" onclick="div_main_category_btn_onclick"/>
+              <Button id="btn_grinder" taborder="4" text="그라인더" top="10" width="82" height="40" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" right="667" cssclass="btn_category_menu" onclick="div_main_category_btn_onclick"/>
+              <Button id="btn_machine" taborder="5" text="커피머신" top="10" height="40" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" right="515" width="82" cssclass="btn_category_menu" onclick="div_main_category_btn_onclick"/>
+              <Button id="btn_etc" taborder="6" text="기타" top="10" width="42" height="40" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" right="403" cssclass="btn_category_menu" onclick="div_main_category_btn_onclick"/>
+              <Button id="btn_login" taborder="7" text="로그인" top="5" width="48" height="50" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" onclick="div_main_category_btn_login_onclick" cssclass="btn_category_menu" right="15"/>
+              <Button id="btn_logout" taborder="8" text="로그아웃" top="5" width="64" height="50" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" onclick="div_main_category_btn_logout_onclick" cssclass="btn_category_menu" right="15"/>
+              <Static id="sta_name" taborder="9" top="5" height="50" right="btn_logout:15" width="65" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="hotpink"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="div_main_step" taborder="3" left="0" top="div_main_category:0" url="Frame::StepSub2.xfdl" text="" height="390" right="0"/>
+        <Div id="div_middle" taborder="5" left="160" top="div_main_step:60" height="1240" text="" width="1600">
+          <Layouts>
+            <Layout/>
+          </Layouts>
+        </Div>
+        <Div id="divPage" taborder="7" left="160" top="div_middle:60" height="30" background="gray" url="Cmm::CmmPaging.xfdl" text="" width="1600"/>
+        <Div id="div_main_bottom" taborder="1" left="0" text="" height="600" background="#1f140e" top="divPage:0" right="0">
+          <Layouts>
+            <Layout>
+              <Static id="Static00" taborder="0" text="Pink&#13;&#10;Bottle" left="160" top="100" width="151" height="150" font="italic 36px/normal &quot;Arial&quot;" color="white" textAlign="center"/>
+              <Static id="Static01" taborder="1" top="100" width="96" height="50" right="160" color="white" font="bold 24px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="right" text="고객문의"/>
+              <Static id="Static02" taborder="2" text="1600-1600" top="Static01:0" width="278" height="52" right="160" font="bold 45px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white" textAlign="right"/>
+              <Static id="Static03" taborder="3" text="AM 9:00 ~ PM 6:00 토, 일, 공휴일 휴무&#13;&#10;금요일 AM 10:00 ~ PM 4:00&#13;&#10;점심시간 PM 12:00 ~ PM 12:00" top="Static02:15" width="419" height="100" font="22px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="gray" textAlign="right" right="160"/>
+              <Static id="Static04" taborder="4" left="Static00:100" top="90" font="50px/normal &quot;바탕&quot;" color="gray" text="변하지 않는 기업이 되겠습니다." height="58" right="Static03:0"/>
+              <Static id="Static05" taborder="5" text="언제나 한결같은 모습으로 여러분 곁에 있겠습니다." left="Static00:100" top="Static04:15" width="827" height="42" font="30px/normal &quot;바탕&quot;" color="gray"/>
+              <Static id="Static06" taborder="6" text="(주)커피   |   대표 : 서승혁&#13;&#10;본사 : 서울특별시 강남구 봉은사로 617 3층&#13;&#10;물류센터 : 서울특별시 강남구 봉은사로 617 지하1층&#13;&#10;통신판매업신고번호 : 2025-서울강남-01617&#13;&#10;사업자등록번호 : 111-45-87815&#13;&#10;이메일 : admin@coffee.co.kr&#13;&#10;팩스 : 02-1600-1600&#13;&#10;Copyright@2025-2025 COFFEE Corp. ALL RIGHTS RESERVED" left="Static00:100" top="Static05:25" width="740" height="250" font="22px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="gray"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Static id="Static00" taborder="4" text="커피에 오신 걸 환영합니다." left="0" top="0" height="40" right="0" onclick="Static00_onclick" textAlign="center" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white" background="#f57b88"/>
+        <Div id="div_main_product" taborder="6" top="610" height="1240" width="1600" text="" left="160">
+          <Layouts>
+            <Layout/>
+          </Layouts>
+        </Div>
+        <ImageViewer id="imageViewer_logo" taborder="8" top="Static00:5" height="110" image="url('theme::NEDU/images/finallogo.png')" stretch="fit" right="div_main_top:5" width="110" onclick="imageViewer_logo_onclick" border="0px none"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	홈 화면
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FrameMain.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/01/23
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/01/23		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+this.fvSearch = "";
+this.fvRecords=0; 			//목록갯수
+this.fvPage=0;	 			//페이지번호
+this.fvRecordsOffset=0;		//시작rownum
+this.fvTotalCount=0;		//전체데이터갯수
+this.fvPageCount=0; 		//실제표출페이지갯수
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.FrameMain_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	this.gfnFormOnLoad(this);
+	
+	// 로그인 / 로그아웃 버튼 set_visible
+	if(this.fv_objApp.gdsMember.getRowCount() == 0)
+	{
+		this.div_main_category.form.btn_logout.set_visible(false);
+		this.div_main_category.form.btn_login.set_visible(true);
+		this.div_main_category.form.sta_name.set_visible(false);
+	} else if(this.fv_objApp.gdsMember.getColumn(0, "USER_TYPE") == "c")
+	{
+		this.div_main_category.form.btn_login.set_visible(false);
+		this.div_main_category.form.btn_logout.set_visible(true);
+		this.div_main_category.form.sta_name.set_visible(true);
+		this.div_main_category.form.sta_name.set_text(this.fv_objApp.gdsMember.getColumn(0, "USER_NAME") + "님");
+	} else if(this.fv_objApp.gdsMember.getColumn(0, "USER_TYPE") == "a")
+	{
+		this.div_main_category.form.btn_login.set_visible(false);
+		this.div_main_category.form.btn_logout.set_visible(true);
+		this.div_main_category.form.sta_name.set_visible(true);
+		this.div_main_category.form.sta_name.set_text("관리자님");
+		this.div_main_top.form.btn_admin.set_visible(true);
+	}
+
+	// 페이징
+	this.fnPageInit();
+	this.resetScroll();
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fnCallback = function(svcID,errorCode,errorMsg)
+{
+	if(errorCode < 0)
+	{
+		trace("서버응답오류: " + errorMsg);
+	} else {
+		switch(svcID)
+		{
+		case "svcSelect":
+			this.fn_create_product();
+			this.fnPagingSetting(); 			//make paging
+			this.divPage.set_background("");
+			break;
+		case "getAllProduct":
+			break;
+		case "getSearchProduct":
+			
+			break;
+		}
+	}
+};
+
+// @description 페이징콜백 페이징화면에서 눌린페이지 넘겨줌
+this.fnPagingCallback = function(nPage, nRecordsOffset)
+{
+	this.fvPage = nPage; 				
+	this.fvRecordsOffset = nRecordsOffset;
+	this.fnSearch(); //조회함수호출
+};
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+// @description 최초조회시, 전역변수 초기화
+ this.fnPageInit = function()
+ {
+	this.fvRecords=15; 								 //목록갯수
+	this.fvPage=0;	 								 //페이지번호
+	this.fvRecordsOffset=0;							 //시작rownum
+	this.fvPageCount = 10;							 //실제표출페이지갯수
+	
+	this.fnSearch();    
+ };
+
+// @description 페이징만들기
+this.fnPagingSetting = function()
+{ 
+	this.fvTotalCount = nexacro.toNumber(this.dsPagingInfo.getColumn("totalCount")); //전체로우갯수
+	//create page
+	this.divPage.form.fnCreatePage("fnPagingCallback",
+									this.fvTotalCount,
+									this.fvRecords,
+									this.fvPage,
+									this.fvPageCount);	
+};
+
+//상품 정보 동적 생성
+this.fn_create_product = function()
+{
+	if(this.isValidObject(this.div_main_product))
+	{
+		var objDivMain = this.removeChild("div_main_product"); 
+		objDivMain.destroy(); 
+		objDivMain = null;
+
+		var objDivMain = new Div();  //내가 만들려고하는 오브젝트, 그리드를 만들고싶으면 new grid(); 콤보도 마찬가지로 표현.. 
+		objDivMain.init("div_main_product", 160, 610, 1600, 1240); // 컴포넌트에 대한 초기값, (아이디, left, top, width, height) 
+		this.addChild("div_main_product", objDivMain); // 생성했는데 화면에다가 붙여주는 것
+		objDivMain.show();  // 화면에보여줄려고 하는 메소드 show 
+	}
+	
+	var xPos = 0;  //left 
+	var yPos = 0;  //top 
+ 	
+	for(var i = 0; i < this.fv_objApp.gdsProduct.getRowCount(); i++)
+	{	
+		if (((i)%5) == 0)
+		{
+			if(i == 0) yPos = 0;
+			else yPos = yPos+430;
+			
+			xPos = 0;	
+ 		}else {	
+			xPos = xPos + 330;
+		}
+
+		var objDiv = "objDiv" + i;
+		objDiv = new Div();  //내가 만들려고하는 오브젝트, 그리드를 만들고싶으면 new grid(); 콤보도 마찬가지로 표현.. 
+		objDiv.init("div" + i, xPos, yPos, 280, 380); // 컴포넌트에 대한 초기값, (아이디, left, top, width, height) 
+		this.div_main_product.form.addChild("div" + i, objDiv); // 생성했는데 화면에다가 붙여주는 것
+		//objDiv.set_border("1px solid pink");  // 배경색깔 
+		objDiv.show();  // 화면에보여줄려고 하는 메소드 show 
+		
+		var objDivTmp = "div"+i;
+		objDivTmp = this.div_main_product.form.components[objDivTmp];
+		
+		var objImageViewer0 = new ImageViewer();   
+		objImageViewer0.init("ima0", 0, 0, 280, 280); 
+		objDivTmp.form.addChild("ima0", objImageViewer0);
+		
+		
+		// 이미지 불러오기
+		var sImg = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_TITLE");
+		var sImageUrl = "";
+		if(!this.gfnIsNull(sImg)){
+			var serverUrl  = this.gfnGetServerUrl();	
+			var sImageUrl  = serverUrl + "upload_file/Coffee/productImage/image/"	
+			sImageUrl += sImg;	
+		}		
+		objImageViewer0.set_image(sImageUrl);
+		
+		
+		
+		
+		objImageViewer0.PRODUCT_NO = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NO"); // 이미지뷰어에 class_no값 넣어주기
+		objImageViewer0.PRODUCT_NAME = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NAME");
+		objImageViewer0.set_stretch("fit");
+		objImageViewer0.set_borderRadius("10px");
+		//objImageViewer0.set_text( this.dsClass.getColumn(i, "class_no"));
+		//objImageViewer0.set_border("1px solid gray");
+		objImageViewer0.show();
+		objDivTmp.form.ima0.addEventHandler("onclick", this.fnProduct, this);
+		
+		var objStatic0 = new Static();
+		var sText = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NAME");
+		objStatic0.init("sta0", 0, 280, 280, 55);
+		objDivTmp.form.addChild("sta0", objStatic0);
+		objStatic0.set_text(sText);
+		objStatic0.set_font("20px Arial");
+		objStatic0.set_wordWrap("char");
+		objStatic0.PRODUCT_NO = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NO");
+		objStatic0.PRODUCT_NAME = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NAME");
+		//objStatic0.set_background("pink");
+		objStatic0.show();
+		objDivTmp.form.sta0.addEventHandler("onclick", this.fnProduct, this);
+		
+		var objStatic1 = new Static();
+		var sPrice = parseInt(this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_FINALPRICE")).toLocaleString();
+		objStatic1.init("sta1", 50, 335, 230, 30);
+		objDivTmp.form.addChild("sta1", objStatic1);
+		objStatic1.set_text(sPrice + "원");
+		objStatic1.set_font("bold 24px Arial");
+		objStatic1.PRODUCT_NO = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NO");
+		objStatic1.PRODUCT_NAME = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NAME");
+		//objStatic1.set_background("lightgray");
+		objStatic1.set_textAlign("left");
+		objStatic1.show();
+		objDivTmp.form.sta1.addEventHandler("onclick", this.fnProduct, this);
+		
+		var objStatic2 = new Static();
+		
+		var sDiscount = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_DISCOUNT");
+		if(sDiscount < 10)
+		{
+			sDiscount = "  " + sDiscount;
+		}
+		objStatic2.init("sta2", 0, 335, 50, 30);
+		objDivTmp.form.addChild("sta2", objStatic2);
+		objStatic2.set_text(sDiscount + "%");
+		objStatic2.set_font("bold 24px Arial");
+		objStatic2.set_color("red");
+		objStatic2.PRODUCT_NO = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NO");
+		objStatic2.PRODUCT_NAME = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NAME");
+		objStatic2.set_textAlign("left");
+		objStatic2.set_padding("5px 0px 0px 0px");
+		objStatic2.show();
+		objDivTmp.form.sta1.addEventHandler("onclick", this.fnProduct, this);
+		
+		var objStatic3 = new Static();
+		var sOriginPrice = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_PRICE");
+		objStatic3.init("sta3", 0, 365, 280, 15);
+		objDivTmp.form.addChild("sta3", objStatic3);
+		objStatic3.set_text(sOriginPrice + "원");
+		objStatic3.set_color("gray");
+		objStatic3.set_textDecoration("line-through");
+		objStatic3.PRODUCT_NO = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NO");
+		objStatic3.PRODUCT_NAME = this.fv_objApp.gdsProduct.getColumn(i, "PRODUCT_NAME");
+		objStatic3.set_textAlign("left");
+		objStatic3.show();
+		objDivTmp.form.sta3.addEventHandler("onclick", this.fnProduct, this);
+	}
+}
+
+// 상품 상세페이지로 넘어가기
+this.fnProduct = function(obj, e)
+{
+	var objParam = {PRODUCT_NAME: obj.PRODUCT_NAME};
+	//this.CB = nexacro.getApplication().mainframe.VFrameSet00.workFrame;
+	//this.CB.objParam = objParam;
+	this.div_main_step.set_height(0);
+	this.vscrollbar.set_pos(0);						// 포커스를 맨 위로
+	this.div_middle.form.vscrollbar.set_pos(0); 	// 포커스를 맨 위로(set_url을 바꾸는 div)
+	this.div_middle.set_url("FrameDetail.xfdl");
+	this.div_main_product.set_height(0);
+	this.divPage.set_height(0);
+	this.div_middle.objParam = objParam;
+	this.div_middle.set_height(3673);
+	this.div_middle.form.resetScroll();
+	this.resetScroll();
+}
+
+// 페이지에 맞춰 상품정보 불러오기
+this.fnSearch = function()
+{
+	// 조회조건 설정
+	//데이터를 넘길 경우 데이터셋에 추가해서 넘기는 방식과
+	//아규먼트를 추가해서 넘기는 방식 모두 사용가능
+	this.dsSearch.clearData();
+	
+	var nRow = this.dsSearch.addRow();
+	this.dsSearch.setColumn(nRow, "records", this.fvRecords);
+	this.dsSearch.setColumn(nRow, "recordsOffset", this.fvRecordsOffset); 
+	
+ 	var strSvcId    = "svcSelect";
+	var strSvcUrl   = "edu/getProduct.do";
+	var inData      = "dsSearch=dsSearch";
+	var outData     = "gdsProduct=dsProduct dsPagingInfo=dsPagingInfo";
+	var strArg      = "";
+	var callBackFnc = "fnCallback";
+	var isAsync   	= true;
+	
+	this.gfnTransaction(strSvcId , 		// transaction을 구분하기 위한 svc id값
+						strSvcUrl , 	// trabsaction을 요청할 주소
+						inData , 		// 입력값으로 보낼 dataset id , a=b형태로 실제이름과 입력이름을 매칭
+						outData , 		// 처리결과값으로 받을 dataset id, a=b형태로 실제이름과 입력이름을 매칭
+						strArg, 		// 입력값으로 보낼 arguments, strFormData="20120607"
+						callBackFnc, 	// transaction의 결과를 받을 Function 이름
+						isAsync); 		// 비동기통신 여부 [생략가능]
+}
+
+// 검색결과 화면으로 넘어가기
+this.fnSearchPage = function()
+{
+	this.div_main_step.set_height(0);
+	this.div_main_product.set_height(0);
+	this.divPage.set_height(0);
+	
+	this.div_middle.set_url("");  
+	this.div_middle.set_url("Frame::FrameSearch.xfdl");
+}
+
+// 폼 사이즈 조절
+this.Form_Work_onsize = function(obj:nexacro.Form,e:nexacro.SizeEventInfo)
+{
+	obj.resetScroll();
+};
+
+this.fnMainPageOnLoad = function(height)
+{
+	this.div_middle.set_height(height);
+	this.div_middle.form.resetScroll();
+	this.resetScroll();
+}
+
+// 상품정보 카테고리별 가져오기
+this.fn_get_product = function()
+{
+	var strSvcId    = "getAllProduct";
+	var strSvcUrl   = "edu/getAllProduct.do";
+	var inData      = "dsSearch=dsSearch";
+	var outData     = "gdsFilter=dsFilter";
+	var strArg      = "";
+	var callBackFnc = "fnCallback";
+	
+	this.gfnTransaction(strSvcId, strSvcUrl, inData, outData, strArg, callBackFnc, false);
+}
+
+// 검색한 상품정보 가져오기
+this.fn_get_searchProduct = function()
+{
+	var strSvcId    = "getSearchProduct";
+	var strSvcUrl   = "edu/getSearchProduct.do";
+	var inData      = "dsSearch=dsSearch";
+	var outData     = "gdsFilter=dsFilter";
+	var strArg      = "";
+	var callBackFnc = "fnCallback";
+	
+	this.gfnTransaction(strSvcId, strSvcUrl, inData, outData, strArg, callBackFnc, false);
+}
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 홈 버튼
+this.imageViewer_logo_onclick = function(obj:nexacro.ImageViewer,e:nexacro.ClickEventInfo)
+{
+	this.Static00.set_height(40);
+	this.div_main_category.set_height(60);
+	this.div_main_step.set_height(390);
+	this.div_middle.set_height(1240);
+	this.div_middle.set_async(true);
+	this.div_middle.set_url("");
+	this.div_main_product.set_height(1240);
+	this.divPage.set_height(30);
+	this.div_main_top.form.edit_main_search.set_value("");
+	this.resetScroll();
+	this.FrameMain_onload();
+};
+
+// 검색 버튼
+this.div_main_top_btn_main_search_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.fv_objApp.av_search = "";
+	var sValue = this.div_main_top.form.edit_main_search.text;
+	this.fv_objApp.av_search = sValue;
+	this.dsSearch.clearData();
+	var nRow = this.dsSearch.addRow();
+	this.dsSearch.setColumn(nRow, "PRODUCT_SEARCH", sValue);
+	this.fn_get_searchProduct();
+	this.fnSearchPage();
+};
+
+// 로그인
+this.div_main_category_btn_login_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.div_main_step.set_height(0);
+	this.div_main_product.set_height(0);
+	this.divPage.set_height(0);
+	this.div_middle.set_async(false);
+	this.div_middle.set_url("Frame::FrameLogin.xfdl");
+};
+
+// 로그아웃
+this.div_main_category_btn_logout_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var sMsgId = "msg.real.logout";				//메세지ID
+	var arrArg = "";								//메세지취환될값 배열[생략가능]
+	var sPopId = sMsgId;							//메세지팝업ID[생략가능]	*해당화면에서 메시지 중복사용시 구분되는값을 넣어줘야함
+	var sMsgCallback = "fnMsgCallback";				//메세지콜백[생략가능] 		* confirm성 메시지를 사용 시 반드시 필요
+	
+	// 변경된 내역을 저장 하시겠습니까?
+	this.gfnAlert(sMsgId, arrArg, sPopId, sMsgCallback);	
+};
+
+// 찜 버튼
+this.div_main_top_btn_wish_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	if(this.fv_objApp.gdsMember.getRowCount() == 0)
+	{
+		this.div_main_category_btn_login_onclick();
+	} else{
+		this.div_main_step.set_height(0);
+		this.div_main_product.set_height(0);
+		this.divPage.set_height(0);
+		this.div_middle.set_async(false);
+		this.div_middle.set_url("Frame::FrameWish.xfdl");
+	}
+};
+
+ /**
+ * @description 메세지 콜백
+*/
+this.fnMsgCallback = function (strId, strVal)
+{
+	if(strId == "msg.real.logout"){
+		if(strVal)
+		{
+			this.imageViewer_logo_onclick();
+			this.fv_objApp.gdsMember.clearData();
+			this.div_main_top.form.btn_admin.set_visible(false);
+			this.div_main_category.form.btn_logout.set_visible(false);
+			this.div_main_category.form.btn_login.set_visible(true);
+			this.div_main_category.form.sta_name.set_text("");
+			//this.gfnAlert("msg.logout");
+		}
+	}
+};
+// 장바구니 버튼
+this.div_main_top_btn_cart_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	if(this.fv_objApp.gdsMember.getRowCount() == 0)
+	{
+		this.div_main_category_btn_login_onclick();
+	} else{
+		this.div_main_step.set_height(0);
+		this.div_main_product.set_height(0);
+		this.divPage.set_height(0);
+		this.div_middle.set_async(false);
+		this.div_middle.set_url("Frame::FrameShoppingCart.xfdl");
+	}
+};
+
+// 카테고리 버튼
+this.div_main_category_btn_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.dsSearch.clearData();
+	var nRow = this.dsSearch.addRow();
+	var nCategory = obj.text;
+	this.dsSearch.setColumn(nRow, "PRODUCT_CATEGORY", nCategory);
+	this.fn_get_product();
+	this.fv_objApp.av_category = nCategory;
+	this.fnSearchPage();
+}
+
+// 마이페이지
+this.div_main_top_btn_myPage_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	if(this.fv_objApp.gdsMember.getRowCount() == 1)
+	{
+		this.Static00.set_height(0);
+		this.div_main_step.set_height(0);
+		this.div_main_product.set_height(0);
+		this.divPage.set_height(0);
+		this.div_middle.set_async(false);
+		this.div_middle.set_url("Frame::Frame_myPage.xfdl");
+	} else
+	{
+		this.div_main_category_btn_login_onclick();
+	}
+};
+
+this.div_main_top_btn_admin_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+		this.Static00.set_height(0);
+		this.div_main_step.set_height(0);
+		this.div_main_product.set_height(0);
+		this.divPage.set_height(0);
+		this.div_middle.set_async(false);
+		this.div_middle.set_url("Frame::Frame_adminPage.xfdl");
+};
+
+// 탈퇴 로그아웃
+this.deleteMember = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.imageViewer_logo_onclick();
+	this.fv_objApp.gdsMember.clearData();
+	this.div_main_top.form.btn_admin.set_visible(false);
+	this.div_main_category.form.btn_logout.set_visible(false);
+	this.div_main_category.form.btn_login.set_visible(true);
+	this.div_main_category.form.sta_name.set_text("");
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsClass">
+        <ColumnInfo>
+          <Column id="fileimg" type="STRING" size="256"/>
+          <Column id="class_no" type="STRING" size="256"/>
+          <Column id="location_name" type="STRING" size="256"/>
+          <Column id="class_user_cnt" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row>
+            <Col id="fileimg">A</Col>
+            <Col id="class_no">1</Col>
+            <Col id="location_name">서울1</Col>
+            <Col id="class_user_cnt">10</Col>
+          </Row>
+          <Row>
+            <Col id="fileimg">B</Col>
+            <Col id="class_no">2</Col>
+            <Col id="location_name">서울1</Col>
+            <Col id="class_user_cnt">11</Col>
+          </Row>
+          <Row>
+            <Col id="fileimg">C</Col>
+            <Col id="class_no">3</Col>
+            <Col id="location_name">서울1</Col>
+            <Col id="class_user_cnt">12</Col>
+          </Row>
+          <Row>
+            <Col id="fileimg">D</Col>
+            <Col id="class_no">4</Col>
+            <Col id="location_name">서울1</Col>
+            <Col id="class_user_cnt">13</Col>
+          </Row>
+          <Row>
+            <Col id="fileimg">E</Col>
+            <Col id="class_no">5</Col>
+            <Col id="location_name">서울1</Col>
+            <Col id="class_user_cnt">14</Col>
+          </Row>
+          <Row>
+            <Col id="fileimg">F</Col>
+            <Col id="class_no">6</Col>
+            <Col id="location_name">서울1</Col>
+            <Col id="class_user_cnt">15</Col>
+          </Row>
+          <Row>
+            <Col id="fileimg">G</Col>
+            <Col id="class_no">7</Col>
+            <Col id="location_name">서울1</Col>
+            <Col id="class_user_cnt">17</Col>
+          </Row>
+          <Row>
+            <Col id="fileimg">H</Col>
+            <Col id="class_no">8</Col>
+            <Col id="location_name">서울1</Col>
+            <Col id="class_user_cnt">18</Col>
+          </Row>
+          <Row/>
+          <Row/>
+          <Row/>
+        </Rows>
+      </Dataset>
+      <Dataset id="dsProduct">
+        <ColumnInfo>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_TITLE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="PRODUCT_PRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DISCOUNT" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_STOCK" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="PRODUCT_IMAGE" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsSearch">
+        <ColumnInfo>
+          <Column id="records" type="INT" size="256"/>
+          <Column id="page" type="INT" size="256"/>
+          <Column id="recordsOffset" type="INT" size="256"/>
+          <Column id="pageCount" type="INT" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_SEARCH" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsPagingInfo">
+        <ColumnInfo>
+          <Column id="totalCount" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsFilter">
+        <ColumnInfo>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_TITLE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="PRODUCT_PRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DISCOUNT" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_STOCK" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsAllProduct">
+        <ColumnInfo>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_TITLE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="PRODUCT_PRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DISCOUNT" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_STOCK" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="PRODUCT_IMAGE" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

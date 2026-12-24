@@ -1,0 +1,330 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_MypageC" width="1360" height="740" titletext="New Form" onload="Temp_MypageC_onload">
+    <Layouts>
+      <Layout height="740" mobileorientation="landscape" width="1360">
+        <Grid id="grd_delivery" taborder="0" left="0" top="49" right="0" binddataset="dsPurchase" autofittype="col" height="260">
+          <Formats>
+            <Format id="default">
+              <Columns>
+                <Column size="600"/>
+                <Column size="120"/>
+                <Column size="60"/>
+                <Column size="120"/>
+                <Column size="120"/>
+                <Column size="100"/>
+              </Columns>
+              <Rows>
+                <Row size="50" band="head"/>
+                <Row size="48"/>
+              </Rows>
+              <Band id="head" color="#262626">
+                <Cell text="상품명" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="1" text="금액" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="2" text="수량" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="3" text="합계금액" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="4" text="브랜드" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="5" text="받는 분" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              </Band>
+              <Band id="body">
+                <Cell text="bind:PRODUCT_NAME" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="1" text="bind:PRODUCT_FINALPRICE" textAlign="right" displaytype="number" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="2" text="bind:PRODUCT_NUMBER" textAlign="center" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="3" text="bind:PRODUCT_TOTALPRICE" textAlign="right" displaytype="number" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="4" text="bind:PRODUCT_BRAND" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center"/>
+                <Cell col="5" text="bind:CUSTOMER_NAME" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center"/>
+              </Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Button id="btn_good" taborder="5" text="구매확정" top="329" width="120" height="40" cssclass="btn_mymy" right="0" onclick="btn_good_onclick"/>
+        <Button id="btn_delivery" taborder="1" text="배송조회" top="329" width="120" height="40" right="btn_good:10" cssclass="btn_goMain" onclick="btn_delivery_onclick"/>
+        <Grid id="grd_purchase" taborder="2" left="0" top="420" right="0" binddataset="dsAllPurchase" autofittype="col" height="260" oncellclick="grd_purchase_oncellclick">
+          <Formats>
+            <Format id="default">
+              <Columns>
+                <Column size="600"/>
+                <Column size="120"/>
+                <Column size="60"/>
+                <Column size="120"/>
+                <Column size="120"/>
+                <Column size="120"/>
+              </Columns>
+              <Rows>
+                <Row size="48" band="head"/>
+                <Row size="48"/>
+              </Rows>
+              <Band id="head">
+                <Cell text="상품명" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="1" text="금액" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="2" text="수량" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="3" text="합계금액" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="4" text="브랜드" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="5" text="받는 분" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              </Band>
+              <Band id="body">
+                <Cell text="bind:PRODUCT_NAME" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="1" text="bind:PRODUCT_FINALPRICE" displaytype="number" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="2" text="bind:PRODUCT_NUMBER" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="3" text="bind:PRODUCT_TOTALPRICE" displaytype="number" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="4" text="bind:PRODUCT_BRAND" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="5" text="bind:CUSTOMER_NAME" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              </Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Static id="Static00" taborder="3" text="진행중인 주문" left="10" top="0" width="89" height="49" font="bold 14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center" verticalAlign="middle"/>
+        <Static id="Static00_00" taborder="4" text="완료된 주문" left="10" top="380" width="75" height="40" font="bold 14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center"/>
+        <Button id="btn_review" taborder="6" text="리뷰작성" top="700" width="120" height="40" cssclass="btn_mymy" right="0" onclick="btn_review_onclick"/>
+        <Button id="btn_cancel" taborder="7" text="구매취소" top="329" width="120" height="40" right="btn_delivery:10" cssclass="btn_goMain" onclick="btn_cancel_onclick"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	주문/배송내역
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_MypageC.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/17
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/17		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Temp_MypageC_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	//공통함수 불러오기
+	this.gfnFormOnLoad(this);
+	
+	this.dsId.setColumn(0, "USER_ID", this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+	
+	this.transaction("getMyPurchase",
+					 "SvcUrl::edu/getMyPurchase.do",
+					 "dsId=dsId",
+					 "dsPurchase=dsPurchase",
+					 "",
+					 "fn_callback")
+					 
+	this.transaction("getAllPurchase",
+					 "SvcUrl::edu/getAllPurchase.do",
+					 "dsId=dsId",
+					 "dsAllPurchase=dsAllPurchase",
+					 "",
+					 "fn_callback")
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "getMyPurchase":
+				break;
+			case "cancelPurchase":
+				this.Temp_MypageC_onload();
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 배송조회
+this.btn_delivery_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	if(this.dsPurchase.getRowCount() != 0)
+	{
+		var CF = new ChildFrame();
+		var strName = "chf";
+		var nLeft = 0;
+		var nTop = 0;
+		var nWidth = 400;
+		var nHeight = 400;
+		var nRight = null;
+		var nBottom = null;
+		var strUrl = "Temp::Temp_PopupPurchase.xfdl";
+		
+		var nRow = this.dsPurchase.rowposition
+		this.fv_objApp.av_purchaseNO = this.dsPurchase.getColumn(nRow, "PURCHASE_NO");
+	
+		CF.init(strName, nLeft, nTop, nWidth, nHeight, nRight, nBottom, strUrl);
+		CF.set_openalign("center middle");
+		CF.set_titlebarheight("40px");
+		CF.showModal();	
+	}
+	
+	
+};
+
+// 구매확정
+this.btn_good_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.dsPurchase.setColumn(this.dsPurchase.rowposition, "PURCHASE_END", 'y');
+	
+	var strSvcUrl = "edu/purchaseComplete.do"
+	var inData = "dsPurchase=dsPurchase:U"
+	var outData = ""
+	var strArg = ""
+
+	this.gfnTransaction("purchaseComplete", strSvcUrl, inData, outData, strArg, "fn_callback", false);
+	
+	this.transaction("getMyPurchase",
+					 "SvcUrl::edu/getMyPurchase.do",
+					 "dsId=dsId",
+					 "dsPurchase=dsPurchase",
+					 "",
+					 "fn_callback")
+					 
+	this.transaction("getAllPurchase",
+					 "SvcUrl::edu/getAllPurchase.do",
+					 "dsId=dsId",
+					 "dsAllPurchase=dsAllPurchase",
+					 "",
+					 "fn_callback")
+};
+
+// 리뷰작성
+this.btn_review_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	if(this.dsAllPurchase.getRowCount() != 0)
+	{
+		var CF = new ChildFrame();
+		var strName = "chf";
+		var nLeft = 0;
+		var nTop = 0;
+		var nWidth = 800;
+		var nHeight = 300;
+		var nRight = null;
+		var nBottom = null;
+		var strUrl = "Temp::Temp_Review.xfdl";
+		
+		var nRow = this.dsAllPurchase.rowposition;
+		this.fv_objApp.av_purchaseNO = this.dsAllPurchase.getColumn(nRow, "PURCHASE_NO");
+		this.fv_objApp.av_productNo = this.dsAllPurchase.getColumn(nRow, "PRODUCT_NO");
+		this.fv_objApp.av_productName = this.dsAllPurchase.getColumn(nRow, "PRODUCT_NAME");
+		this.fv_objApp.av_brand = this.dsAllPurchase.getColumn(nRow, "PRODUCT_BRAND");
+		this.fv_objApp.av_id = this.dsAllPurchase.getColumn(nRow, "USER_ID");
+		
+		
+		CF.init(strName, nLeft, nTop, nWidth, nHeight, nRight, nBottom, strUrl);
+		CF.set_openalign("center middle");
+		CF.set_titlebarheight("40px");
+		CF.showModal();	
+	}
+};
+
+// 구매취소
+this.btn_cancel_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var nRow = this.dsPurchase.rowposition;
+	this.dsPurchaseNo.setColumn(0, "PURCHASE_NO", this.dsPurchase.getColumn(nRow, "PURCHASE_NO"));
+	
+	if(this.dsPurchase.getColumn(nRow, "PURCHASE_COMPLETE") == 'y')
+	{
+		this.gfnAlert("msg.not.cancel");
+	} else
+	{
+		var result = this.confirm("정말 취소하시겠습니까?", this, "question");
+	
+		if(result)
+		{
+			this.transaction("cancelPurchase",
+							 "SvcUrl::edu/cancelPurchase.do",
+							 "dsPurchaseNo=dsPurchaseNo",
+							 "",
+							 "",
+							 "fn_callback")
+		}
+	}
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsPurchase">
+        <ColumnInfo>
+          <Column id="PURCHASE_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_NUMBER" type="STRING" size="256"/>
+          <Column id="PRODUCT_TOTALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="CUSTOMER_NAME" type="STRING" size="256"/>
+          <Column id="CUSTOMER_POST" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ADDR" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ADDRDETAIL" type="STRING" size="256"/>
+          <Column id="CUSTOMER_PHONE" type="STRING" size="256"/>
+          <Column id="CUSTOMER_MESSAGE" type="STRING" size="256"/>
+          <Column id="PURCHASE_COMPLETE" type="STRING" size="256"/>
+          <Column id="PURCHASE_END" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsId">
+        <ColumnInfo>
+          <Column id="USER_ID" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+      <Dataset id="dsAllPurchase">
+        <ColumnInfo>
+          <Column id="PURCHASE_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_NUMBER" type="STRING" size="256"/>
+          <Column id="PRODUCT_TOTALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="CUSTOMER_NAME" type="STRING" size="256"/>
+          <Column id="CUSTOMER_POST" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ADDR" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ADDRDETAIL" type="STRING" size="256"/>
+          <Column id="CUSTOMER_PHONE" type="STRING" size="256"/>
+          <Column id="CUSTOMER_MESSAGE" type="STRING" size="256"/>
+          <Column id="PURCHASE_COMPLETE" type="STRING" size="256"/>
+          <Column id="PURCHASE_END" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsPurchaseNo">
+        <ColumnInfo>
+          <Column id="PURCHASE_NO" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

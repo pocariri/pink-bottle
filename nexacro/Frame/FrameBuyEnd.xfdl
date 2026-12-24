@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FrameBuyEnd" width="1600" height="840" titletext="New Form" onload="FrameBuyEnd_onload">
+    <Layouts>
+      <Layout height="840" mobileorientation="landscape" width="1600">
+        <Static id="Static00" taborder="0" text="주문완료" left="650" top="0" width="300" height="50" font="bold 40px/normal &quot;맑은 고딕&quot;" textAlign="center"/>
+        <Static id="Static02" taborder="1" text="01. 장바구니" top="120" height="80" cssclass="sta_cart" right="1050" width="230"/>
+        <Static id="Static01" taborder="2" text="02. 주문서 작성/결제" left="650" top="120" width="300" height="80" cssclass="sta_cart"/>
+        <Static id="Static03" taborder="3" text="03. 주문완료" left="1050" top="120" width="230" height="80" cssclass="sta_middle"/>
+        <ImageViewer id="ImageViewer00" taborder="4" left="615" top="Static01:60" width="370" height="370" image="url('theme://images/환영합니다2.jpg')" border="0px none"/>
+        <Static id="Static01_00" taborder="5" text="고객님의 주문이 완료되었습니다." left="700" top="ImageViewer00:13" width="200" textAlign="center" height="52"/>
+        <Static id="Static01_00_00" taborder="6" text="최대한 빠르게 배송해드릴게요." left="700" top="Static01_00:5" width="200" height="14" textAlign="center"/>
+        <Button id="btn_home" taborder="7" text="메인으로 가기" left="710" width="180" height="50" onclick="div_signUp_btn_home_onclick" cssclass="btn_goMain" top="Static01_00_00:31"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/** 
+*	구매 완료
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FrameBuyEnd.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/16
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/16		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.FrameBuyEnd_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	// 폼 크기 조절
+	var nHeight = this.getLayoutInfo(this.getCurrentLayoutID(), "height");
+	this.parent.parent.fnMainPageOnLoad(nHeight);
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 메인으로 가기
+this.div_signUp_btn_home_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.parent.parent.imageViewer_logo_onclick();
+};
+]]></Script>
+  </Form>
+</FDL>

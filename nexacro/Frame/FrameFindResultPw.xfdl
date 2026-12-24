@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FrameFindResultPw" width="640" height="330" titletext="New Form" onload="FrameLoginFindResultId_onload">
+    <Layouts>
+      <Layout height="330" mobileorientation="landscape" width="640">
+        <Div id="div_result" taborder="0" left="0" top="115" height="100" border="1px solid black" right="0">
+          <Layouts>
+            <Layout>
+              <Static id="sta_result" taborder="0" left="220" top="25" width="200" height="50" background="pink" border="1px solid black"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Static id="Static00" taborder="1" text="고객님의 정보와 일치하는 비밀번호입니다." left="196" top="65" width="248" height="50" textAlign="center"/>
+        <Button id="btn_main" taborder="2" text="메인으로 가기" left="160" top="225" width="150" height="35" onclick="btn_login_onclick" cssclass="btn_goMain"/>
+        <Button id="btn_login" taborder="3" text="로그인하기" left="330" top="225" width="150" height="35" onclick="btn_find_pw_onclick" cssclass="btn_goLogin"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	비밀번호 찾기 결과화면
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FrameFindResultPw.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/26
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/26		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.FrameLoginFindResultId_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	var password = this.div_result.form.sta_result.text;
+	password = "**" + password.substring(2);
+	this.div_result.form.sta_result.set_text(password);
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 로그인 하기
+this.btn_find_pw_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.parent.parent.parent.go("Frame::FrameLogin.xfdl");
+};
+
+// 메인으로 가기
+this.btn_login_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.fv_objApp.av_frameMain.form.imageViewer_logo_onclick();
+};
+
+
+]]></Script>
+    <Objects>
+      <Dataset id="dsMember">
+        <ColumnInfo>
+          <Column id="USER_NAME" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_PHONE" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+    <Bind>
+      <BindItem id="item0" compid="div_result.form.sta_result" propid="text" datasetid="dsPw" columnid="USER_PW"/>
+    </Bind>
+  </Form>
+</FDL>

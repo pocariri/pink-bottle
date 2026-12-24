@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_PopupPurchase" width="400" height="400" titletext="배송조회" onload="Temp_PopupPurchase_onload">
+    <Layouts>
+      <Layout height="400" mobileorientation="landscape" width="400">
+        <Static id="sta_bought" taborder="0" top="0" width="300" height="80" right="0" text="결제완료" font="14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+        <Static id="sta_propre" taborder="1" text="상품준비중" top="sta_bought:0" width="300" height="80" right="0" font="14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+        <Static id="sta_delpre" taborder="2" text="배송준비중" top="sta_propre:0" width="300" height="80" right="0" font="14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+        <Static id="sta_del" taborder="3" text="배송중" top="sta_delpre:0" width="300" height="80" right="0" font="14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+        <Static id="sta_delcom" taborder="4" text="배송완료" top="sta_del:0" width="300" height="80" right="0" font="14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+        <ImageViewer id="ImageViewer00" taborder="5" left="20" top="10" width="60" height="60" borderRadius="30px" image="url('theme::NEDU/images/결제완료.jpg')" stretch="none"/>
+        <ImageViewer id="ImageViewer00_00" taborder="6" left="20" top="90" width="60" height="60" borderRadius="30px" image="url('theme://images/상품준비중.jpg')"/>
+        <ImageViewer id="ImageViewer00_01" taborder="7" left="20" top="170" width="60" height="60" borderRadius="30px" image="url('theme://images/배송준비중.jpg')"/>
+        <ImageViewer id="ImageViewer00_02" taborder="8" left="20" top="250" width="60" height="60" borderRadius="30px" image="url('theme://images/배송중.jpg')"/>
+        <ImageViewer id="ImageViewer00_03" taborder="9" left="20" top="330" width="60" height="60" borderRadius="30px" image="url('theme://images/배송완료.jpg')"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	배송조회
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_PopupPurchase.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/18
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/18		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Temp_PopupPurchase_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	this.dsId.setColumn(0, "USER_ID", this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+	
+	this.transaction("getMyPurchase",
+					 "SvcUrl::edu/getMyPurchase.do",
+					 "dsId=dsId",
+					 "dsPurchase=dsPurchase",
+					 "",
+					 "fn_callback")
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "getMyPurchase":
+				var nRow = this.dsPurchase.findRow("PURCHASE_NO", this.fv_objApp.av_purchaseNO);
+				if(this.dsPurchase.getColumn(nRow, "PURCHASE_COMPLETE") == "n")
+				{
+					this.sta_propre.set_cssclass("sta_clicked");
+					this.sta_del.set_cssclass("");
+				} else if(this.dsPurchase.getColumn(nRow, "PURCHASE_COMPLETE") == "y")
+				{
+					this.sta_del.set_cssclass("sta_clicked");
+					this.sta_propre.set_cssclass("");
+				}
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+
+]]></Script>
+    <Objects>
+      <Dataset id="dsPurchase">
+        <ColumnInfo>
+          <Column id="PURCHASE_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_NUMBER" type="STRING" size="256"/>
+          <Column id="PRODUCT_TOTALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="CUSTOMER_NAME" type="STRING" size="256"/>
+          <Column id="CUSTOMER_POST" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ADDR" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ADDRDETAIL" type="STRING" size="256"/>
+          <Column id="CUSTOMER_PHONE" type="STRING" size="256"/>
+          <Column id="CUSTOMER_MESSAGE" type="STRING" size="256"/>
+          <Column id="PURCHASE_COMPLETE" type="STRING" size="256"/>
+          <Column id="PURCHASE_END" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsId">
+        <ColumnInfo>
+          <Column id="USER_ID" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

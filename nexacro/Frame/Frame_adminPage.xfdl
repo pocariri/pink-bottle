@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Frame_myPage" width="1600" height="986" titletext="New Form" onload="Frame_myPage_onload">
+    <Layouts>
+      <Layout height="986" width="1600">
+        <Div id="div_menu" taborder="0" left="0" top="140" width="220" bottom="20">
+          <Layouts>
+            <Layout>
+              <Button id="btn_member" taborder="0" text="회원정보관리" left="0" height="50" right="0" cssclass="btn_menu" textAlign="left" top="0" onclick="div_menu_btn_member_onclick"/>
+              <Button id="btn_notice" taborder="1" text="공지사항" left="0" top="49" height="50" right="0" cssclass="btn_menu" textAlign="left" onclick="div_menu_btn_notice_onclick"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="div_contents" taborder="1" left="240" top="140" right="0" bottom="0">
+          <Layouts>
+            <Layout>
+              <Div id="div_chart" taborder="0" left="20" top="0" width="360" height="360" url="Cmm::CmmRmateChartAll.xfdl"/>
+              <Calendar id="Calendar00" taborder="1" left="div_chart:20" top="0" height="360" right="0" type="monthonly" cssclass="seller_calendar"/>
+              <WebView id="webPostKakao" taborder="2" left="20" top="Calendar00:20" right="0" bottom="0"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="div_info" taborder="2" left="0" top="0" height="90" right="0" background="#343a3f">
+          <Layouts>
+            <Layout>
+              <Static id="sta_name" taborder="0" left="10" top="20" width="200" height="30" color="white" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" text="   관리자님"/>
+              <Static id="sta_name00" taborder="1" left="28" top="sta_name:0" width="200" height="18" color="#a78bfa" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" text="고생하십니다."/>
+              <Static id="Static00" taborder="2" text="★" left="10" top="50" width="18" height="15" color="#a78bfa"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Static id="Static00" taborder="3" text="   커피의 세상에 빠져보세요!" left="0" top="90" height="30" right="0" background="#21272a" color="white"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	관리자 페이지
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName Frame_myPage.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/17
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/17		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+include "Lib::rMateChartH5.xjs";
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Frame_myPage_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	//공통함수 불러오기
+	this.gfnFormOnLoad(this);
+	
+	// 카카오맵
+	this.postKakaoMap(this.div_contents.form.webPostKakao);
+	
+	this.div_contents.form.webPostKakao.callScript("moveToStore('"+ "서울 강남구 봉은사로617" +"')");
+	
+	// 길이 조정
+	var nHeight = this.getLayoutInfo(this.getCurrentLayoutID(), "height");
+	this.parent.parent.fnMainPageOnLoad(nHeight);
+	
+	// 브랜드 별 판매량 불러오기
+	this.get_brandMoney();
+	
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "getBrandMoney":
+				this.fninit();
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+// 브랜드별 판매량 정보 가져오기
+this.get_brandMoney = function()
+{
+	this.transaction("getBrandMoney",
+					 "SvcUrl::edu/getBrandMoney.do",
+					 "",
+					 "dsChart=dsChart",
+					 "",
+					 "fn_callback")
+}
+
+// 차트 그리기
+this.fninit = function()
+{
+	this.layoutStr1='<rMateChart backgroundColor="#FFFFFF" borderStyle="none" >'
+					  +'<Options>'
+						  +'<Caption text="브랜드별 판매량" textAlign="center" />'
+							+'<SubCaption text=""/>'
+						  +'<Legend useVisibleCheck="true"/>'
+					   +'</Options>'
+					 +'<Pie2DChart showDataTips="true">'
+				   /* Pie2D 차트 생성시에 필요한 Pie2DChart 정의합니다. */
+				   /* showDataTips : 데이터에 마우스를 가져갔을 때 나오는 Tip을 보이기/안보이기 속성입니다. */
+						  +'<series>'
+							   +'<Pie2DSeries nameField="PRODUCT_BRAND" field="TOTAL_SALES" labelPosition="inside" color="#ffffff" startAngle="136">'
+							 /* Pie2DChart 정의 후 Pie2DSeries labelPosition="inside"정의합니다 */
+								   +'<showDataEffect>'
+								   /* 차트 생성시에 Effect를 주고 싶을 때 shoDataEffect정의합니다 */
+										+'<SeriesSlide duration="1000"/>'
+				 /* SeriesSlide 효과는 시리즈 데이터가 데이터로 표시될 때 한쪽에서 미끄러지듯 나타나는 효과를 적용합니다. */
+					/* elementOffset : effect를 지연시키는 시간을 지정합니다 default:20 */
+					/* minimumElementDuration : 각 엘리먼트의 최소 지속 시간을 설정합니다 default:0 */
+								 /* 이 값보다 짧은 시간에 effect가 실행되지 않습니다. */
+				  /* offset : effect개시의 지연시간을 설정합니다 default:0 */
+				  /* perElementOffset : 각 엘리먼트의 개시 지연시간을 설정합니다. */
+					/* direction : left:왼쪽, right:오른쪽, up:위, down:아래 default는 left입니다. */
+								   +'</showDataEffect>'
+							  +'</Pie2DSeries>'
+						 +'</series>'
+					  +'</Pie2DChart>'
+				  +'</rMateChart>';
+
+
+	this.div_contents.form.div_chart.form.fnSetChart("chart1", this.layoutStr1, this.rMateChartDataSetToXml(this.dsChart));
+};
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 회원정보관리
+this.div_menu_btn_member_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.parent.parent.fnMainPageOnLoad(986);
+	this.div_contents.set_url("Temp::Temp_adminMember.xfdl");
+};
+
+// 공지사항
+this.div_menu_btn_notice_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.div_contents.set_url("Temp::Temp_adminNotice.xfdl");
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsMenu">
+        <ColumnInfo>
+          <Column id="MENU_ID" type="STRING" size="256"/>
+          <Column id="MENU_NAME" type="STRING" size="256"/>
+          <Column id="MENU_LEVEL" type="STRING" size="256"/>
+          <Column id="FORM_URL" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row>
+            <Col id="MENU_ID">10</Col>
+            <Col id="MENU_NAME">주문/배송내역</Col>
+            <Col id="MENU_LEVEL">0</Col>
+          </Row>
+          <Row>
+            <Col id="MENU_ID">1010</Col>
+            <Col id="MENU_NAME">주문조회</Col>
+            <Col id="MENU_LEVEL">1</Col>
+          </Row>
+          <Row>
+            <Col id="MENU_ID">1020</Col>
+            <Col id="MENU_NAME">배송조회</Col>
+            <Col id="MENU_LEVEL">1</Col>
+          </Row>
+          <Row>
+            <Col id="MENU_ID">20</Col>
+            <Col id="MENU_NAME">내 정보관리</Col>
+            <Col id="MENU_LEVEL">0</Col>
+          </Row>
+          <Row>
+            <Col id="MENU_ID">2010</Col>
+            <Col id="MENU_NAME">회원정보수정</Col>
+            <Col id="MENU_LEVEL">1</Col>
+          </Row>
+          <Row>
+            <Col id="MENU_ID">2020</Col>
+            <Col id="MENU_NAME">회원탈퇴</Col>
+            <Col id="MENU_LEVEL">1</Col>
+          </Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="dsChart">
+        <ColumnInfo>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="TOTAL_SALES" type="INT" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

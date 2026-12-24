@@ -1,0 +1,298 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FrameSignUpC" width="1280" height="720" titletext="New Form" onload="FrameSignUp_onload">
+    <Layouts>
+      <Layout height="720" mobileorientation="landscape" width="1280" stepcount="0">
+        <Static id="Static00" taborder="1" text="Static00" left="0" top="0" width="50%" height="50%" background="pink" visible="false"/>
+        <Div id="div_signUp" taborder="0" left="Static00:-450" top="Static00:-350" width="900" height="700" onclick="div_signUp_onclick" background="white">
+          <Layouts>
+            <Layout>
+              <Static id="sta_signUp_id" taborder="0" text="*아이디" left="50" top="67" width="100" height="50" onclick="div00_sta00_onclick"/>
+              <Static id="sta_signUp_pw" taborder="1" text="*비밀번호" left="50" top="129" width="100" height="50" onclick="div00_sta00_onclick"/>
+              <Static id="sta_signUp_name" taborder="2" text="*성명" left="50" top="191" width="100" height="50" onclick="div00_sta00_onclick"/>
+              <Static id="sta_signUp_birth" taborder="3" text="생년월일" left="50" top="253" width="100" height="50" onclick="div00_sta00_onclick"/>
+              <Static id="sta_signUp_gender" taborder="4" text="성별" left="50" top="315" width="100" height="50" onclick="div00_sta00_onclick"/>
+              <Static id="sta_signUp_mail" taborder="5" text="*이메일" left="50" top="377" width="100" height="50" onclick="div00_sta00_onclick"/>
+              <Static id="sta_signUp_phone" taborder="6" text="*휴대폰" left="50" top="439" width="100" height="50" onclick="div00_sta00_onclick"/>
+              <Static id="sta_signUp_address" taborder="7" text="주소" left="50" top="501" width="100" height="50" onclick="div00_sta00_onclick"/>
+              <Edit id="edt_sighUp_id" taborder="8" left="200" top="67" width="220" height="50" onchanged="div00_edt00_onchanged"/>
+              <Edit id="edt_signUp_pw" taborder="9" left="200" top="129" width="220" height="50"/>
+              <Edit id="edt_signUp_name" taborder="10" left="200" top="191" width="220" height="50"/>
+              <Calendar id="cal_signUp_birth" taborder="11" left="200" top="253" width="220" height="50" cssclass="signup"/>
+              <Radio id="rdo_signUp_gender" taborder="12" left="200" top="315" width="220" height="50" innerdataset="innerdataset" codecolumn="codecolumn" datacolumn="datacolumn" direction="vertical">
+                <Dataset id="innerdataset">
+                  <ColumnInfo>
+                    <Column id="codecolumn" size="256"/>
+                    <Column id="datacolumn" size="256"/>
+                  </ColumnInfo>
+                  <Rows>
+                    <Row>
+                      <Col id="codecolumn">M</Col>
+                      <Col id="datacolumn">남</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">W</Col>
+                      <Col id="datacolumn">여</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">O</Col>
+                      <Col id="datacolumn">기타</Col>
+                    </Row>
+                  </Rows>
+                </Dataset>
+              </Radio>
+              <Edit id="edt_signUp_mail" taborder="14" left="200" top="377" width="140" height="50"/>
+              <Static id="sta_signUp_mailc" taborder="15" text="@" left="edt_signUp_mail:10" top="377" width="10" height="50"/>
+              <Combo id="cbo_signUp_mail" taborder="13" text="cbo00" left="sta_signUp_mailc:10" top="377" width="200" height="50" innerdataset="innerdataset" codecolumn="codecolumn" datacolumn="datacolumn" onitemchanged="div_signUp_cbo_signUp_mail_onitemchanged">
+                <Dataset id="innerdataset">
+                  <ColumnInfo>
+                    <Column id="codecolumn" size="256"/>
+                    <Column id="datacolumn" size="256"/>
+                  </ColumnInfo>
+                  <Rows>
+                    <Row>
+                      <Col id="codecolumn">naver.com</Col>
+                      <Col id="datacolumn">naver.com</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">daum.net</Col>
+                      <Col id="datacolumn">daum.net</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">gmail.com</Col>
+                      <Col id="datacolumn">gmail.com</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">outlook.com</Col>
+                      <Col id="datacolumn">outlook.com</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">hotmail.com</Col>
+                      <Col id="datacolumn">hotmail.com</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">yahoo.com</Col>
+                      <Col id="datacolumn">yahoo.com</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">icloud.com</Col>
+                      <Col id="datacolumn">icloud.com</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">kakao.com</Col>
+                      <Col id="datacolumn">kakao.com</Col>
+                    </Row>
+                  </Rows>
+                </Dataset>
+              </Combo>
+              <MaskEdit id="msk_signUp_phone" taborder="16" left="200" top="439" width="250" height="50" format="###-####-####" type="string"/>
+              <Edit id="edt_signUp_post" taborder="17" left="200" top="501" width="150" height="50" readonly="true"/>
+              <Button id="btn_signUp_search" taborder="18" text="우편번호 찾기" left="edt_signUp_post:10" top="501" width="114" height="50" onclick="div_signUp_btn_signUp_search_onclick" cssclass="btn_goMain"/>
+              <Static id="sta_signUp_addressD" taborder="19" text="상세주소" left="50" top="563" width="100" height="50" onclick="div00_sta00_onclick"/>
+              <Edit id="edt_signUp_addressD" taborder="20" top="563" height="50" left="200" right="50"/>
+              <Edit id="edt_signUp_address" taborder="21" left="btn_signUp_search:10" top="501" height="50" readonly="true" right="50"/>
+              <Button id="btnSave" taborder="22" text="회원가입" left="40%" top="625" width="20%" height="50" onclick="div_signUp_btnSave_onclick" cssclass="btn_goLogin"/>
+              <Button id="btn_signUp_mail" taborder="23" text="중복체크" left="cbo_signUp_mail:10" top="382" width="100" height="40" onclick="div_signUp_btn_signUp_mail_onclick" cssclass="btn_goMain"/>
+              <Static id="sta_signUp_text" taborder="24" text="회원가입" left="50" top="5" width="50" height="50" textAlign="center" onclick="div00_sta02_onclick"/>
+              <Button id="btn_signUp_id" taborder="25" text="중복체크" left="edt_sighUp_id:10" top="72" width="100" height="40" onclick="div_signUp_btn_signUp_id_onclick" cssclass="btn_goMain"/>
+              <Static id="Static00" taborder="26" text="비밀번호는 6자 이상 입력하세요" left="edt_signUp_pw:10" top="129" width="220" height="50"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <WebView id="webPost" taborder="2" left="1121" top="442" width="144" height="135" visible="false" onusernotify="webPost_onusernotify"/>
+      </Layout>
+    </Layouts>
+    <Objects>
+      <Dataset id="dsSignUp">
+        <ColumnInfo>
+          <Column id="USER_TYPE" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_PW" type="STRING" size="256"/>
+          <Column id="USER_NAME" type="STRING" size="256"/>
+          <Column id="USER_BIRTH" type="STRING" size="256"/>
+          <Column id="USER_GENDER" type="STRING" size="256"/>
+          <Column id="USER_EMAIL" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_ID" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_DOMAIN" type="STRING" size="256"/>
+          <Column id="USER_PHONE" type="STRING" size="256"/>
+          <Column id="USER_ADDR_MAIN" type="STRING" size="256"/>
+          <Column id="USER_ADDR_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ADDR_POST" type="STRING" size="256"/>
+          <Column id="USER_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsCheck">
+        <ColumnInfo>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_EMAIL" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+    <Script type="xscript5.1"><![CDATA[/**
+*	구매자 회원가입
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FrameSignUp.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/01/24
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/01/24		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.FrameSignUp_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	this.gfnFormOnLoad(this);	// 공통함수를 사용할 때 미리 기입
+	
+	this.dsSignUp.addRow();
+	
+	for (var i = 0; i < this.dsSignUp.getRowCount(); i++) {
+		this.dsSignUp.setColumn(i, "USER_TYPE", "c");
+	}
+	
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.id_cnt = "";
+this.email_cnt = "";
+this.fnCallback = function(id, nErrCode, sErrMsg) 
+{ 
+	if(nErrCode < 0) 
+	{
+		this.alert("error" + sErrMsg);
+		return;
+	}
+	
+	switch(id) 
+	{
+	case "save":
+		this.go("Frame::FrameWelcome.xfdl");
+		break;
+	case "check":
+		if(this.id_cnt == 0)
+		{
+			this.gfnAlert("msg.err.validator.duplicate.idt");
+		} else {
+			this.gfnAlert("msg.err.validator.duplicate.idf");
+		}   
+		break;
+	case "check_email":
+		if(this.email_cnt == 0)
+		{
+			this.gfnAlert("msg.err.validator.duplicate.mailt");
+		} else {
+			this.gfnAlert("msg.err.validator.duplicate.mailf");
+		}
+		break;
+	default:
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 아이디 중복체크
+this.div_signUp_btn_signUp_id_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{  
+	this.transaction("check"
+					,"SvcUrl::edu/check.do"
+					,""
+					,""
+					,"paramId=" + this.div_signUp.form.edt_sighUp_id.value
+					,"fnCallback");
+};
+
+// 이메일 중복체크 & 이메일 아이디 + 이메일 도메인
+this.div_signUp_btn_signUp_mail_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var sEmail = this.div_signUp.form.edt_signUp_mail.value + "@" + this.div_signUp.form.cbo_signUp_mail.value;
+	
+	this.dsSignUp.setColumn(this.dsSignUp.rowposition, "USER_EMAIL", sEmail);
+	
+	this.transaction("check_email"
+					,"SvcUrl::edu/check_email.do"
+					,""
+					,""
+					,"paramEmail=" + this.sEmail
+					,"fnCallback");
+};
+
+// 우편번호 찾기
+this.div_signUp_btn_signUp_search_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.gfnPostSearchDaum(this.webPost);
+};
+
+// WebView에서 값 가져오기
+this.webPost_onusernotify = function(obj:nexacro.WebView,e:nexacro.WebUserNotifyEventInfo)
+{
+	var sPost = e.userdata;
+	
+	if(sPost.indexOf("OK!!!:::") == 0)
+	{
+		var arrAdd = sPost.split(":::");
+		
+		this.div_signUp.form.edt_signUp_post.set_value(arrAdd[3]);
+		this.div_signUp.form.edt_signUp_address.set_value(arrAdd[6]);
+	}
+};
+
+// 회원가입
+this.div_signUp_btnSave_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.gfnSetValidation(this.dsSignUp, "USER_ID", "아이디", "required");
+	this.gfnSetValidation(this.dsSignUp, "USER_PW", "비밀번호", "required,minlength:6");
+	this.gfnSetValidation(this.dsSignUp, "USER_NAME", "성명", "required");
+	this.gfnSetValidation(this.dsSignUp, "USER_EMAIL", "이메일", "required");
+	this.gfnSetValidation(this.dsSignUp, "USER_PHONE", "휴대폰 번호", "required");
+	
+	if (this.gfnValidation(this.dsSignUp, "A") == false) return;
+	
+	var strSvcUrl = "edu/saveMember.do"
+	var inData = "dsMember=dsSignUp:U"
+	var outData = ""
+	var strArg = ""
+	
+	if(this.id_cnt == 0)
+	{
+		this.gfnTransaction("save", strSvcUrl, inData, outData, strArg, "fnCallback", false);
+	}
+};
+]]></Script>
+    <Bind>
+      <BindItem id="item0" compid="div_signUp.form.edt_sighUp_id" propid="value" datasetid="dsSignUp" columnid="USER_ID"/>
+      <BindItem id="item1" compid="div_signUp.form.edt_signUp_pw" propid="value" datasetid="dsSignUp" columnid="USER_PW"/>
+      <BindItem id="item2" compid="div_signUp.form.edt_signUp_name" propid="value" datasetid="dsSignUp" columnid="USER_NAME"/>
+      <BindItem id="item3" compid="div_signUp.form.cal_signUp_birth" propid="value" datasetid="dsSignUp" columnid="USER_BIRTH"/>
+      <BindItem id="item4" compid="div_signUp.form.rdo_signUp_gender" propid="value" datasetid="dsSignUp" columnid="USER_GENDER"/>
+      <BindItem id="item5" compid="div_signUp.form.edt_signUp_mail" propid="value" datasetid="dsSignUp" columnid="USER_EMAIL_ID"/>
+      <BindItem id="item6" compid="div_signUp.form.cbo_signUp_mail" propid="value" datasetid="dsSignUp" columnid="USER_EMAIL_DOMAIN"/>
+      <BindItem id="item7" compid="div_signUp.form.msk_signUp_phone" propid="value" datasetid="dsSignUp" columnid="USER_PHONE"/>
+      <BindItem id="item8" compid="div_signUp.form.edt_signUp_post" propid="value" datasetid="dsSignUp" columnid="USER_ADDR_POST"/>
+      <BindItem id="item9" compid="div_signUp.form.edt_signUp_address" propid="value" datasetid="dsSignUp" columnid="USER_ADDR_MAIN"/>
+      <BindItem id="item10" compid="div_signUp.form.edt_signUp_addressD" propid="value" datasetid="dsSignUp" columnid="USER_ADDR_DETAIL"/>
+    </Bind>
+  </Form>
+</FDL>

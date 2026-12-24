@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FrameLoginFind" width="1280" height="720" titletext="New Form" onload="FrameLoginFind_onload">
+    <Layouts>
+      <Layout height="720" width="1280">
+        <Static id="Static00" taborder="0" text="Static00" left="0" top="0" width="50.00%" height="50.00%" background="pink" visible="false"/>
+        <Tab id="tab_find" taborder="1" tabindex="0" left="Static00:-320" top="Static00:-195" width="640" height="390" tabjustify="true">
+          <Tabpages>
+            <Tabpage id="tabpage_id" text="아이디 찾기">
+              <Layouts>
+                <Layout>
+                  <Static id="sta_find_name" taborder="0" text="이름" left="29.94%" top="75" width="39.97%" height="40"/>
+                  <Edit id="edt_find_name" taborder="1" left="29.94%" top="115" width="39.97%" height="35"/>
+                  <Static id="sta_find_phone" taborder="2" text="휴대폰" left="29.94%" top="150" width="39.97%" height="40"/>
+                  <Edit id="edt_find_phone" taborder="3" left="29.94%" top="190" width="39.97%" height="35"/>
+                  <Button id="btn_find_id" taborder="4" text="확인" left="29.94%" top="230" width="39.97%" height="35" onclick="tab_find_tabpage_id_btn_find_id_onclick" cssclass="btn_goLogin"/>
+                </Layout>
+              </Layouts>
+            </Tabpage>
+            <Tabpage id="tabpage_pw" text="비밀번호 찾기">
+              <Layouts>
+                <Layout>
+                  <Static id="sta_find_id" taborder="0" text="아이디" left="29.94%" top="75" width="39.97%" height="40"/>
+                  <Edit id="edt_find_name" taborder="1" left="29.94%" top="115" width="39.97%" height="35"/>
+                  <Static id="sta_find_phone" taborder="2" text="휴대폰" left="29.94%" top="150" width="39.97%" height="40"/>
+                  <Edit id="edt_find_phone" taborder="3" left="29.94%" top="190" width="39.97%" height="35"/>
+                  <Button id="btn_find_id" taborder="4" text="확인" left="29.94%" top="230" width="39.97%" height="35" onclick="div_find_tab_find_tab_find_id_btn_find_id_onclick" cssclass="btn_goLogin"/>
+                </Layout>
+              </Layouts>
+            </Tabpage>
+          </Tabpages>
+        </Tab>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	아이디/비밀번호 찾기
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FrameLoginFind.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/04
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/04		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.FrameLoginFind_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	this.gfnFormOnLoad(this);
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fnCallback = function(id, nErrCode, sErrMsg)
+{
+	if(nErrCode < 0) 
+	{
+		this.alert("error" + sErrMsg);
+		return;
+	}
+	
+	switch(id) 
+	{
+	case "findId":
+		if(this.dsId.getRowCount() == 1)
+		{
+			this.tab_find.tabpage_id.set_url("Frame::FrameFindResultId.xfdl");
+		} else {
+			this.gfnAlert("msg.dont.info");
+		}
+		break;
+	case "findPw":
+		trace(this.dsPw.getRowCount());
+		if(this.dsPw.getRowCount() == 1)
+		{
+			this.tab_find.tabpage_pw.set_url("Frame::FrameFindResultPw.xfdl");
+		} else {
+			this.gfnAlert("msg.dont.info");
+		}
+		break;
+	}
+};
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 아이디 찾기 결과
+this.tab_find_tabpage_id_btn_find_id_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.dsMember.clearData();
+	this.dsMember.addRow();
+	this.dsMember.setColumn(this.dsMember.rowposition,"USER_NAME",this.tab_find.tabpage_id.form.edt_find_name.value);
+	this.dsMember.setColumn(this.dsMember.rowposition,"USER_PHONE",this.tab_find.tabpage_id.form.edt_find_phone.value);
+	
+	var strSvcId    = "findId";
+	var strSvcUrl   = "edu/findId.do";
+	var inData      = "dsMember=dsMember";
+	var outData     = "dsId=dsId";
+	var strArg      = "";
+	var callBackFnc = "fnCallback";
+	
+	this.gfnTransaction(strSvcId, strSvcUrl, inData, outData, strArg, callBackFnc);
+};
+
+// 비밀번호 찾기 결과
+this.div_find_tab_find_tab_find_id_btn_find_id_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.dsMember.clearData();
+	this.dsMember.addRow();
+	this.dsMember.setColumn(this.dsMember.rowposition,"USER_ID",this.tab_find.tabpage_pw.form.edt_find_name.value);
+	this.dsMember.setColumn(this.dsMember.rowposition,"USER_PHONE",this.tab_find.tabpage_pw.form.edt_find_phone.value);
+	
+	var strSvcId    = "findPw";
+	var strSvcUrl   = "edu/findPw.do";
+	var inData      = "dsMember=dsMember";
+	var outData     = "dsPw=dsPw";
+	var strArg      = "";
+	var callBackFnc = "fnCallback";
+	
+	this.gfnTransaction(strSvcId, strSvcUrl, inData, outData, strArg, callBackFnc);
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsMember">
+        <ColumnInfo>
+          <Column id="USER_NAME" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_PHONE" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsId">
+        <ColumnInfo>
+          <Column id="USER_ID" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsPw">
+        <ColumnInfo>
+          <Column id="USER_PW" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

@@ -1,0 +1,461 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_Product" width="1040" height="663" titletext="New Form" onload="Temp_Product_onload">
+    <Layouts>
+      <Layout height="663" mobileorientation="landscape" width="1040" stepcount="0">
+        <Div id="div_button" taborder="0" left="0" top="0" height="50" right="0" background="white" border="0px solid">
+          <Layouts>
+            <Layout>
+              <Button id="btn_delete" taborder="1" text="삭제" top="4" width="75" height="40" background="white" right="85" onclick="div_button_btn_delete_onclick" font="14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Button id="btn_insert" taborder="0" text="추가" top="4" width="75" height="40" background="black" color="white" right="btn_delete:5" onclick="div_button_btn_insert_onclick" font="14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Button id="btn_save" taborder="2" text="저장" top="4" height="40" background="white" right="5" width="75" onclick="div_button_btn_save_onclick" font="14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="div_data" taborder="1" top="50" left="50.5%" text="" right="0" height="613">
+          <Layouts>
+            <Layout>
+              <Div id="div_no" taborder="0" left="0" top="0" height="48" background="white" right="0" border="1px solid slategray, 0px none">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_no" taborder="0" text="  상품번호" left="0" top="1" width="120" bottom="1" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                    <Edit id="edt_no" taborder="1" left="sta_no:10" top="5" width="180" bottom="5" readonly="true"/>
+                    <Button id="btn_check_no" taborder="2" text="중복체크" left="edt_no:10" top="5" width="75" bottom="5" cssclass="btn_goMain"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00" taborder="1" left="0" top="div_no:-1" height="48" background="white" right="0" border="1px solid slategray, 0px none">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_no" taborder="0" text="  상품명" left="0" top="1" width="120" bottom="1" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                    <Edit id="edt_name" taborder="1" left="sta_no:10" top="5" width="180" bottom="5"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_00" taborder="2" left="0" top="div_no00:-1" height="190" background="white" right="0" border="1px solid slategray, 0px none">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_title" taborder="0" text="  대표 이미지" left="0" top="1" width="120" bottom="1" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                    <ImageViewer id="img_title" taborder="1" left="sta_title:10" top="5" width="180" bottom="5" stretch="fit"/>
+                    <Button id="btn_title" taborder="2" text="불러오기" left="img_title:10" top="75" width="75" height="30" onclick="div_data_div_no00_00_btn_title_onclick" cssclass="btn_goMain"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_01" taborder="3" left="0" top="div_no00_00:-1" height="48" background="white" right="0" border="1px solid slategray, 0px none">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_detail" taborder="0" text="  상세정보" left="0" top="1" width="120" bottom="1" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                    <Edit id="edt_detail" taborder="1" left="sta_detail:10" top="5" width="180" bottom="5"/>
+                    <Button id="btn_title" taborder="2" text="불러오기" left="edt_detail:10" top="5" width="75" height="30" onclick="div_data_div_no00_01_btn_title_onclick" cssclass="btn_goMain"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no01" taborder="4" left="0" top="div_no00_01:-1" height="48" background="white" right="0" border="1px solid slategray, 0px none">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_id" taborder="0" text="  아이디" left="0" top="1" width="120" bottom="1" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                    <Edit id="edt_id" taborder="1" left="sta_id:10" top="5" width="180" bottom="5" onchanged="div_data_div_no01_edt_id_onchanged" readonly="true"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_02_00" taborder="8" left="0" top="div_no01:-1" height="48" background="white" border="1px solid slategray, 0px none" right="0">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_price" taborder="0" text="  가격" left="0" top="1" width="120" bottom="1" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                    <Edit id="edt_price" taborder="1" left="sta_price:10" top="5" width="180" bottom="5"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_02_01" taborder="9" left="0" top="div_no00_02_00:-1" height="48" background="white" border="1px solid slategray, 0px none" right="0">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_discount" taborder="0" text="  할인율" left="0" top="0" width="120" bottom="0" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                    <Edit id="edt_discount" taborder="1" left="sta_discount:10" top="5" width="180" bottom="5"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_02" taborder="5" left="0" top="div_no00_02_01:-1" height="48" background="white" border="1px solid slategray, 0px none" right="0">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_finalPrice" taborder="0" text="  최종가격" left="0" top="1" width="120" bottom="1" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                    <Edit id="edt_discount" taborder="1" left="sta_finalPrice:10" top="5" width="180" bottom="5" readonly="true"/>
+                    <Button id="btn_price" taborder="2" text="가격확인" left="edt_discount:10" top="5" width="75" height="30" onclick="div_data_div_no00_02_btn_price_onclick" cssclass="btn_goMain"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_00_00" taborder="6" left="0" top="div_no00_02:-1" height="48" background="white" right="0" border="1px solid slategray, 0px none">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_category" taborder="0" text="  카테고리" left="0" top="1" width="120" bottom="1" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                    <Combo id="cbo_category" taborder="1" left="sta_category:10" top="5" width="180" bottom="5" value="" index="-1" innerdataset="innerdataset" codecolumn="codecolumn" datacolumn="datacolumn" displaynulltext="커피">
+                      <Dataset id="innerdataset">
+                        <ColumnInfo>
+                          <Column id="codecolumn" size="256"/>
+                          <Column id="datacolumn" size="256"/>
+                        </ColumnInfo>
+                        <Rows>
+                          <Row>
+                            <Col id="codecolumn">1</Col>
+                            <Col id="datacolumn">커피</Col>
+                          </Row>
+                          <Row>
+                            <Col id="codecolumn">2</Col>
+                            <Col id="datacolumn">차</Col>
+                          </Row>
+                          <Row>
+                            <Col id="codecolumn">3</Col>
+                            <Col id="datacolumn">음료</Col>
+                          </Row>
+                          <Row>
+                            <Col id="codecolumn">4</Col>
+                            <Col id="datacolumn">그라인더</Col>
+                          </Row>
+                          <Row>
+                            <Col id="codecolumn">5</Col>
+                            <Col id="datacolumn">커피머신</Col>
+                          </Row>
+                          <Row>
+                            <Col id="codecolumn">6</Col>
+                            <Col id="datacolumn">기타</Col>
+                          </Row>
+                        </Rows>
+                      </Dataset>
+                    </Combo>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_01_00" taborder="7" left="0" top="div_no00_00_00:-1" background="white" right="0" border="1px solid slategray, 0px none" height="48">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_stock" taborder="0" text="  상품재고" left="0" top="1" width="120" bottom="1" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                    <Edit id="edt_stock" taborder="1" left="sta_stock:10" top="5" width="180" bottom="5"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Grid id="grd_data" taborder="2" left="0" top="50" right="50.5%" binddataset="dsProduct" autofittype="col" height="613" oncellclick="grd_data_oncellclick">
+          <Formats>
+            <Format id="default">
+              <Columns>
+                <Column size="80"/>
+                <Column size="326"/>
+                <Column size="99"/>
+              </Columns>
+              <Rows>
+                <Row size="48" band="head"/>
+                <Row size="48"/>
+              </Rows>
+              <Band id="head">
+                <Cell text="상품번호" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                <Cell col="1" text="상품명" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+                <Cell col="2" text="가격" background="#a78bfa" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="white"/>
+              </Band>
+              <Band id="body">
+                <Cell text="bind:PRODUCT_NO" textAlign="center" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="1" text="bind:PRODUCT_NAME" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="2" text="bind:PRODUCT_PRICE" textAlign="right" displaytype="number" font="16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              </Band>
+            </Format>
+          </Formats>
+        </Grid>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	상품관리
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_Product.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/06
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/06		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Temp_Product_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	//공통함수 불러오기
+	this.gfnFormOnLoad(this);
+	
+	this.div_data.form.div_no01.form.edt_id.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+	this.dsId.addRow();
+	this.dsId.setColumn(0, "USER_ID", this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+	/*var sUrl = "C:/EduPack/workspace/.metadata/.plugins/org.eclipse.wst.server.core/tmp0/wtpwebapps/edupack_egov/upload_file/Coffee/productImage/image";*/
+	var sUrl = "http://localhost:8088/edupack_egov/upload_file/Coffee/productImage/image/";
+	
+	var sImageName = sUrl + "20250211151754032_스크린샷 2025-02-06 174433.jpg";
+	
+	this.div_data.form.div_no00_00.form.img_title.set_image("URL('file://"+sImageName+"')");
+	
+	this.div_search_btn_search_onclick();
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "getBrandProduct":
+				trace("서버응답성공");
+				this.grd_data_oncellclick();
+				break;
+			case "save":
+				trace("서버응답성공2");
+				this.gfnAlert("msg.save");
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+this.fnUploadImage = function() // 대표 이미지
+{
+	this.fileup_transfer_title.setPostData("profile", "profile");
+	this.fileup_transfer_title.setPostData("userPath", "Coffee\\productImage\\image");
+	//this.fileup_transfer_title.setPostData("userPath", "C:\EduPack\workspace\edupack_egov\src\main\webapp\Coffee\productImage\image");
+	this.fileup_transfer_title.upload("SvcUrl::edu/uploadFile.do");
+}
+this.fnUploadImage2 = function() // 상세 이미지
+{
+	this.fileup_transfer_detail.setPostData("Profile", "Profile");
+	this.fileup_transfer_detail.setPostData("userPath", "Coffee\\productImage\\im");
+	this.fileup_transfer_detail.upload("SvcUrl::edu/uploadFile.do");
+}
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 최종가격 확인
+this.div_data_div_no00_02_btn_price_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var price = nexacro.toNumber(this.div_data.form.div_no00_02_00.form.edt_price.value);
+	var discount = nexacro.toNumber(this.div_data.form.div_no00_02_01.form.edt_discount.value);
+	var finalPrice = price * (1 - discount*0.01);
+
+	this.div_data.form.div_no00_02.form.edt_discount.set_value(finalPrice);
+};
+
+// 대표 이미지 불러오기
+this.div_data_div_no00_00_btn_title_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.file_dialog_title.open("파일 선택", FileDialog.LOAD, "%MYDOCUMENT%");
+};
+
+// 상세 이미지 불러오기
+this.div_data_div_no00_01_btn_title_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.file_dialog_detail.open("파일 선택", FileDialog.LOAD, "%MYDOCUMENT%");
+};
+
+// 대표 이미지 업로드
+this.file_dialog_title_onclose = function(obj:nexacro.FileDialog,e:nexacro.FileDialogEventInfo)
+{
+	this.fileup_transfer_title.clearFileList();
+	var sProfile2 = e.virtualfiles[0].filename;
+	this.fileup_transfer_title.addFile(sProfile2, e.virtualfiles[0]);
+	
+	if(nexacro._Browser=="Runtime")
+	{
+		this.div_data.form.div_no00_00.form.img_title.set_image("URL('file://"+e.virtualfiles[0].fullpath+"')");
+		this.dsProduct.setColumn(this.dsProduct.rowposition,"PRODUCT_TITLE",sProfile2);
+	}
+	else{
+		if(/\.(jpe?g|png|gif)$/i.test(e.virtualfiles[0].filename)) 
+		{
+			var reader = new FileReader();
+			reader.targetForm = this;
+			reader.addEventListener("load", function () 
+			{
+				this.targetForm.div_data.form.div_no00_00.form.img_title.set_image(this.result);
+				this.targetForm.dsProduct.setColumn(this.targetForm.dsProduct.rowposition,"PRODUCT_TITLE",sProfile2);
+			}, false);
+ 			reader.readAsDataURL(e.virtualfiles[0]._handle);
+			trace("파일 개수: " + this.fileup_transfer_title.filelist.length);
+		}  
+	}
+	
+	trace("파일 개수: " + this.fileup_transfer_title.filelist.length);
+};
+
+// 상세 이미지 업로드
+this.file_dialog_detail_onclose = function(obj:nexacro.FileDialog,e:nexacro.FileDialogEventInfo)
+{
+	this.fileup_transfer_detail.clearFileList();
+	var sProfile = e.virtualfiles[0].filename;
+	this.fileup_transfer_detail.addFile(sProfile, e.virtualfiles[0]);
+	
+	
+	if(nexacro._Browser=="Runtime")
+	{
+		this.dsProduct.setColumn(this.dsProduct.rowposition, "PRODUCT_DETAIL", sProfile);
+		this.div_data.form.div_no00_01.form.edt_detail.set_value(sProfile);
+	}
+	else{
+		if(/\.(jpe?g|png|gif)$/i.test(e.virtualfiles[0].filename)) 
+		{
+			var reader = new FileReader();
+			reader.targetForm = this;
+			
+			reader.addEventListener("load", function () 
+			{
+				this.targetForm.div_data.form.div_no00_01.form.edt_detail.set_value(sProfile);
+				this.targetForm.dsProduct.setColumn(this.dsProduct.rowposition,"PRODUCT_DETAIL",sProfile);
+			}, false);
+			reader.readAsDataURL(e.virtualfiles[0]._handle);
+		}  
+	}
+};
+
+// 조회 버튼
+this.div_search_btn_search_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.transaction("getBrandProduct",
+					 "SvcUrl::edu/getBrandProduct.do",
+					 "dsId=dsId",
+					 "dsProduct=dsProduct",
+					 "",
+					 "fn_callback")
+};
+
+// 추가 버튼
+
+this.div_button_btn_insert_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.dsProduct.addRow();
+	this.div_data.form.div_no00_00.form.img_title.set_image("");
+};
+
+// 삭제 버튼
+this.div_button_btn_delete_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.dsProduct.deleteRow(this.dsProduct.rowposition);
+};
+
+// 저장 버튼
+this.div_button_btn_save_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	//이미지 업로드
+	if(this.fileup_transfer_title.filelist.length > 0){
+		this.fnUploadImage();
+	} else if(this.fileup_transfer_detail.filelist.length > 0) {
+		this.fnUploadImage2();
+	}
+	else {
+		this.fn_saveData();
+	}
+};
+
+this.fnSaveData = function ()
+{
+	var strSvcUrl = "edu/saveProduct.do"
+	var inData = "dsProduct=dsProduct:U"
+	var outData = ""
+	var strArg = ""
+
+	this.gfnTransaction("save", strSvcUrl, inData, outData, strArg, "fn_callback");	
+};
+this.fileup_transfer_title_onsuccess = function(obj:nexacro.FileUpTransfer,e:nexacro.FileUpTransferEventInfo)
+{
+	var uploadedFile = e.datasets[0].getColumn(0, "file_id"); // 서버에서 반환한 파일명
+	if(uploadedFile)
+	{
+		this.dsProduct.setColumn(0, "PRODUCT_TITLE", uploadedFile); // USER_PROFILE 컬럼에 파일명 저장
+	}
+	if(this.fileup_transfer_detail.filelist.length > 0)
+	{
+		this.fnUploadImage2();
+	}else {
+		this.fnSaveData();
+	}
+};
+
+this.fileup_transfer_detail_onsuccess = function(obj:nexacro.FileUpTransfer,e:nexacro.FileUpTransferEventInfo)
+{
+	var uploadedFile = e.datasets[0].getColumn(0, "file_id"); // 서버에서 반환한 파일명
+	if(uploadedFile)
+	{
+		this.dsProduct.setColumn(0, "PRODUCT_DETAIL", uploadedFile); // USER_PROFILE 컬럼에 파일명 저장
+	}
+    
+	this.fnSaveData();
+};
+
+// 그리드 셀 클릭시 이미지 변경 -> 콜백
+this.grd_data_oncellclick = function(obj:nexacro.Grid,e:nexacro.GridClickEventInfo)
+{
+	var sImg = this.dsProduct.getColumn(this.dsProduct.rowposition, "PRODUCT_TITLE");
+	var sImageUrl = "";
+	if(!this.gfnIsNull(sImg))
+	{
+		var serverUrl  = this.gfnGetServerUrl();	
+		var sImageUrl  = serverUrl + "upload_file/Coffee/productImage/image/" + encodeURIComponent(sImg);	
+		//sImageUrl += sImg;	
+	}
+	this.div_data.form.div_no00_00.form.img_title.set_image(sImageUrl);
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsProduct">
+        <ColumnInfo>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_TITLE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="PRODUCT_PRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DISCOUNT" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_STOCK" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <FileDialog id="file_dialog_title" onclose="file_dialog_title_onclose"/>
+      <FileUpTransfer id="fileup_transfer_title" onsuccess="fileup_transfer_title_onsuccess"/>
+      <FileDialog id="file_dialog_detail" onclose="file_dialog_detail_onclose"/>
+      <FileUpTransfer id="fileup_transfer_detail" onsuccess="fileup_transfer_detail_onsuccess"/>
+      <Dataset id="dsId">
+        <ColumnInfo>
+          <Column id="USER_ID" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+    <Bind>
+      <BindItem id="item0" compid="div_data.form.div_no.form.edt_no" propid="value" datasetid="dsProduct" columnid="PRODUCT_NO"/>
+      <BindItem id="item1" compid="div_data.form.div_no00.form.edt_name" propid="value" datasetid="dsProduct" columnid="PRODUCT_NAME"/>
+      <BindItem id="item3" compid="div_data.form.div_no00_01.form.edt_detail" propid="value" datasetid="dsProduct" columnid="PRODUCT_DETAIL"/>
+      <BindItem id="item4" compid="div_data.form.div_no01.form.edt_id" propid="value" datasetid="dsProduct" columnid="USER_ID"/>
+      <BindItem id="item5" compid="div_data.form.div_no00_02_00.form.edt_price" propid="value" datasetid="dsProduct" columnid="PRODUCT_PRICE"/>
+      <BindItem id="item6" compid="div_data.form.div_no00_02_01.form.edt_discount" propid="value" datasetid="dsProduct" columnid="PRODUCT_DISCOUNT"/>
+      <BindItem id="item7" compid="div_data.form.div_no00_02.form.edt_discount" propid="value" datasetid="dsProduct" columnid="PRODUCT_FINALPRICE"/>
+      <BindItem id="item8" compid="div_data.form.div_no00_00_00.form.edt_category" propid="value" datasetid="dsProduct" columnid="PRODUCT_CATEGORY"/>
+      <BindItem id="item9" compid="div_data.form.div_no00_01_00.form.edt_stock" propid="value" datasetid="dsProduct" columnid="PRODUCT_STOCK"/>
+    </Bind>
+  </Form>
+</FDL>

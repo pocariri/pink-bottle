@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_Purchase" width="1040" height="631" titletext="New Form" onload="Temp_Purchase_onload">
+    <Layouts>
+      <Layout height="631" mobileorientation="landscape" width="1040">
+        <Grid id="Grid00" taborder="0" left="10" top="10" bottom="120" right="10" binddataset="dsPurchase" autofittype="col">
+          <Formats>
+            <Format id="default">
+              <Columns>
+                <Column size="80"/>
+                <Column size="300"/>
+                <Column size="80"/>
+                <Column size="60"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+              </Columns>
+              <Rows>
+                <Row size="48" band="head"/>
+                <Row size="48"/>
+              </Rows>
+              <Band id="head">
+                <Cell text="주문번호" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="1" text="상품명" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="2" text="금액" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="3" text="수량" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="4" text="합계금액" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="5" text="아이디" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="6" text="받는 분" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="7" text="우편번호" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="8" text="주소" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="9" text="상세주소" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="10" text="휴대폰 번호" background="#a78bfa" color="white" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              </Band>
+              <Band id="body">
+                <Cell text="bind:PURCHASE_NO" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center"/>
+                <Cell col="1" text="bind:PRODUCT_NAME" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="2" text="bind:PRODUCT_FINALPRICE" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="right" displaytype="number"/>
+                <Cell col="3" text="bind:PRODUCT_NUMBER" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" displaytype="number"/>
+                <Cell col="4" text="bind:PRODUCT_TOTALPRICE" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="right" displaytype="number"/>
+                <Cell col="5" text="bind:USER_ID" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="6" text="bind:CUSTOMER_NAME" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="7" text="bind:CUSTOMER_POST" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center"/>
+                <Cell col="8" text="bind:CUSTOMER_ADDR" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="9" text="bind:CUSTOMER_ADDRDETAIL" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                <Cell col="10" text="bind:CUSTOMER_PHONE" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              </Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Static id="Static00" taborder="2" text="Static00" left="0" top="544" width="50%" height="56" visible="false" background="pink"/>
+        <Div id="Div00" taborder="1" left="Static00:-300" top="Grid00:0" width="600" height="110">
+          <Layouts>
+            <Layout>
+              <Static id="Static00" taborder="0" text="주문번호 : " left="120" top="20" width="120" height="40" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center"/>
+              <Static id="sta_num" taborder="1" left="Static00:10" top="20" width="120" height="40" textAlign="center" onclick="Div00_sta_num_onclick"/>
+              <Button id="btn_save" taborder="2" text="배송처리" left="sta_num:10" top="20" width="120" height="40" cssclass="btn_mymy" onclick="Div00_btn_save_onclick"/>
+            </Layout>
+          </Layouts>
+        </Div>
+      </Layout>
+    </Layouts>
+    <Objects>
+      <Dataset id="dsPurchase">
+        <ColumnInfo>
+          <Column id="PURCHASE_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_NUMBER" type="STRING" size="256"/>
+          <Column id="PRODUCT_TOTALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="CUSTOMER_NAME" type="STRING" size="256"/>
+          <Column id="CUSTOMER_POST" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ADDR" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ADDRDETAIL" type="STRING" size="256"/>
+          <Column id="CUSTOMER_PHONE" type="STRING" size="256"/>
+          <Column id="CUSTOMER_MESSAGE" type="STRING" size="256"/>
+          <Column id="PURCHASE_COMPLETE" type="STRING" size="256"/>
+          <Column id="PURCHASE_END" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsBrand">
+        <ColumnInfo>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+    </Objects>
+    <Script type="xscript5.1"><![CDATA[/**
+*	개발 표준화 작업
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_Purchase.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/17
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/17		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Temp_Purchase_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	//공통함수 불러오기
+	this.gfnFormOnLoad(this);
+	
+	this.dsBrand.setColumn(0, "PRODUCT_BRAND", this.fv_objApp.gdsMember.getColumn(0, "USER_BRAND"));
+	
+	this.transaction("getPurchase",
+					 "SvcUrl::edu/getPurchase.do",
+					 "dsBrand=dsBrand",
+					 "dsPurchase=dsPurchase",
+					 "",
+					 "fn_callback")
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "getPurchase":
+				break;
+			case "purchaseComplete":
+				this.gfnAlert("msg.complete");
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 배송처리
+this.Div00_btn_save_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.dsPurchase.setColumn(this.dsPurchase.rowposition, "PURCHASE_COMPLETE", 'y');
+	
+	var strSvcUrl = "edu/purchaseComplete.do"
+	var inData = "dsPurchase=dsPurchase:U"
+	var outData = ""
+	var strArg = ""
+
+	this.gfnTransaction("purchaseComplete", strSvcUrl, inData, outData, strArg, "fn_callback", false);
+	
+	this.transaction("getPurchase",
+					 "SvcUrl::edu/getPurchase.do",
+					 "dsBrand=dsBrand",
+					 "dsPurchase=dsPurchase",
+					 "",
+					 "fn_callback")
+};
+
+]]></Script>
+    <Bind>
+      <BindItem id="item0" compid="Div00.form.sta_num" propid="text" datasetid="dsPurchase" columnid="PURCHASE_NO"/>
+    </Bind>
+  </Form>
+</FDL>

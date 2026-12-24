@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FrameLogin" titletext="New Form" left="0" top="0" width="1280" height="720" onload="FrameLogin_onload">
+    <Layouts>
+      <Layout height="720" mobileorientation="landscape" width="1280">
+        <Static id="sta_login_text" taborder="0" text="환영합니다" left="40.00%" width="20.00%" height="68" background="white" bottom="580" textAlign="center" font="36px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+        <Static id="Static00" taborder="2" text="Static00" left="0" top="0" width="50%" height="50%" background="gold" visible="false"/>
+        <Div id="div_login_login" taborder="1" left="Static00:-320" top="Static00:-195" width="640" height="390" background="white" border="1px solid black" text="">
+          <Layouts>
+            <Layout>
+              <Static id="sta_login_text2" taborder="0" text="회원 로그인&#13;&#10;&#13;&#10;가입 시 입력하신 아이디와 비밀번호로 로그인이 가능합니다." left="0" top="10" width="100%" height="100" textAlign="center"/>
+              <Static id="sta_login_id" taborder="1" text="아이디" left="30%" top="110" width="40%" height="40"/>
+              <Edit id="edt_login_id" taborder="3" left="30%" top="sta_login_id:0" width="40%" height="35"/>
+              <Static id="sta_login_pw" taborder="2" text="비밀번호" left="30%" top="edt_login_id:0" width="40%" height="40"/>
+              <Edit id="edt_login_pw" taborder="4" left="30%" top="sta_login_pw:0" width="40%" height="35" password="true"/>
+              <Button id="btn_login" taborder="5" text="로그인" left="30%" top="edt_login_pw:5" width="40%" height="35" onclick="div_login_login_btn_login_onclick" cssclass="btn_goLogin" hotkey="RETURN"/>
+              <Static id="sta_login_signUp" taborder="6" text="회원가입" top="btn_login:5" width="50" height="20" right="30%" onclick="div_login_login_sta_login_signUp_onclick"/>
+              <CheckBox id="CheckBox00" taborder="7" text="CheckBox00" left="71%" top="160" width="15" height="15" onclick="div_login_login_CheckBox00_onclick" value=""/>
+              <Static id="sta_login_save" taborder="8" text="아이디 저장하기" left="CheckBox00:5" top="150" width="89" height="35"/>
+              <Static id="sta_login_find" taborder="9" text="아이디/비밀번호 찾기" left="30%" top="btn_login:5" width="120" height="20" onclick="div_login_login_sta_login_find_onclick"/>
+            </Layout>
+          </Layouts>
+        </Div>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	로그인 화면
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FrameLogin.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/01/24
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/01/24		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.FrameLogin_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	//공통함수 불러오기
+	this.gfnFormOnLoad(this);
+	
+	// 아이디 저장하기(로컬)
+	var sId = nexacro.getPrivateProfile("USER_ID");
+	if(typeof sId != "undefined" && sId != null && sId != "") 
+	{
+		this.div_login_login.form.edt_login_id.set_value(sId);
+		this.div_login_login.form.CheckBox00.set_value(true);
+	}
+	
+	// 길이 조정
+	var nHeight = this.getLayoutInfo(this.getCurrentLayoutID(), "height");
+	this.parent.parent.fnMainPageOnLoad(nHeight);
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fnCallback = function(id, nErrCode, sErrMsg)
+{
+	if(nErrCode < 0) 
+	{
+		this.alert("error" + sErrMsg);
+		return;
+	}
+	switch(id) 
+	{
+	case "memberLogin":
+		if (nexacro.getApplication().gdsMember.rowcount == 1) 
+		{
+			if(nexacro.getApplication().gdsMember.getColumn(0, "USER_TYPE") == "s")
+			{
+				this.parent.parent.imageViewer_logo_onclick();
+				this.fv_objApp.mainframe.VFrameSet00.set_separatesize("50,*,0");
+				var sMyId = this.fv_objApp.gdsMember.getColumn(0, "USER_ID");
+				var sMyMenu = nexacro.getPrivateProfile(sMyId);
+				this.fv_objApp.gdsmyMenu.loadXML(sMyMenu);
+				this.fv_objApp.av_frameSeller.form.get_money();
+				this.fv_objApp.av_frameSeller.form.set_addr();
+			}else if(this.fv_objApp.gdsMember.getColumn(0, "USER_TYPE") == "c")
+			{
+				this.parent.parent.imageViewer_logo_onclick();
+				var sMyId = this.fv_objApp.gdsMember.getColumn(0, "USER_ID");
+				return;
+			} else
+			{
+				this.parent.parent.imageViewer_logo_onclick();
+				var sMyId = this.fv_objApp.gdsMember.getColumn(0, "USER_ID");
+				return;
+			}
+		}
+		else {
+			this.gfnAlert("msg.dont.id");
+			return;
+		}
+		break;
+	}
+};
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 로그인 버튼
+this.div_login_login_btn_login_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.fnLogin();
+};
+
+// 로그인 기능함수
+this.fnLogin = function() 
+{	
+	this.dsLogin.clearData();
+	this.dsLogin.addRow(); 
+	this.dsLogin.setColumn(this.dsLogin.rowposition,"USER_ID",this.div_login_login.form.edt_login_id.value);
+	this.dsLogin.setColumn(this.dsLogin.rowposition,"USER_PW",this.div_login_login.form.edt_login_pw.value);
+	
+	if(this.div_login_login.form.CheckBox00.value == true)
+	{
+		nexacro.setPrivateProfile("USER_ID", this.div_login_login.form.edt_login_id.value);
+	}else {
+		nexacro.setPrivateProfile("USER_ID", "");
+	}
+	
+	var strSvcId    = "memberLogin";
+	var strSvcUrl   = "edu/memberLogin.do";
+	var inData      = "dsLogin=dsLogin";
+	var outData     = "gdsMember=dsMember";
+	var strArg      = "";
+	var callBackFnc = "fnCallback";
+	
+	this.gfnTransaction(strSvcId, strSvcUrl, inData, outData, strArg, callBackFnc); 
+};
+
+// 아이디/비밀번호 찾기
+this.div_login_login_sta_login_find_onclick = function(obj:nexacro.Static,e:nexacro.ClickEventInfo)
+{
+	this.go("Frame::FrameLoginFind.xfdl");
+};
+
+// 회원가입 화면으로 이동
+this.div_login_login_sta_login_signUp_onclick = function(obj:nexacro.Static,e:nexacro.ClickEventInfo)
+{
+	this.go("Frame::FrameSignUpChoice.xfdl");
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsLogin">
+        <ColumnInfo>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_PW" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+      <Dataset id="dsMember">
+        <ColumnInfo>
+          <Column id="USER_TYPE" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_PW" type="STRING" size="256"/>
+          <Column id="USER_NAME" type="STRING" size="256"/>
+          <Column id="USER_BIRTH" type="STRING" size="256"/>
+          <Column id="USER_GENDER" type="STRING" size="256"/>
+          <Column id="USER_EMAIL" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_ID" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_DOMAIN" type="STRING" size="256"/>
+          <Column id="USER_PHONE" type="STRING" size="256"/>
+          <Column id="USER_ADDR_MAIN" type="STRING" size="256"/>
+          <Column id="USER_ADDR_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ADDR_POST" type="STRING" size="256"/>
+          <Column id="USER_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

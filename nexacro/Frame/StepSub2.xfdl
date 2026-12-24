@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="StepSub2" width="1920" height="390" titletext="New Form" onload="StepSub2_onload" ontimer="StepSub2_ontimer">
+    <Layouts>
+      <Layout height="390" mobileorientation="landscape" width="1920" stepcount="2">
+        <ImageViewer id="ImageViewer01" taborder="0" left="0" top="0" positionstep="1" image="url('theme://images/830693bad0601652cbb6941e494bb912_47364.jpg')" right="0" bottom="0"/>
+        <ImageViewer id="ImageViewer00" taborder="1" left="0" top="0" right="0" bottom="0" image="url('theme://images/84e6a12a81cb99b3c36240ac2e3a99f6_94358.jpg')"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[this.fvStep = 0;
+this.elapseTime = 2000;
+
+
+this.StepSub2_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	this.stepselector.set_visible(false);
+	this.set_stepshowtype("action");
+	
+	this.setTimer(0, this.elapseTime);	
+};
+
+this.StepSub2_ontimer = function(obj:nexacro.Form,e:nexacro.TimerEventInfo)
+{
+	if (e.timerid == 0)
+	{
+		if (this.fvStep == 2) {
+			this.fvStep = 0;
+			this.stepselector.set_stepindex(0);
+		}
+		else {
+			this.stepselector.set_stepindex(++this.fvStep);
+		}
+	}
+};
+]]></Script>
+  </Form>
+</FDL>

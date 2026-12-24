@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_Answer" width="1040" height="631" titletext="New Form" onload="Temp_Answer_onload">
+    <Layouts>
+      <Layout height="631" mobileorientation="landscape" width="1040">
+        <Grid id="grd_qna" taborder="0" left="10" top="10" right="10" bottom="120" binddataset="dsQna" autofittype="col">
+          <Formats>
+            <Format id="default">
+              <Columns>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+              </Columns>
+              <Rows>
+                <Row size="48" band="head"/>
+                <Row size="48"/>
+              </Rows>
+              <Band id="head">
+                <Cell text="문의번호" background="#a78bfa"/>
+                <Cell col="1" text="상품번호" background="#a78bfa"/>
+                <Cell col="2" text="상품명" background="#a78bfa"/>
+                <Cell col="3" text="아이디" background="#a78bfa"/>
+                <Cell col="4" text="제목" background="#a78bfa"/>
+                <Cell col="5" text="내용" background="#a78bfa"/>
+                <Cell col="6" text="날짜" background="#a78bfa"/>
+              </Band>
+              <Band id="body">
+                <Cell text="bind:QNA_NO" textAlign="center"/>
+                <Cell col="1" text="bind:PRODUCT_NO" textAlign="right"/>
+                <Cell col="2" text="bind:PRODUCT_NAME"/>
+                <Cell col="3" text="bind:USER_ID"/>
+                <Cell col="4" text="bind:QNA_TITLE"/>
+                <Cell col="5" text="bind:QNA_CONTENT"/>
+                <Cell col="6" text="bind:QNA_DATE" textAlign="center"/>
+              </Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <TextArea id="textArea" taborder="1" left="10" top="grd_qna:10" width="80%" bottom="10"/>
+        <Button id="btn_save" taborder="2" text="문의답변" width="120" height="40" cssclass="btn_mymy" right="10" bottom="10" onclick="btn_save_onclick"/>
+        <Static id="sta_no" taborder="3" top="grd_qna:10" width="120" bottom="btn_save:10" right="10" textAlign="center"/>
+      </Layout>
+    </Layouts>
+    <Objects>
+      <Dataset id="dsQna">
+        <ColumnInfo>
+          <Column id="QNA_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="QNA_TITLE" type="STRING" size="256"/>
+          <Column id="QNA_CONTENT" type="STRING" size="256"/>
+          <Column id="QNA_DATE" type="STRING" size="256"/>
+          <Column id="QNA_STATUS" type="STRING" size="256"/>
+          <Column id="QNA_ANSWER" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsBrand">
+        <ColumnInfo>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+    </Objects>
+    <Script type="xscript5.1"><![CDATA[/**
+*	문의 답변
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_Answer.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/19
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/19		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Temp_Answer_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	this.dsBrand.setColumn(0, "PRODUCT_BRAND", this.fv_objApp.gdsMember.getColumn(0, "USER_BRAND"));
+	
+	this.transaction("getBrandQna",
+					 "SvcUrl::edu/getBrandQna.do",
+					 "dsBrand=dsBrand",
+					 "dsQna=dsQna",
+					 "",
+					 "fn_callback")
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "getBrandQna":
+				break;
+			case "qnaAnswer":
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 문의 답변
+this.btn_save_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var sAnswer = this.textArea.value;
+	
+	this.dsQna.setColumn(this.dsQna.rowposition, "QNA_STATUS", 'y');
+	this.dsQna.setColumn(this.dsQna.rowposition, "QNA_ANSWER", sAnswer);
+	
+	var strSvcUrl = "edu/qnaAnswer.do"
+	var inData = "dsQna=dsQna:U"
+	var outData = ""
+	var strArg = ""
+
+	this.gfnTransaction("qnaAnswer", strSvcUrl, inData, outData, strArg, "fn_callback", false);
+	
+	this.transaction("getBrandQna",
+					 "SvcUrl::edu/getBrandQna.do",
+					 "dsBrand=dsBrand",
+					 "dsQna=dsQna",
+					 "",
+					 "fn_callback")
+};
+]]></Script>
+    <Bind>
+      <BindItem id="item0" compid="sta_no" propid="text" datasetid="dsQna" columnid="QNA_NO"/>
+    </Bind>
+  </Form>
+</FDL>

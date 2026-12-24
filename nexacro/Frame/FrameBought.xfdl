@@ -1,0 +1,320 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FrameBought" width="1600" height="2000" titletext="New Form" font="12px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" onload="FrameBought_onload" onactivate="FrameBought_onactivate">
+    <Layouts>
+      <Layout height="2000" mobileorientation="landscape" width="1600">
+        <Static id="Static00" taborder="0" text="주문서작성/결제" left="650" top="0" width="300" height="50" font="bold 40px/normal &quot;맑은 고딕&quot;" textAlign="center"/>
+        <Static id="Static01" taborder="1" text="02. 주문서 작성/결제" left="650" top="120" width="300" height="80" cssclass="sta_middle"/>
+        <Static id="Static02" taborder="2" text="01. 장바구니" top="120" height="80" cssclass="sta_cart" right="Static01:100" width="230"/>
+        <Static id="Static03" taborder="3" text="03. 주문완료" left="Static01:100" top="120" width="230" height="80" cssclass="sta_cart"/>
+        <Div id="Div00" taborder="4" left="0" top="Static01:70" height="100" right="0" border="1px solid black, 0px none, 0px none">
+          <Layouts>
+            <Layout>
+              <Static id="Static00" taborder="0" text="상품/옵션 정보" left="150" top="1" width="650" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" bottom="0" textAlign="center"/>
+              <Static id="Static03" taborder="3" text="합계금액" top="1" width="200" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" bottom="0" textAlign="center" right="200"/>
+              <Static id="Static02" taborder="2" text="상품금액" top="1" width="200" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" bottom="0" textAlign="center" right="Static03:0"/>
+              <Static id="Static01" taborder="1" text="수량" top="1" width="200" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" bottom="0" textAlign="center" right="Static02:0"/>
+              <Static id="Static04" taborder="4" text="배송비" top="1" width="200" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" bottom="0" textAlign="center" right="0"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="Div01" taborder="5" left="0" top="Div00:0" height="150" right="0" border="1px solid silver, 0px none">
+          <Layouts>
+            <Layout>
+              <ImageViewer id="imageViewer" taborder="0" left="15" top="15" width="120" height="120" borderRadius="10px" stretch="fit"/>
+              <Static id="sta_name" taborder="1" left="150" top="15" width="650" height="120" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center" onclick="Div01_sta_name_onclick"/>
+              <Static id="sta_price" taborder="3" top="15" width="200" height="120" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center" right="400"/>
+              <Static id="sta_number" taborder="2" top="15" width="200" height="120" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center" right="sta_price:0"/>
+              <Static id="sta_totalPrice" taborder="4" top="15" width="200" height="120" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center" right="200"/>
+              <Static id="Static04" taborder="5" text="기본 배송비&#13;&#10;&#13;&#10;0원&#13;&#10;&#13;&#10;(택배-선결제)" top="15" width="200" height="120" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center" right="0"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Static id="sta_detail" taborder="6" top="Div01:70" height="100" right="0" left="0" font="bold 25px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="center" text=""/>
+        <Static id="Static04" taborder="7" text="주문자 정보" left="0" top="sta_detail:50" height="80" right="0" font="bold 25px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" border="0px none, 0px none, 1px solid black"/>
+        <Div id="div_info" taborder="8" left="0" top="820" height="210" width="1600">
+          <Layouts>
+            <Layout>
+              <Static id="Static00" taborder="0" text="주문하시는 분" left="10" top="10" width="150" height="50" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static00_01" taborder="1" text="휴대폰 번호" left="10" top="Static00:20" width="150" height="50" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static00_02" taborder="2" text="이메일" left="10" top="Static00_01:20" width="150" height="50" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Edit id="edt_name" taborder="3" left="170" top="10" width="500" height="50" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <MaskEdit id="mkedt_phone" taborder="5" left="170" top="edt_name:20" width="500" height="48" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" format="###-####-####" textAlign="left" type="string"/>
+              <Edit id="edt_email" taborder="4" left="170" top="mkedt_phone:20" width="500" height="50" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Static id="Static04_00" taborder="9" text="배송정보" left="0" top="div_info:50" height="80" right="0" font="bold 25px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" border="0px none, 0px none, 1px solid black"/>
+        <Div id="div_del" taborder="10" left="0" top="1160" height="420" width="1600">
+          <Layouts>
+            <Layout>
+              <Static id="Static00" taborder="0" text="배송지 확인" left="10" top="10" width="150" height="50" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static00_00" taborder="1" text="받으실 분" left="10" top="80" width="150" height="50" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static00_01" taborder="2" text="받으실 곳" left="10" top="150" width="150" height="50" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static00_02" taborder="3" text="휴대폰 번호" left="10" top="Static00_01:90" width="150" height="50" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static00_03" taborder="4" text="배송 메시지" left="10" top="Static00_02:20" width="150" height="50" font="bold 15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Radio id="Radio00" taborder="11" left="170" top="10" width="300" height="50" innerdataset="innerdataset" codecolumn="codecolumn" datacolumn="datacolumn" direction="vertical" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" columncount="0" onitemchanged="div_del_Radio00_onitemchanged" index="1" text="주문자정보와 동일" value="1">
+                <Dataset id="innerdataset">
+                  <ColumnInfo>
+                    <Column id="codecolumn" size="256"/>
+                    <Column id="datacolumn" size="256"/>
+                  </ColumnInfo>
+                  <Rows>
+                    <Row>
+                      <Col id="codecolumn">0</Col>
+                      <Col id="datacolumn">직접 입력</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">1</Col>
+                      <Col id="datacolumn">주문자정보와 동일</Col>
+                    </Row>
+                  </Rows>
+                </Dataset>
+              </Radio>
+              <Edit id="edt_name2" taborder="5" left="170" top="Radio00:20" width="500" height="50" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <MaskEdit id="mkedt_phone2" taborder="7" left="170" top="290" width="500" height="48" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" format="###-####-####" textAlign="left" type="string"/>
+              <Edit id="edt_message" taborder="6" left="170" top="mkedt_phone2:20" width="500" height="50" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Edit id="edt_main" taborder="10" left="170" top="220" width="500" height="50" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" readonly="true"/>
+              <Edit id="edt_post" taborder="8" left="170" top="edt_name2:20" width="380" height="50" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" readonly="true"/>
+              <Edit id="edt_detail" taborder="9" left="edt_main:10" top="edt_post:20" width="500" height="50" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Button id="btn_post" taborder="12" text="우편번호검색" left="edt_post:10" top="edt_name2:20" width="110" height="50" cssclass="btn_goMain" onclick="div_del_btn_post_onclick"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <WebView id="webPost" taborder="11" left="1355" top="1120" width="200" height="196" visible="false" onusernotify="webPost_onusernotify"/>
+        <Static id="Static05" taborder="12" text="최종 결제 금액" top="div_del:50" width="135" height="50" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" right="810"/>
+        <Static id="sta_final" taborder="13" left="810" top="div_del:50" width="219" height="50" font="bold 25px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" color="red"/>
+        <CheckBox id="chkbox" taborder="14" text="(필수) 구매하실 상품의 결제정보를 확인하였으며, 구매진행에 동의합니다." left="585" top="Static05:50" width="430" height="50" textAlign="center"/>
+        <Button id="Button00" taborder="15" text="결제하기" left="710" top="chkbox:50" width="180" height="50" cssclass="btn_goLogin" onclick="Button00_onclick"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	결제 화면
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FrameBought.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/16
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/16		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+this.fv_productName = "";
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.FrameBought_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{	
+	// 공통함수 적용
+	this.gfnFormOnLoad(this);
+	
+	// 폼 크기 조절
+	var nHeight = this.getLayoutInfo(this.getCurrentLayoutID(), "height");
+	this.parent.parent.fnMainPageOnLoad(nHeight);
+	
+	// 상품 정보 생성
+	this.fv_productName = this.parent.objParam.PRODUCT_NAME;
+	var nRow = this.fv_objApp.gdsProduct.findRow("PRODUCT_NAME", this.fv_productName);
+	var sImg = this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_TITLE");
+		var sImageUrl = "";
+		if(!this.gfnIsNull(sImg)){
+			var serverUrl  = this.gfnGetServerUrl();	
+			var sImageUrl  = serverUrl + "upload_file/Coffee/productImage/image/"	
+			sImageUrl += sImg;	
+		}
+	var sName = this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_NAME");
+	var sNumber = this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_NUMBER");
+	var sPrice = parseInt(this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_FINALPRICE")).toLocaleString();
+	var sTotalPrice = (parseInt(sNumber) * parseInt(this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_FINALPRICE"))).toLocaleString();
+		
+	this.Div01.form.imageViewer.set_image(sImageUrl);
+	this.Div01.form.sta_name.set_text(sName);
+	this.Div01.form.sta_number.set_text(sNumber + "개");
+	this.Div01.form.sta_price.set_text(sPrice + "원");
+	this.Div01.form.sta_totalPrice.set_text(sTotalPrice + "원");
+	
+	// 최종 가격 설정
+	this.sta_detail.set_text("총 " + sNumber + "개의 상품금액 " + sTotalPrice + " + 배송비 0원 = 합계 " + sTotalPrice + "원");
+	
+	// 배송정보 설정
+	this.div_del.form.edt_name2.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_NAME"));
+	this.div_del.form.edt_post.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_ADDR_POST"));
+	this.div_del.form.edt_main.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_ADDR_MAIN"));
+	this.div_del.form.edt_detail.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_ADDR_DETAIL"));
+	this.div_del.form.mkedt_phone2.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_PHONE"));
+	
+	// 최종 가격 설정
+	this.sta_final.set_text(sTotalPrice + "원");
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "savePurchase":
+				break;
+			case "saveStock":
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+// 주문번호 랜덤 생성
+this.fnCreateUUID = function()
+{
+	var dt = new Date().getTime();
+	var uuid = 'xxxxxxxx'.replace(/[xy]/g, function(c)
+	{
+		var r = (dt + Math.random()*16)%16|0;
+		dt = Math.floor(dt/16);
+		return (c=='x'?r:(r%0x3|0x8)).toString(16);
+	});
+	return uuid;
+}
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 우편번호 찾기
+this.div_del_btn_post_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.gfnPostSearchDaum(this.webPost);
+};
+
+// webView에서 값 가져오기
+this.webPost_onusernotify = function(obj:nexacro.WebView,e:nexacro.WebUserNotifyEventInfo)
+{
+	var sPost = e.userdata;
+	
+	if(sPost.indexOf("OK!!!:::") == 0)
+	{
+		var arrAdd = sPost.split(":::");
+		
+		this.div_del.form.edt_post.set_value(arrAdd[3]);
+		this.div_del.form.edt_main.set_value(arrAdd[6]);
+	}
+};
+
+this.div_del_Radio00_onitemchanged = function(obj:nexacro.Radio,e:nexacro.ItemChangeEventInfo)
+{
+	if(this.div_del.form.Radio00.value == 0)
+	{
+		this.div_del.form.edt_name2.set_value("");
+		this.div_del.form.edt_post.set_value("");
+		this.div_del.form.edt_main.set_value("");
+		this.div_del.form.edt_detail.set_value("");
+		this.div_del.form.mkedt_phone2.set_value("");
+	} else {
+		this.div_del.form.edt_name2.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_NAME"));
+		this.div_del.form.edt_post.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_ADDR_POST"));
+		this.div_del.form.edt_main.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_ADDR_MAIN"));
+		this.div_del.form.edt_detail.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_ADDR_DETAIL"));
+		this.div_del.form.mkedt_phone2.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_PHONE"));
+	}
+};
+
+this.Button00_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	if(this.chkbox.value == true)
+	{
+		var nRow = this.fv_objApp.gdsProduct.findRow("PRODUCT_NAME", this.fv_productName);
+		var number = this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_NUMBER");
+		var stock = this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_STOCK");
+		var sTotalPrice = String(parseInt(number) * parseInt(this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_FINALPRICE")));
+		
+		this.fv_objApp.gdsProduct.setColumn(nRow, "PRODUCT_STOCK", String(parseInt(stock) - parseInt(number)));
+		
+		// 주문서 작성
+		this.dsPurchase.addRow();
+		this.dsPurchase.setColumn(0, "PURCHASE_NO", this.fnCreateUUID());
+		this.dsPurchase.setColumn(0, "PRODUCT_NO", this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_NO"));
+		this.dsPurchase.setColumn(0, "PRODUCT_NAME", this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_NAME"));
+		this.dsPurchase.setColumn(0, "PRODUCT_FINALPRICE", this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_FINALPRICE"));
+		this.dsPurchase.setColumn(0, "PRODUCT_NUMBER", number);
+		this.dsPurchase.setColumn(0, "PRODUCT_TOTALPRICE", sTotalPrice);
+		this.dsPurchase.setColumn(0, "PRODUCT_CATEGORY",  this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_CATEGORY"));
+		this.dsPurchase.setColumn(0, "PRODUCT_BRAND",  this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_BRAND"));
+		this.dsPurchase.setColumn(0, "USER_ID", this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+		this.dsPurchase.setColumn(0, "CUSTOMER_NAME", this.div_del.form.edt_name2.value);
+		this.dsPurchase.setColumn(0, "CUSTOMER_POST", this.div_del.form.edt_post.value);
+		this.dsPurchase.setColumn(0, "CUSTOMER_ADDR", this.div_del.form.edt_main.value);
+		this.dsPurchase.setColumn(0, "CUSTOMER_ADDRDETAIL", this.div_del.form.edt_detail.value);
+		this.dsPurchase.setColumn(0, "CUSTOMER_PHONE", this.div_del.form.mkedt_phone2.value);
+		this.dsPurchase.setColumn(0, "CUSTOMER_MESSAGE", this.div_del.form.edt_message.value);
+		this.dsPurchase.setColumn(0, "PURCHASE_COMPLETE", 'n');
+		this.dsPurchase.setColumn(0, "PURCHASE_END", 'n');
+		
+		var strSvcUrl = "edu/savePurchase.do"
+		var inData = "dsPurchase=dsPurchase"
+		var outData = ""
+		var strArg = ""
+
+		this.gfnTransaction("savePurchase", strSvcUrl, inData, outData, strArg, "fn_callback", false);
+		
+		var strSvcUrl = "edu/saveStock.do"
+		var inData = "dsProduct=gdsProduct:U"
+		var outData = ""
+		var strArg = ""
+
+		this.gfnTransaction("saveStock", strSvcUrl, inData, outData, strArg, "fn_callback", false);
+		
+		this.parent.parent.vscrollbar.set_pos(0);
+		this.go("Frame::FrameBuyEnd.xfdl");
+	} else {
+		this.gfnAlert("msg.purchase.confirm");
+	}
+};
+]]></Script>
+    <Bind>
+      <BindItem id="item0" compid="div_info.form.edt_name" propid="value" datasetid="gdsMember" columnid="USER_NAME"/>
+      <BindItem id="item1" compid="div_info.form.mkedt_phone" propid="value" datasetid="gdsMember" columnid="USER_PHONE"/>
+      <BindItem id="item2" compid="div_info.form.edt_email" propid="value" datasetid="gdsMember" columnid="USER_EMAIL"/>
+    </Bind>
+    <Objects>
+      <Dataset id="dsPurchase">
+        <ColumnInfo>
+          <Column id="PURCHASE_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_NUMBER" type="STRING" size="256"/>
+          <Column id="PRODUCT_TOTALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="CUSTOMER_NAME" type="STRING" size="256"/>
+          <Column id="CUSTOMER_POST" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ADDR" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ADDRDETAIL" type="STRING" size="256"/>
+          <Column id="CUSTOMER_PHONE" type="STRING" size="256"/>
+          <Column id="CUSTOMER_MESSAGE" type="STRING" size="256"/>
+          <Column id="PURCHASE_COMPLETE" type="STRING" size="256"/>
+          <Column id="PURCHASE_END" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

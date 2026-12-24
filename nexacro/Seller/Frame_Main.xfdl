@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Frame_Main" width="1040" height="680" titletext="New Form" onload="Frame_Main_onload">
+    <Layouts>
+      <Layout height="680" mobileorientation="landscape" width="1040">
+        <Div id="Div00" taborder="0" text="Div00" left="0" top="15" width="30%" height="30%" url="Cmm::CmmRmateChartAll.xfdl" borderRadius="10px"/>
+        <WebView id="webPostKakao" taborder="1" top="Div00:50" left="0" right="0" bottom="0"/>
+        <Calendar id="Calendar00" taborder="2" left="Div00:15" top="15" height="30%" right="15" onchanged="Calendar00_onchanged" type="monthonly" cssclass="seller_calendar"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	판매자 페이지 메인
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Seller
+*	@FileName Frame_Main.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/21
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/21		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+include "Lib::rMateChartH5.xjs";
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Frame_Main_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	// 매출 불러오기
+	this.get_money();
+	
+	// 카카오맵
+	this.postKakaoMap(this.webPostKakao);
+	
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "getMoney":
+
+				this.fninit();
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+this.fninit = function()
+{
+	this.layoutStr1='<rMateChart backgroundColor="#FFFFFF" borderStyle="none" >'
+					  +'<Options>'
+						  +'<Caption text="카테고리별 판매량" textAlign="center" />'
+							+'<SubCaption text=""/>'
+						  +'<Legend useVisibleCheck="true"/>'
+					   +'</Options>'
+					 +'<Pie2DChart showDataTips="true">'
+				   /* Pie2D 차트 생성시에 필요한 Pie2DChart 정의합니다. */
+				   /* showDataTips : 데이터에 마우스를 가져갔을 때 나오는 Tip을 보이기/안보이기 속성입니다. */
+						  +'<series>'
+							   +'<Pie2DSeries nameField="PRODUCT_CATEGORY" field="TOTAL_SALES" labelPosition="inside" color="#ffffff" startAngle="136">'
+							 /* Pie2DChart 정의 후 Pie2DSeries labelPosition="inside"정의합니다 */
+								   +'<showDataEffect>'
+								   /* 차트 생성시에 Effect를 주고 싶을 때 shoDataEffect정의합니다 */
+										+'<SeriesSlide duration="1000"/>'
+				 /* SeriesSlide 효과는 시리즈 데이터가 데이터로 표시될 때 한쪽에서 미끄러지듯 나타나는 효과를 적용합니다. */
+					/* elementOffset : effect를 지연시키는 시간을 지정합니다 default:20 */
+					/* minimumElementDuration : 각 엘리먼트의 최소 지속 시간을 설정합니다 default:0 */
+								 /* 이 값보다 짧은 시간에 effect가 실행되지 않습니다. */
+				  /* offset : effect개시의 지연시간을 설정합니다 default:0 */
+				  /* perElementOffset : 각 엘리먼트의 개시 지연시간을 설정합니다. */
+					/* direction : left:왼쪽, right:오른쪽, up:위, down:아래 default는 left입니다. */
+								   +'</showDataEffect>'
+							  +'</Pie2DSeries>'
+						 +'</series>'
+					  +'</Pie2DChart>'
+				  +'</rMateChart>';
+
+
+	this.Div00.form.fnSetChart("chart1", this.layoutStr1, this.rMateChartDataSetToXml(this.dsChart));
+};
+
+// 판매량 정보 가져오기
+this.get_money = function()
+{
+	//this.dsInfo.setColumn(0, "PRODUCT_BRAND", this.fv_objApp.gdsMember.getColumn(0, "USER_BRAND"));
+	if(nexacro.getApplication().gdsMember.rowcount  == 0) return; 
+	this.dsInfo.setColumn(0, "PRODUCT_BRAND", this.fv_objApp.gdsMember.getColumn(0, "USER_BRAND"));
+	
+	this.transaction("getMoney",
+	
+					 "SvcUrl::edu/getMoney.do",
+					 "dsMember=dsInfo",
+					 "dsChart=dsChart",
+					 "",
+					 "fn_callback")
+}
+
+// 판매자 주소 가져오기
+this.set_addr = function()
+{
+	var sAddr = this.fv_objApp.gdsMember.getColumn(0, "USER_ADDR_MAIN");
+	this.webPostKakao.callScript("moveToStore('"+ sAddr +"')");
+}
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+this.Calendar00_onchanged = function(obj:nexacro.Calendar,e:nexacro.ChangeEventInfo)
+{
+	
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsChart">
+        <ColumnInfo>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="TOTAL_SALES" type="INT" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsInfo">
+        <ColumnInfo>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

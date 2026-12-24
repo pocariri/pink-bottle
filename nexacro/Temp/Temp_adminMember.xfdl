@@ -1,0 +1,392 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_adminMember" width="1360" height="806" titletext="New Form" onload="Temp_adminMember_onload">
+    <Layouts>
+      <Layout height="806" mobileorientation="landscape" width="1360">
+        <Static id="Static00" taborder="0" text="구매자" left="10" top="0" width="89" height="60" font="bold 14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="left" verticalAlign="middle"/>
+        <Grid id="Grid00" taborder="1" left="0" top="60" height="290" right="0" binddataset="dsGrdCustomer" autofittype="col">
+          <Formats>
+            <Format id="default">
+              <Columns>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+              </Columns>
+              <Rows>
+                <Row size="48" band="head"/>
+                <Row size="48"/>
+              </Rows>
+              <Band id="head">
+                <Cell text="아이디" background="#a78bfa"/>
+                <Cell col="1" text="비밀번호" background="#a78bfa"/>
+                <Cell col="2" text="고객명" background="#a78bfa"/>
+                <Cell col="3" text="생년월일" background="#a78bfa"/>
+                <Cell col="4" text="성별" background="#a78bfa"/>
+                <Cell col="5" text="이메일" background="#a78bfa"/>
+                <Cell col="6" text="휴대전화" background="#a78bfa"/>
+                <Cell col="7" text="주소" background="#a78bfa"/>
+                <Cell col="8" text="상세주소" background="#a78bfa"/>
+                <Cell col="9" text="우편번호" background="#a78bfa"/>
+              </Band>
+              <Band id="body">
+                <Cell text="bind:USER_ID"/>
+                <Cell col="1" text="bind:USER_PW"/>
+                <Cell col="2" text="bind:USER_NAME"/>
+                <Cell col="3" text="bind:USER_BIRTH"/>
+                <Cell col="4" text="bind:USER_GENDER"/>
+                <Cell col="5" text="bind:USER_EMAIL"/>
+                <Cell col="6" text="bind:USER_PHONE"/>
+                <Cell col="7" text="bind:USER_ADDR_MAIN"/>
+                <Cell col="8" text="bind:USER_ADDR_DETAIL"/>
+                <Cell col="9" text="bind:USER_ADDR_POST"/>
+              </Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Static id="Static00_00" taborder="2" text="판매자" left="10" top="408" width="75" height="60" font="bold 14px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="left"/>
+        <Grid id="Grid01" taborder="3" left="0" top="468" height="290" right="0" binddataset="dsGrdSeller" autofittype="col">
+          <Formats>
+            <Format id="default">
+              <Columns>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+                <Column size="80"/>
+              </Columns>
+              <Rows>
+                <Row size="48" band="head"/>
+                <Row size="48"/>
+              </Rows>
+              <Band id="head">
+                <Cell text="아이디" background="#a78bfa"/>
+                <Cell col="1" text="비밀번호" background="#a78bfa"/>
+                <Cell col="2" text="대표자명" background="#a78bfa"/>
+                <Cell col="3" text="생년월일" background="#a78bfa"/>
+                <Cell col="4" text="이메일" background="#a78bfa"/>
+                <Cell col="5" text="휴대전화" background="#a78bfa"/>
+                <Cell col="6" text="주소" background="#a78bfa"/>
+                <Cell col="7" text="상세주소" background="#a78bfa"/>
+                <Cell col="8" text="우편번호" background="#a78bfa"/>
+                <Cell col="9" text="브랜드명" background="#a78bfa"/>
+              </Band>
+              <Band id="body">
+                <Cell text="bind:USER_ID"/>
+                <Cell col="1" text="bind:USER_PW"/>
+                <Cell col="2" text="bind:USER_NAME"/>
+                <Cell col="3" text="bind:USER_BIRTH"/>
+                <Cell col="4" text="bind:USER_EMAIL"/>
+                <Cell col="5" text="bind:USER_PHONE"/>
+                <Cell col="6" text="bind:USER_ADDR_MAIN"/>
+                <Cell col="7" text="bind:USER_ADDR_DETAIL"/>
+                <Cell col="8" text="bind:USER_ADDR_POST"/>
+                <Cell col="9" text="bind:USER_BRAND"/>
+              </Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Button id="btn_search" taborder="4" text="조회" top="10" width="120" height="40" right="260" cssclass="btn_goMain" onclick="btn_search_onclick"/>
+        <Button id="btn_delete" taborder="5" text="삭제" top="10" width="120" height="40" right="130" cssclass="btn_goMain" onclick="btn_delete_onclick"/>
+        <Button id="btn_save" taborder="6" text="저장" top="10" width="120" height="40" cssclass="btn_mymy" right="0" onclick="btn_save_onclick"/>
+        <Div id="divPage" taborder="7" left="0" top="358" height="30" right="0" url="Cmm::CmmPaging.xfdl"/>
+        <Button id="btn_delete2" taborder="9" text="삭제" top="418" width="120" height="40" right="130" cssclass="btn_goMain" onclick="btn_delete2_onclick"/>
+        <Button id="btn_search2" taborder="8" text="조회" top="418" width="120" height="40" right="btn_delete2:10" cssclass="btn_goMain" onclick="btn_search2_onclick"/>
+        <Button id="btn_save2" taborder="10" text="저장" top="418" width="120" height="40" cssclass="btn_mymy" right="0" onclick="btn_save2_onclick"/>
+        <Div id="divPage2" taborder="11" text="Div00" left="0" top="766" height="30" url="Cmm::CmmPaging2.xfdl" right="0"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	회원정보관리
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_adminMember.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/20
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/20		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+this.fvRecords=0; 			//목록갯수
+this.fvPage=0;	 			//페이지번호
+this.fvRecordsOffset=0;		//시작rownum
+this.fvTotalCount=0;		//전체데이터갯수
+this.fvPageCount=0; 		//실제표출페이지갯수
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.Temp_adminMember_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	// 공통함수 적용
+	this.gfnFormOnLoad(this);
+	
+	// 구매자 불러오기
+	this.transaction("getCustomer",
+					 "SvcUrl::edu/getCustomer.do",
+					 "",
+					 "dsCustomer=dsCustomer",
+					 "",
+					 "fn_callback")
+	
+	// 판매자 불러오기
+	this.transaction("getSeller",
+					 "SvcUrl::edu/getSeller.do",
+					 "",
+					 "dsSeller=dsSeller",
+					 "",
+					 "fn_callback")
+};
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "getCustomer":
+				this.fnPageInit();
+				break;
+			case "getSeller":
+				this.fnPageInit2();
+				break;
+			case "saveCustomer":
+				this.gfnAlert("msg.save.success");
+				break;
+			case "saveSeller":
+				this.gfnAlert("msg.save.success");
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+// 구매자 페이징
+this.fnPageInit = function()
+{
+	this.fvTotalCount = this.dsCustomer.getRowCount();
+	
+	this.fvRecords=5; 								 //목록갯수
+	this.fvPage=0;	 								 //페이지번호
+	this.fvRecordsOffset=0;							 //시작rownum
+	this.fvPageCount = 10;							 //실제표출페이지갯수
+	this.fnPagingSetting();
+    
+	this.fnPagingCallback(this.fvPage, this.fvRecordsOffset);
+};
+
+this.fnPagingSetting = function()
+{
+	this.fvTotalCount = this.dsCustomer.getRowCount();
+	
+	this.divPage.form.fnCreatePage("fnPagingCallback",
+									this.fvTotalCount,
+									this.fvRecords,
+									this.fvPage,
+									this.fvPageCount
+	);
+};
+
+this.fnPagingCallback = function(nPage, nRecordsOffset)
+{	
+	this.fvPage = nPage; 				
+	this.fvRecordsOffset = nRecordsOffset;
+	this.fnPagingSetting();
+	
+	this.dsGrdCustomer.clearData();
+	var startIdx = nRecordsOffset;
+	var endIdx = startIdx + this.fvRecords;
+	
+	for (var i = startIdx; i < endIdx && i < this.dsCustomer.getRowCount(); i++)
+	{
+		this.dsGrdCustomer.copyRow(this.dsGrdCustomer.addRow(), this.dsCustomer, i);
+	}
+};
+
+// 판매자 페이징
+this.fnPageInit2 = function()
+{
+	this.fvTotalCount = this.dsSeller.getRowCount();
+	
+	this.fvRecords=5; 								 //목록갯수
+	this.fvPage=0;	 								 //페이지번호
+	this.fvRecordsOffset=0;							 //시작rownum
+	this.fvPageCount = 10;							 //실제표출페이지갯수
+	this.fnPagingSetting2();
+    
+	this.fnPagingCallback2(this.fvPage, this.fvRecordsOffset);
+};
+
+this.fnPagingSetting2 = function()
+{
+	this.fvTotalCount = this.dsSeller.getRowCount();
+	
+	this.divPage2.form.fnCreatePage("fnPagingCallback2",
+									this.fvTotalCount,
+									this.fvRecords,
+									this.fvPage,
+									this.fvPageCount
+	);
+};
+
+this.fnPagingCallback2 = function(nPage, nRecordsOffset)
+{	
+	this.fvPage = nPage; 				
+	this.fvRecordsOffset = nRecordsOffset;
+	this.fnPagingSetting2();
+	
+	this.dsGrdSeller.clearData();
+	var startIdx = nRecordsOffset;
+	var endIdx = startIdx + this.fvRecords;
+	
+	for (var i = startIdx; i < endIdx && i < this.dsSeller.getRowCount(); i++)
+	{
+		this.dsGrdSeller.copyRow(this.dsGrdSeller.addRow(), this.dsSeller, i);
+	}
+};
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 구매자 삭제
+this.btn_delete_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.dsCustomer.deleteRow(this.dsGrdCustomer.rowposition);
+	this.dsGrdCustomer.deleteRow(this.dsGrdCustomer.rowposition);
+};
+
+// 구매자 변경내역 저장
+this.btn_save_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var strSvcUrl = "edu/saveCustomer.do"
+	var inData = "dsCustomer=dsCustomer:U"
+	var outData = ""
+	var strArg = ""
+
+	this.gfnTransaction("saveCustomer", strSvcUrl, inData, outData, strArg, "fn_callback");	
+};
+
+// 판매자 삭제
+this.btn_delete2_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.dsSeller.deleteRow(this.dsGrdSeller.rowposition);
+	this.dsGrdSeller.deleteRow(this.dsGrdSeller.rowposition);
+};
+
+// 판매자 변경내역 저장
+this.btn_save2_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var strSvcUrl = "edu/saveSeller.do"
+	var inData = "dsSeller=dsSeller:U"
+	var outData = ""
+	var strArg = ""
+
+	this.gfnTransaction("saveSeller", strSvcUrl, inData, outData, strArg, "fn_callback");
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsCustomer">
+        <ColumnInfo>
+          <Column id="USER_TYPE" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_PW" type="STRING" size="256"/>
+          <Column id="USER_NAME" type="STRING" size="256"/>
+          <Column id="USER_BIRTH" type="STRING" size="256"/>
+          <Column id="USER_GENDER" type="STRING" size="256"/>
+          <Column id="USER_EMAIL" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_ID" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_DOMAIN" type="STRING" size="256"/>
+          <Column id="USER_PHONE" type="STRING" size="256"/>
+          <Column id="USER_ADDR_MAIN" type="STRING" size="256"/>
+          <Column id="USER_ADDR_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ADDR_POST" type="STRING" size="256"/>
+          <Column id="USER_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsSeller">
+        <ColumnInfo>
+          <Column id="USER_TYPE" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_PW" type="STRING" size="256"/>
+          <Column id="USER_NAME" type="STRING" size="256"/>
+          <Column id="USER_BIRTH" type="STRING" size="256"/>
+          <Column id="USER_GENDER" type="STRING" size="256"/>
+          <Column id="USER_EMAIL" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_ID" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_DOMAIN" type="STRING" size="256"/>
+          <Column id="USER_PHONE" type="STRING" size="256"/>
+          <Column id="USER_ADDR_MAIN" type="STRING" size="256"/>
+          <Column id="USER_ADDR_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ADDR_POST" type="STRING" size="256"/>
+          <Column id="USER_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsGrdCustomer">
+        <ColumnInfo>
+          <Column id="USER_TYPE" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_PW" type="STRING" size="256"/>
+          <Column id="USER_NAME" type="STRING" size="256"/>
+          <Column id="USER_BIRTH" type="STRING" size="256"/>
+          <Column id="USER_GENDER" type="STRING" size="256"/>
+          <Column id="USER_EMAIL" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_ID" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_DOMAIN" type="STRING" size="256"/>
+          <Column id="USER_PHONE" type="STRING" size="256"/>
+          <Column id="USER_ADDR_MAIN" type="STRING" size="256"/>
+          <Column id="USER_ADDR_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ADDR_POST" type="STRING" size="256"/>
+          <Column id="USER_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsGrdSeller">
+        <ColumnInfo>
+          <Column id="USER_TYPE" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_PW" type="STRING" size="256"/>
+          <Column id="USER_NAME" type="STRING" size="256"/>
+          <Column id="USER_BIRTH" type="STRING" size="256"/>
+          <Column id="USER_GENDER" type="STRING" size="256"/>
+          <Column id="USER_EMAIL" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_ID" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_DOMAIN" type="STRING" size="256"/>
+          <Column id="USER_PHONE" type="STRING" size="256"/>
+          <Column id="USER_ADDR_MAIN" type="STRING" size="256"/>
+          <Column id="USER_ADDR_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ADDR_POST" type="STRING" size="256"/>
+          <Column id="USER_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

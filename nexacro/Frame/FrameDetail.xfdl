@@ -1,0 +1,920 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FrameDetail" width="1600" height="3673" titletext="New Form" onload="FrameDetail_onload">
+    <Layouts>
+      <Layout height="3673" width="1600">
+        <ImageViewer id="imageViewer_title" taborder="0" left="0" top="60" width="600" height="600" borderRadius="10px"/>
+        <Div id="div_detail" taborder="1" top="60" width="750" height="600" right="0">
+          <Layouts>
+            <Layout>
+              <Static id="sta_fee" taborder="0" text="배송비" left="0" top="160" height="70" background="white" width="150" border="1px solid darkgray, 0px none, 0px none"/>
+              <Static id="sta_brand" taborder="1" text="브랜드" left="0" top="sta_fee:0" height="70" background="white" width="150"/>
+              <Static id="sta_code" taborder="2" text="상품코드" left="0" top="sta_brand:0" height="70" background="white" width="150"/>
+              <Static id="sta_num" taborder="3" text="수량" left="0" top="sta_code:0" height="70" background="white" width="150"/>
+              <Static id="sta_num00" taborder="4" text="총 합계금액" left="0" top="sta_num:0" height="70" background="white" width="150"/>
+              <Button id="btn_buy" taborder="5" text="바로 구매" width="240" height="70" bottom="0" right="0" cssclass="btn_goLogin" onclick="div_detail_btn_buy_onclick"/>
+              <Button id="btn_cart" taborder="6" text="장바구니" height="70" bottom="0" right="btn_buy:10" width="240" cssclass="btn_goMain" onclick="div_detail_btn_cart_onclick"/>
+              <Button id="btn_wish" taborder="7" height="70" bottom="0" right="btn_cart:10" width="70" cssclass="btn_wishlist" onclick="div_detail_btn_wish_onclick"/>
+              <Static id="sta_feeC" taborder="8" text="택배 0원 / 주문시결제(선결제)" left="sta_fee:0" top="160" height="70" right="0" background="white" border="1px solid darkgray, 0px none, 0px none"/>
+              <Static id="sta_brandC" taborder="9" left="sta_brand:0" top="sta_feeC:0" height="70" right="0" background="white" visible="false"/>
+              <Static id="sta_codeC" taborder="10" left="sta_code:0" top="sta_brandC:0" height="70" right="0" background="white"/>
+              <Div id="div_num" taborder="12" left="sta_num:0" top="sta_codeC:0" height="70" right="0" background="white" text="">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_numC" taborder="0" text="1" left="60" top="15" width="50" height="40" background="white" textAlign="center" border="1px solid gray" borderRadius="5px"/>
+                    <Button id="btn_minus" taborder="1" text="-" left="20" top="20" width="30" height="30" cssclass="btn_buy" onclick="div_detail_div_num_btn_minus_onclick"/>
+                    <Button id="btn_plus" taborder="2" text="+" left="sta_numC:10" top="20" width="30" height="30" cssclass="btn_buy" onclick="div_detail_div_num_btn_plus_onclick"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Static id="sta_codeC00" taborder="11" left="sta_num00:0" top="div_num:0" height="70" right="0" background="white" font="bold 26px/normal &quot;Arial&quot;" textAlign="right" color="#f57b88"/>
+              <Div id="div_name" taborder="13" left="0" top="0" height="160" right="0" background="white">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_name" taborder="0" left="0" top="0" height="96" right="0" background="white"/>
+                    <Static id="sta_discount" taborder="1" left="0" top="sta_name:0" height="64" width="50"/>
+                    <Static id="sta_priceF" taborder="2" left="sta_discount:5" top="sta_name:0" width="100" height="64"/>
+                    <Static id="sta_price" taborder="3" left="sta_priceF:5" top="sta_name:0" height="64" right="0" text="" textDecoration="line-through"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Tab id="tab_detail" taborder="2" tabindex="0" left="0" top="imageViewer_title:60" height="33" tabjustify="false" right="0" onchanged="tab_detail_onchanged" tabbuttonwidth="399">
+          <Tabpages>
+            <Tabpage id="Tabpage1" text="상품정보"/>
+            <Tabpage id="Tabpage2" text="배송/교환/반품 안내" tabbuttonwidth="400"/>
+            <Tabpage id="Tabpage3" text="상품후기"/>
+            <Tabpage id="Tabpage4" text="상품문의"/>
+          </Tabpages>
+        </Tab>
+        <Div id="div_info" taborder="3" left="0" top="tab_detail:60" height="2860" width="1600">
+          <Layouts>
+            <Layout>
+              <ImageViewer id="imageViewer_adv" taborder="0" left="0" top="0" height="400" right="0" background="brown" image="url('theme://images/84e6a12a81cb99b3c36240ac2e3a99f6_94358.jpg')"/>
+              <ImageViewer id="imageViewer_detail" taborder="1" left="200" top="imageViewer_adv:60" width="1200" height="2400"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="div_notice" taborder="4" left="0" top="763" width="1600" visible="false" height="820">
+          <Layouts>
+            <Layout>
+              <Static id="Static00" taborder="0" text="배송안내" left="0" top="0" width="200" height="50" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static01" taborder="1" text="1. 배송기간" left="0" top="Static00:0" width="200" height="50" wordWrap="none" font="bold 13px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static02" taborder="2" left="0" top="Static01:0" height="80" font="13px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" text="-결제 완료 후 수령까지 약 1~3일 소요됩니다.&#13;&#10;-평일(월~금)기준으로 오후 4시 이전까지 결제하시면 당일출고 됩니다.&#13;&#10;-지역에 따라 배송기간이 상이할 수 있습니다.&#13;&#10;-천재지변, 물량 수급 변동 등 예외적인 사유 발생 시 다소 지연될 수 있는 점 양해 부탁드립니다." width="1600"/>
+              <Static id="Static01_00" taborder="4" text="2. 배송비용" left="0" top="Static02:0" width="200" height="50" wordWrap="none" font="bold 13px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static02_00" taborder="3" left="0" top="Static01_00:0" height="90" font="13px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" text="- 기본 배송비는 3,000원이나 전 상품 무료배송 됩니다.&#13;&#10;-제품의 불량/하자 또는 표시되는 광고 및 계약 내용과 다른 경우 해당 상품의 회수(배송)비용은무료이나, &#13;&#10; 고객님의 단순 변심에 의한 교환/반품일 경우 택배비는 고객님 부담입니다.&#13;&#10; 반품 배송비: 3,000원(최초 배송비가 무료인 경우 6,000원 부과), 박스 수가 2개 이상일 경우 박스당 6,000원 부과&#13;&#10; 교환 배송비: 6,000원&#13;&#10;" width="1600"/>
+              <Static id="Static00_00" taborder="5" text="교환 및 반품안내" left="0" top="Static02_00:0" width="200" height="50" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static01_01" taborder="6" text="1. 교환/반품이 가능한 경우" left="0" top="Static00_00:0" width="200" height="50" wordWrap="none" font="bold 13px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static02_01" taborder="7" left="-220" top="Static01_01:0" height="50" font="13px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" width="1600" text="-배송완료일로부터 7일 이내 교환/반품 가능합니다.&#13;&#10;-상품불량, 오배송 시 상품 출고일로부터 15일 이내 교환/반품 가능합니다."/>
+              <Static id="Static01_01_00" taborder="8" text="2. 교환/반품이 불가한 경우" left="0" top="Static02_01:0" width="200" height="50" wordWrap="none" font="bold 13px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static02_01_00" taborder="9" left="0" top="Static01_01_00:0" height="70" font="13px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" width="1600" text="-신선식품(갓 볶은 커피 및 냉장/냉동)을 단순 변심/주문착오로 교환/반품 신청한 경우&#13;&#10;-사용하거나 포장이 훼손되어 상품가치가 훼손된 경우 (단, 제품의 내용을 확인하기 위해 봉인 스티커를 훼손한 경우는 제외.)&#13;&#10;-시간 경과에 따라 상품의 가치가 현저히 감소하여 재판매가 불가능한 경우&#13;&#10;-구매한 상품의 구성품이 누락된 경우(세트상품의 일부의 멸실 혹은 훼손, 부속품, 증정품)"/>
+              <Static id="Static00_00_00" taborder="10" text="환불안내" left="0" top="Static02_01_00:0" width="200" height="50" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static02_01_01" taborder="11" left="0" top="Static00_00_00:0" height="80" font="13px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" width="1600" text="‘전자상거래등에서의소비자보호에관한법률’이 정하는 바에 따라 소비자의 청약철회 후 판매자가 재화 등을 반환 받은 날로부터&#13;&#10;3영업일 이내에 지급 받은 대금의 환급을 정당한 사유 없이 지연하는 때에는 소비자는 지연기간에 대해서&#13;&#10;위 법률의 시행령으로 정하는 이율을 곱하여 산정한 지연이자(지연배상금)을 신청할 수 있습니다."/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="div_review" taborder="5" left="0" top="753" height="1020" right="0" visible="false"/>
+        <Div id="divPage" taborder="6" left="0" top="1773" height="30" right="0" url="Cmm::CmmPaging.xfdl" visible="false" text=""/>
+        <Div id="div_qna" taborder="7" left="200" top="773" height="160" visible="false" width="1200" border="0px none, 0px none, 1px solid black">
+          <Layouts>
+            <Layout>
+              <Static id="Static00" taborder="0" text="Q&amp;A" left="10" top="0" width="120" height="50" font="bold 20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" textAlign="left"/>
+              <Button id="btn_qna" taborder="1" text="문의 작성" left="5" top="60" width="120" height="40" cssclass="btn_goMain" onclick="div_qna_btn_qna_onclick"/>
+              <Div id="Div00" taborder="2" text="Div00" left="0" top="110" width="1200" height="49">
+                <Layouts>
+                  <Layout>
+                    <Static id="Static00" taborder="0" text="답변상태" left="10" top="0" width="100" height="49" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                    <Static id="Static01" taborder="1" text="제목" left="505" top="0" width="100" height="49" textAlign="center" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                    <Static id="Static02" taborder="2" text="작성일" width="100" height="49" right="0" top="0" textAlign="center" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                    <Static id="Static03" taborder="3" text="작성자" top="0" width="100" height="49" right="100" textAlign="center" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="divPage2" taborder="8" text="Div00" left="0" top="1453" height="30" url="Cmm::CmmPaging2.xfdl" width="1600"/>
+        <Div id="divQna" taborder="9" left="200" top="933" width="1200" height="500" text=""/>
+      </Layout>
+    </Layouts>
+    <Objects>
+      <Dataset id="dsProduct">
+        <ColumnInfo>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_TITLE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="PRODUCT_PRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DISCOUNT" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_STOCK" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="PRODUCT_IMAGE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAILIMAGE" type="STRING" size="256"/>
+          <Column id="PRODUCT_NUMBER" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+      <Dataset id="dsReview">
+        <ColumnInfo>
+          <Column id="PURCHASE_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="REVIEW" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsQna">
+        <ColumnInfo>
+          <Column id="QNA_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="QNA_TITLE" type="STRING" size="256"/>
+          <Column id="QNA_CONTENT" type="STRING" size="256"/>
+          <Column id="QNA_DATE" type="STRING" size="256"/>
+          <Column id="QNA_STATUS" type="STRING" size="256"/>
+          <Column id="QNA_ANSWER" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsWishlist">
+        <ColumnInfo>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_TITLE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="PRODUCT_PRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DISCOUNT" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_STOCK" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="PRODUCT_IMAGE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAILIMAGE" type="STRING" size="256"/>
+          <Column id="PRODUCT_NUMBER" type="STRING" size="256"/>
+          <Column id="PRODUCT_TOTALPRICE" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ID" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+      <Dataset id="dsCart">
+        <ColumnInfo>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_TITLE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="PRODUCT_PRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DISCOUNT" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_STOCK" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="PRODUCT_IMAGE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAILIMAGE" type="STRING" size="256"/>
+          <Column id="PRODUCT_NUMBER" type="STRING" size="256"/>
+          <Column id="PRODUCT_TOTALPRICE" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ID" type="STRING" size="256"/>
+          <Column id="CART_CHK" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+      <Dataset id="dsCart2">
+        <ColumnInfo>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_TITLE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="PRODUCT_PRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DISCOUNT" type="STRING" size="256"/>
+          <Column id="PRODUCT_FINALPRICE" type="STRING" size="256"/>
+          <Column id="PRODUCT_CATEGORY" type="STRING" size="256"/>
+          <Column id="PRODUCT_STOCK" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="PRODUCT_IMAGE" type="STRING" size="256"/>
+          <Column id="PRODUCT_DETAILIMAGE" type="STRING" size="256"/>
+          <Column id="PRODUCT_NUMBER" type="STRING" size="256"/>
+          <Column id="PRODUCT_TOTALPRICE" type="STRING" size="256"/>
+          <Column id="CUSTOMER_ID" type="STRING" size="256"/>
+          <Column id="CART_CHK" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+    </Objects>
+    <Script type="xscript5.1"><![CDATA[/**
+*	상품 상세 페이지
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FrameDetail.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/10
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/10		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+this.fv_productNO = "";
+this.fv_productName = "";
+this.fvRecords=0; 			//목록갯수
+this.fvPage=0;	 			//페이지번호
+this.fvRecordsOffset=0;		//시작rownum
+this.fvTotalCount=0;		//전체데이터갯수
+this.fvPageCount=0; 		//실제표출페이지갯수
+this.fvRecords2=0; 			//목록갯수
+this.fvPage2=0;	 			//페이지번호
+this.fvRecordsOffset2=0;		//시작rownum
+this.fvTotalCount2=0;		//전체데이터갯수
+this.fvPageCount2=0; 		//실제표출페이지갯수
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.FrameDetail_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	// 공통함수 적용
+	this.gfnFormOnLoad(this);
+	
+	// 폼 크기 조절
+	var nHeight = this.getLayoutInfo(this.getCurrentLayoutID(), "height");
+	this.parent.parent.fnMainPageOnLoad(nHeight);
+	
+	this.fv_productName = this.parent.objParam.PRODUCT_NAME;
+	
+	if(this.parent.objParam)
+	{
+		// 매치할 상품번호 지정
+		var nRow2 = this.fv_objApp.gdsProduct.findRow("PRODUCT_NAME", this.fv_productName);
+		
+		// 대표 이미지 불러오기
+		var sImg = this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_TITLE");
+		var sImageUrl = "";
+		if(!this.gfnIsNull(sImg)){
+			var serverUrl  = this.gfnGetServerUrl();	
+			var sImageUrl  = serverUrl + "upload_file/Coffee/productImage/image/"	
+			sImageUrl += sImg;	
+		}
+		
+		// 상세 이미지 불러오기
+		var sImg2 = this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_DETAIL");
+		var sImageUrl2 = "";
+		if(!this.gfnIsNull(sImg)){
+			var serverUrl2  = this.gfnGetServerUrl();	
+			var sImageUrl2  = serverUrl2 + "upload_file/Coffee/productImage/image/"	
+			sImageUrl2 += sImg2;	
+		}
+		
+		this.imageViewer_title.set_image(sImageUrl);
+		this.imageViewer_title.PRODUCT_NO = this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_NO");
+		this.imageViewer_title.set_stretch("fit");
+		this.div_detail.form.div_name.form.sta_name.set_text(this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_NAME"));
+		this.div_detail.form.div_name.form.sta_name.set_font("bold 24pt Arial");
+		this.div_detail.form.div_name.form.sta_discount.set_text(this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_DISCOUNT") + "%");
+		this.div_detail.form.div_name.form.sta_discount.set_font("bold 24pt Arial");
+		this.div_detail.form.div_name.form.sta_discount.set_color("red");
+		this.div_detail.form.div_name.form.sta_discount.set_fittocontents("width");
+		this.div_detail.form.div_name.form.sta_priceF.set_text(parseInt(this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_FINALPRICE")).toLocaleString() + "원");
+		this.div_detail.form.div_name.form.sta_priceF.set_font("bold 26pt Arial");
+		this.div_detail.form.div_name.form.sta_priceF.set_fittocontents("width");
+		this.div_detail.form.div_name.form.sta_price.set_text(parseInt(this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_PRICE")).toLocaleString() + "원");
+		this.div_detail.form.div_name.form.sta_price.set_font("10pt Arial");
+		this.div_detail.form.div_name.form.sta_price.set_color("lightgray");
+		this.div_detail.form.div_name.form.sta_price.set_textDecoration("line_through");
+		this.div_detail.form.div_name.form.sta_price.set_fittocontents("width");
+		this.div_detail.form.sta_brandC.set_text(this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_BRAND"));
+		this.div_detail.form.sta_codeC.set_text(this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_NO"));
+		this.div_info.form.imageViewer_detail.set_image(sImageUrl2);
+		this.div_info.form.imageViewer_detail.PRODUCT_NO = this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_NO");
+		this.div_info.form.imageViewer_detail.set_stretch("fit");
+		var money = (parseInt(this.fv_objApp.gdsProduct.getColumn(nRow2, "PRODUCT_FINALPRICE")) * parseInt(this.div_detail.form.div_num.form.sta_numC.text)).toLocaleString();
+		this.div_detail.form.sta_codeC00.set_text(money + "원");
+	}
+	
+	// 찜 목록 가져오기
+	this.get_wishlist();
+	if(this.dsWishlist.getRowCount() == 1)
+	{
+		this.div_detail.form.btn_wish.set_cssclass("btn_wished");
+	} else
+	{
+		this.div_detail.form.btn_wish.set_cssclass("btn_wishlist");
+	}
+	
+	// 장바구니 목록 가져오기
+	this.get_cart();
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "getReview":
+				break;
+			case "getQna":
+				break;
+			case "saveWishlist":
+				break;
+			case "getWishlist":
+				break;
+			case "saveCart":
+				this.gfnAlert("msg.save.cart");
+				break;
+			case "getCartlist":
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+// 리뷰 페이지
+this.fnPageInit = function()
+{
+// 	var nHeight = this.getLayoutInfo(this.getCurrentLayoutID(), "height");
+// 	this.parent.parent.fnMainPageOnLoad(nHeight);
+	
+	this.fvTotalCount = this.dsReview.getRowCount();
+	
+	this.fvRecords=10; 								 //목록갯수
+	this.fvPage=0;	 								 //페이지번호
+	this.fvRecordsOffset=0;							 //시작rownum
+	this.fvPageCount = 10;							 //실제표출페이지갯수
+	this.fnPagingSetting();    
+};
+
+// 문의 페이지
+this.fnPageInit2 = function()
+{
+// 	var nHeight = this.getLayoutInfo(this.getCurrentLayoutID(), "height");
+// 	this.parent.parent.fnMainPageOnLoad(nHeight);
+	this.fvTotalCount2 = this.dsQna.getRowCount();
+	this.fvRecords2=10; 								 //목록갯수
+	this.fvPage2=0;	 								 //페이지번호
+	this.fvRecordsOffset2=0;							 //시작rownum
+	this.fvPageCount2 = 10;							 //실제표출페이지갯수
+	this.fnPagingSetting2();    
+};
+
+// @description 페이징만들기
+this.fnPagingSetting = function()
+{
+	this.fvTotalCount = this.dsReview.getRowCount();
+	
+	this.divPage.form.fnCreatePage("fnPagingCallback",
+									this.fvTotalCount,
+									this.fvRecords,
+									this.fvPage,
+									this.fvPageCount
+	);
+};
+
+this.fnPagingSetting2 = function()
+{
+	this.fvTotalCount2 = this.dsQna.getRowCount();
+	
+	this.divPage2.form.fnCreatePage("fnPagingCallback2",
+									this.fvTotalCount2,
+									this.fvRecords2,
+									this.fvPage2,
+									this.fvPageCount2
+	);
+};
+
+this.fnPagingCallback = function(nPage, nRecordsOffset)
+{	
+	this.fvPage = nPage; 				
+	this.fvRecordsOffset = nRecordsOffset;
+	this.fnPagingSetting();
+	this.fn_create_review();
+};
+
+this.fnPagingCallback2 = function(nPage2, nRecordsOffset2)
+{	
+	this.fvPage2 = nPage2; 				
+	this.fvRecordsOffset2 = nRecordsOffset2;
+	this.fnPagingSetting2();
+	this.fn_create_qna();
+};
+
+// 리뷰 동적생성
+this.fn_create_review = function()
+{
+	if(this.isValidObject(this.div_review))
+	{
+		var objDivMain = this.removeChild("div_review"); 
+		objDivMain.destroy(); 
+		objDivMain = null;
+
+		var objDivMain = new Div();  //내가 만들려고하는 오브젝트, 그리드를 만들고싶으면 new grid(); 콤보도 마찬가지로 표현.. 
+		objDivMain.init("div_review", 200, 753, 1200, 1020); // 컴포넌트에 대한 초기값, (아이디, left, top, width, height) 
+		this.addChild("div_review", objDivMain); // 생성했는데 화면에다가 붙여주는 것
+		objDivMain.show();  // 화면에보여줄려고 하는 메소드 show 
+	}
+	
+	var startIdx = this.fvRecordOffset;
+	var endIdx = Math.min(startIdx + this.fvRecords, this.dsReview.getRowCount());
+	var xPos = 0;  
+	var yPos = 0; 
+ 	this.dsReview.set_rowposition(0);
+	var total = this.dsReview.getRowCount();
+	var start = nexacro.toNumber(this.fvRecordsOffset);
+	var end = 0;
+	
+	if(start + 10 <= total)
+	{
+		var end = start + 10;
+	} else {
+		var end = total;
+	}
+	
+	for(var i = start; i < end; i++)
+	{	
+		if (((i)%10) == 0)
+		{
+			xPos = 0;
+			yPos = 10;
+ 		}else {	
+			yPos = yPos + 100;
+		}
+		
+		var objDiv = "objDiv" + i;
+		objDiv = new Div();  //내가 만들려고하는 오브젝트, 그리드를 만들고싶으면 new grid(); 콤보도 마찬가지로 표현.. 
+		objDiv.init("div" + i, xPos, yPos, 1600, 100); // 컴포넌트에 대한 초기값, (아이디, left, top, width, height) 
+		this.div_review.form.addChild("div" + i, objDiv); // 생성했는데 화면에다가 붙여주는 것
+		objDiv.set_border("1px none black, 1px none black, 1px solid black");
+		objDiv.show();  // 화면에보여줄려고 하는 메소드 show 
+		
+		var objDivTmp = "div"+i;
+		objDivTmp = this.div_review.form.components[objDivTmp];
+		
+		var objStatic0 = new Static();
+		var sId = this.dsReview.getColumn(i, "USER_ID");
+		objStatic0.init("sta0", 0, 0, 300, 50);
+		objDivTmp.form.addChild("sta0", objStatic0);
+		objStatic0.set_text(sId);
+		objStatic0.set_font("bold 20px Arial");
+		objStatic0.show();
+		
+		var objStatic1 = new Static();
+		var sReview = this.dsReview.getColumn(i, "REVIEW");
+		objStatic1.init("sta1", 0, 50, 1600, 49);
+		objDivTmp.form.addChild("sta1", objStatic1);
+		objStatic1.set_text(sReview);
+		objStatic1.set_font("20px Arial");
+		objStatic1.show();
+	}
+}
+
+// 문의 동적생성
+this.fn_create_qna = function()
+{
+	if(this.isValidObject(this.divQna))
+	{
+		var objDivMain = this.removeChild("divQna"); 
+		objDivMain.destroy(); 
+		objDivMain = null;
+		var objDivMain = new Div();  //내가 만들려고하는 오브젝트, 그리드를 만들고싶으면 new grid(); 콤보도 마찬가지로 표현.. 
+		objDivMain.init("divQna", 200, 933, 1200, 500); // 컴포넌트에 대한 초기값, (아이디, left, top, width, height) 
+		this.addChild("divQna", objDivMain); // 생성했는데 화면에다가 붙여주는 것
+		objDivMain.show();  // 화면에보여줄려고 하는 메소드 show 
+	}
+	
+	var startIdx = this.fvRecordOffset2;
+	var endIdx = Math.min(startIdx + this.fvRecords2, this.dsQna.getRowCount());
+	var xPos = 0;  
+	var yPos = 0; 
+ 	this.dsQna.set_rowposition(0);
+	var total = this.dsQna.getRowCount();
+	var start = nexacro.toNumber(this.fvRecordsOffset2);
+	var end = 0;
+	
+	if(start + 10 <= total)
+	{
+		var end = start + 10;
+	} else {
+		var end = total;
+	}
+	
+	for(var i = start; i < end; i++)
+	{	
+		if (((i)%10) == 0)
+		{
+			xPos = 0;
+			yPos = 10;
+ 		}else {	
+			yPos = yPos + 50;
+		}
+	
+		var objDiv = "objDiv" + i;
+		objDiv = new Div();  //내가 만들려고하는 오브젝트, 그리드를 만들고싶으면 new grid(); 콤보도 마찬가지로 표현.. 
+		objDiv.init("div" + i, xPos, yPos, 1200, 50); // 컴포넌트에 대한 초기값, (아이디, left, top, width, height) 
+		this.divQna.form.addChild("div" + i, objDiv); // 생성했는데 화면에다가 붙여주는 것
+		objDiv.set_border("1px none black, 1px none black, 1px solid black");
+		objDiv.show();  // 화면에보여줄려고 하는 메소드 show 
+		var objDivTmp = "div"+i;
+		objDivTmp = this.divQna.form.components[objDivTmp];
+		
+		var objStatic0 = new Static();
+		var sAnswer = "";
+		
+		if(this.dsQna.getColumn(i, "QNA_STATUS") == 'n')
+		{
+			sAnswer = "답변대기중";
+		} else
+		{
+			sAnswer = "답변완료";
+		}
+		
+		objStatic0.init("sta0", 10, 0, 100, 49);
+		objDivTmp.form.addChild("sta0", objStatic0);
+		objStatic0.set_text(sAnswer);
+		objStatic0.set_font("18px Arial");
+		objStatic0.QNA_NO = this.dsQna.getColumn(i, "QNA_NO");
+		objStatic0.show();
+		objDivTmp.form.sta0.addEventHandler("onclick", this.fnQna, this);
+		;
+		
+		var objStatic1 = new Static();
+		var sTitle = this.dsQna.getColumn(i, "QNA_TITLE");
+		objStatic1.init("sta1", 110, 0, 890, 49);
+		objDivTmp.form.addChild("sta1", objStatic1);
+		objStatic1.set_text(sTitle);
+		objStatic1.set_font("18px Arial");
+		objStatic1.set_textAlign("center");
+		objStatic1.QNA_NO = this.dsQna.getColumn(i, "QNA_NO");
+		objStatic1.show();
+		objDivTmp.form.sta1.addEventHandler("onclick", this.fnQna, this);
+		
+		var objStatic2 = new Static();
+		var sMember = this.dsQna.getColumn(i, "USER_ID");
+		objStatic2.init("sta2", 1000, 0, 100, 49);
+		objDivTmp.form.addChild("sta2", objStatic2);
+		objStatic2.set_text(sMember);
+		objStatic2.set_font("18px Arial");
+		objStatic2.set_textAlign("center");
+		objStatic2.QNA_NO = this.dsQna.getColumn(i, "QNA_NO");
+		objStatic2.show();
+		objDivTmp.form.sta2.addEventHandler("onclick", this.fnQna, this);
+		
+		var objStatic3 = new Static();
+		var sDate = this.dsQna.getColumn(i, "QNA_DATE");
+		objStatic3.init("sta3", 1100, 0, 100, 49);
+		objDivTmp.form.addChild("sta3", objStatic3);
+		objStatic3.set_text(sDate);
+		objStatic3.set_font("18px Arial");
+		objStatic3.set_textAlign("center");
+		objStatic3.QNA_NO = this.dsQna.getColumn(i, "QNA_NO");
+		objStatic3.show();
+		objDivTmp.form.sta3.addEventHandler("onclick", this.fnQna, this);
+	}
+}
+
+// 리뷰 가져오기
+this.get_review = function()
+{
+	this.fv_productName = this.parent.objParam.PRODUCT_NAME;
+	this.dsProduct.setColumn(0, "PRODUCT_NAME", this.fv_productName);
+	
+	this.transaction("getReview",
+					 "SvcUrl::edu/getReview.do",
+					 "dsProduct=dsProduct",
+					 "dsReview=dsReview",
+					 "",
+					 "fn_callback",
+					 false)
+}
+
+// 문의 가져오기
+this.get_qna = function()
+{
+	this.fv_productName = this.parent.objParam.PRODUCT_NAME;
+	this.dsProduct.setColumn(0, "PRODUCT_NAME", this.fv_productName);
+
+	this.transaction("getQna",
+					 "SvcUrl::edu/getQna.do",
+					 "dsProduct=dsProduct",
+					 "dsQna=dsQna",
+					 "",
+					 "fn_callback",
+					 false)
+}
+
+// 답변 완료된 문의 팝업
+this.fnQna = function(obj, e)
+{
+	this.fv_objApp.av_qnaNo = obj.QNA_NO;
+	var nRow = this.dsQna.findRow("QNA_NO", obj.QNA_NO);
+	if(this.dsQna.getColumn(nRow, "QNA_STATUS") == 'y')
+	{
+		var CF = new ChildFrame();
+		var strName = "chf";
+		var nLeft = 0;
+		var nTop = 0;
+		var nWidth = 800;
+		var nHeight = 300;
+		var nRight = null;
+		var nBottom = null;
+		var strUrl = "Temp::Temp_QnA_Answer.xfdl";
+	
+		CF.init(strName, nLeft, nTop, nWidth, nHeight, nRight, nBottom, strUrl);
+		CF.set_openalign("center middle");
+		CF.set_titlebarheight("40px");
+		CF.showModal();	
+	} else
+	{
+		this.gfnAlert("msg.answer.not");
+	}
+}
+
+// 찜 목록 가져오기
+	this.get_wishlist = function()
+	{
+		this.fv_productName = this.parent.objParam.PRODUCT_NAME;
+		this.dsProduct.setColumn(0, "PRODUCT_NAME", this.fv_productName);
+		this.dsProduct.setColumn(0, "USER_ID", this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+	
+		this.transaction("getWishlist",
+						 "SvcUrl::edu/getWishlist.do",
+						 "dsProduct=dsProduct",
+						 "dsWishlist=dsWishlist",
+						 "",
+						 "fn_callback",
+						 false)
+	}
+	
+// 장바구니 목록 가져오기
+this.get_cart = function()
+{
+	this.fv_productName = this.parent.objParam.PRODUCT_NAME;
+	this.dsProduct.setColumn(0, "PRODUCT_NAME", this.fv_productName);
+	this.dsProduct.setColumn(0, "USER_ID", this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+	
+	this.transaction("getCartlist",
+					 "SvcUrl::edu/getCartlist.do",
+					 "dsProduct=dsProduct",
+					 "dsCart2=dsCart",
+					 "",
+					 "fn_callback",
+					 false)
+}
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 찜 버튼
+this.div_detail_btn_wish_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	if(this.fv_objApp.gdsMember.getRowCount() == 0)
+	{
+		this.gfnAlert("msg.after.login");
+	} else{
+		var sCss = (obj.cssclass == "btn_wishlist" ? "btn_wished" : "btn_wishlist");
+		obj.set_cssclass(sCss);
+		if(obj.cssclass == "btn_wished")
+		{	
+			// 찜에 추가
+			this.dsWishlist.clearData();
+			this.dsWishlist.addRow();
+			var nRow = this.fv_objApp.gdsProduct.findRow("PRODUCT_NAME", this.fv_productName);
+			this.dsWishlist.copyRow(0, this.fv_objApp.gdsProduct, nRow);
+			this.dsWishlist.setColumn(0, "CUSTOMER_ID", this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+			var strSvcUrl = "edu/saveWishlist.do";
+			var inData = "dsWishlist=dsWishlist:U";
+			var outData = "";
+			var strArg = "";
+
+			this.gfnTransaction("saveWishlist", strSvcUrl, inData, outData, strArg, "fn_callback", false);
+			
+		} else{
+			// 찜에서 삭제
+			var nRow = this.dsWishlist.findRow("PRODUCT_NAME", this.fv_productName);
+
+			this.dsWishlist.deleteRow(nRow);
+			
+			var strSvcUrl = "edu/saveWishlist.do";
+			var inData = "dsWishlist=dsWishlist:U";
+			var outData = "";
+			var strArg = "";
+
+			this.gfnTransaction("saveWishlist", strSvcUrl, inData, outData, strArg, "fn_callback", false);
+		}
+	
+	
+	}
+	
+};
+
+// 수량 - 1
+this.div_detail_div_num_btn_minus_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var nRow = this.fv_objApp.gdsProduct.findRow("PRODUCT_NAME", this.fv_productName);
+	var number = parseInt(this.div_detail.form.div_num.form.sta_numC.text) - 1;
+	var money = (parseInt(this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_FINALPRICE")) * number).toLocaleString();
+	
+	if(number >= 1)
+	{
+		this.div_detail.form.div_num.form.sta_numC.set_text(number);
+		this.div_detail.form.sta_codeC00.set_text(money + "원");
+	}
+};
+
+// 수량 + 1
+this.div_detail_div_num_btn_plus_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var nRow = this.fv_objApp.gdsProduct.findRow("PRODUCT_NAME", this.fv_productName);
+	var number = parseInt(this.div_detail.form.div_num.form.sta_numC.text) + 1;
+	var money = (parseInt(this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_FINALPRICE")) * number).toLocaleString();
+	
+	if(number <= this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_STOCK"))
+	{
+		this.div_detail.form.div_num.form.sta_numC.set_text(number);
+		this.div_detail.form.sta_codeC00.set_text(money + "원");
+	} else {
+		this.gfnAlert("msg.lack.stock");
+	}
+};
+
+
+// 구매하기
+this.div_detail_btn_buy_onclick = function(obj, e)
+{
+	if(this.fv_objApp.gdsMember.getRowCount() == 1)
+	{
+		trace("abc");
+		var nRow = this.fv_objApp.gdsProduct.findRow("PRODUCT_NAME", this.fv_productName);
+		var number = this.div_detail.form.div_num.form.sta_numC.text;
+		this.fv_objApp.gdsProduct.setColumn(nRow, "PRODUCT_NUMBER", number);
+		this.parent.parent.vscrollbar.set_pos(0);
+		this.go("Frame::FrameBought.xfdl");
+	} else {
+		this.go("Frame::FrameLogin.xfdl");
+	}
+};
+
+// 탭 클릭시
+this.tab_detail_onchanged = function(obj:nexacro.Tab,e:nexacro.TabIndexChangeEventInfo)
+{
+	var tabIndex = this.tab_detail.tabindex;
+	
+	switch(tabIndex) 
+	{
+	case 0:
+		this.div_info.set_visible(true);
+		this.div_notice.set_visible(false);
+		this.div_review.set_visible(false);
+		this.divPage.set_visible(false);
+		this.div_qna.set_visible(false);
+		this.divQna.set_visible(false);
+		this.divPage2.set_visible(false);
+		this.parent.parent.fnMainPageOnLoad(3673);
+		break;
+	case 1:
+		this.div_info.set_visible(false);
+		this.div_notice.set_visible(true);
+		this.div_review.set_visible(false);
+		this.divPage.set_visible(false);
+		this.div_qna.set_visible(false);
+		this.divQna.set_visible(false);
+		this.divPage2.set_visible(false);
+		this.parent.parent.fnMainPageOnLoad(1600);
+		break;
+	case 2:
+		this.div_info.set_visible(false);
+		this.div_notice.set_visible(false);
+		this.div_review.set_visible(true);
+		this.divPage.set_visible(true);
+		this.div_qna.set_visible(false);
+		this.divQna.set_visible(false);
+		this.divPage2.set_visible(false);
+		this.get_review();
+		this.fn_create_review();
+		this.fnPageInit();
+		this.parent.parent.fnMainPageOnLoad(1803);
+		break;
+	case 3:
+		this.div_info.set_visible(false);
+		this.div_notice.set_visible(false);
+		this.div_review.set_visible(false);
+		this.divPage.set_visible(false);
+		this.div_qna.set_visible(true);
+		this.divPage2.set_visible(true);
+		this.get_qna();
+		this.fn_create_qna();
+		this.fnPageInit2();
+		this.parent.parent.fnMainPageOnLoad(1483);
+		break;
+	default:
+	}
+};
+
+// 문의 작성
+this.div_qna_btn_qna_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var CF = new ChildFrame();
+	var strName = "chf";
+	var nLeft = 0;
+	var nTop = 0;
+	var nWidth = 800;
+	var nHeight = 300;
+	var nRight = null;
+	var nBottom = null;
+	var strUrl = "Temp::Temp_Q&A.xfdl";
+	
+	this.fv_objApp.av_productName = this.parent.objParam.PRODUCT_NAME;
+	var nRow = this.fv_objApp.gdsProduct.findRow("PRODUCT_NAME", this.fv_objApp.av_productName);
+	this.fv_objApp.av_productNo = this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_NO");
+	this.fv_objApp.av_brand = this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_BRAND");
+	
+	CF.init(strName, nLeft, nTop, nWidth, nHeight, nRight, nBottom, strUrl);
+	CF.set_openalign("center middle");
+	CF.set_titlebarheight("40px");
+	
+	var objFrame = new ChildFrame();
+	var objParentFrame = this.getOwnerFrame();
+	
+	CF.showModal(objParentFrame, "", this, "fnpopupCallback");	
+};
+
+this.fnpopupCallback = function(popid, rtnvalue)
+{
+	this.get_qna();
+	this.fn_create_qna();
+}
+
+// 장바구니에 추가
+this.div_detail_btn_cart_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.get_cart();
+	
+	if(this.fv_objApp.gdsMember.getRowCount() == 1)
+	{
+		if(this.dsCart2.getRowCount() == 0)
+		{
+			this.dsCart.clearData();
+			this.dsCart.addRow();
+			var nRow = this.fv_objApp.gdsProduct.findRow("PRODUCT_NAME", this.fv_productName);
+			var number = this.div_detail.form.div_num.form.sta_numC.text;
+			var totalPrice = this.fv_objApp.gdsProduct.getColumn(nRow, "PRODUCT_FINALPRICE") * number;
+			this.dsCart.copyRow(0, this.fv_objApp.gdsProduct, nRow);
+			this.dsCart.setColumn(0, "PRODUCT_NUMBER", number);
+			this.dsCart.setColumn(0, "PRODUCT_TOTALPRICE", totalPrice);
+			this.dsCart.setColumn(0, "CUSTOMER_ID", this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+			this.dsCart.setColumn(0, "CART_CHK", '0');
+	
+			var strSvcUrl = "edu/saveCart.do";
+			var inData = "dsCart=dsCart:U";
+			var outData = "";
+			var strArg = "";
+
+			this.gfnTransaction("saveCart", strSvcUrl, inData, outData, strArg, "fn_callback", false);
+		} else
+		{
+			this.gfnAlert("msg.after.cart");
+		}
+		
+		
+	} else
+	{
+		this.gfnAlert("msg.after.login");
+	}
+	
+	
+};
+]]></Script>
+  </Form>
+</FDL>

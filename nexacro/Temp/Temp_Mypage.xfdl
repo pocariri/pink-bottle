@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_Product" width="1040" height="631" titletext="New Form" onload="Temp_Product_onload">
+    <Layouts>
+      <Layout height="631" mobileorientation="landscape" width="1040">
+        <Static id="Static00" taborder="1" text="Static00" left="0" top="0" width="50%" height="50%" background="pink" visible="false"/>
+        <Div id="div_data" taborder="0" top="Static00:-80%" text="" height="450" width="800" left="Static00:-400">
+          <Layouts>
+            <Layout>
+              <Div id="div_no" taborder="0" left="0" top="0" height="40" background="white" right="0" border="1px solid slategray, 0px none">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_id" taborder="0" text="  아이디" left="0" top="1" width="120" bottom="1" background="#a78bfa"/>
+                    <Edit id="edt_id" taborder="1" left="sta_id:10" top="5" width="180" bottom="5" readonly="true"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00" taborder="1" left="0" top="div_no:-1" height="40" background="white" right="0" border="1px solid slategray, 0px none">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_name" taborder="0" text="  비밀번호" left="0" top="1" width="120" bottom="1" background="#a78bfa"/>
+                    <Edit id="edt_pw" taborder="1" left="sta_name:10" top="5" width="180" bottom="5"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_01" taborder="2" left="0" top="div_no00:-1" height="40" background="white" right="0" border="1px solid slategray, 0px none">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_name" taborder="0" text="  성명" left="0" top="1" width="120" bottom="1" background="#a78bfa"/>
+                    <Edit id="edt_name" taborder="1" left="sta_name:10" top="5" width="180" bottom="5" readonly="true"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no01" taborder="3" left="0" top="div_no00_01:-1" height="40" background="white" right="0" border="1px solid slategray, 0px none">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_birth" taborder="0" text="  생년월일" left="0" top="1" width="120" bottom="1" background="#a78bfa"/>
+                    <Calendar id="cal_birth" taborder="1" left="sta_birth:10" top="5" width="180" bottom="5" readonly="true"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_02_00" taborder="6" left="0" top="div_no01:-1" height="40" background="white" border="1px solid slategray, 0px none" right="0">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_brand" taborder="0" text="  브랜드명" left="0" top="1" width="120" bottom="1" background="#a78bfa"/>
+                    <Edit id="edt_brand" taborder="1" left="sta_brand:10" top="5" width="180" bottom="5"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_02_01" taborder="7" left="0" top="div_no00_02_00:-1" height="40" background="white" border="1px solid slategray, 0px none" right="0">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_email" taborder="0" text="  이메일" left="0" top="1" width="120" bottom="1" background="#a78bfa"/>
+                    <Edit id="edt_email" taborder="1" left="sta_email:10" top="5" bottom="5" right="10" readonly="true"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_02" taborder="4" left="0" top="div_no00_02_01:-1" height="40" background="white" border="1px solid slategray, 0px none" right="0">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_phone" taborder="0" text="  휴대폰" left="0" top="1" width="120" bottom="1" background="#a78bfa"/>
+                    <Edit id="edt_phone" taborder="1" left="sta_phone:10" top="5" width="180" bottom="5" readonly="false"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_01_00" taborder="5" left="0" top="div_no00_02:-1" background="white" right="0" border="1px solid slategray, 0px none" height="40">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta__address" taborder="0" text="  주소" left="0" top="1" width="120" bottom="1" background="#a78bfa"/>
+                    <Edit id="edt_post" taborder="1" left="sta__address:10" top="5" width="75" bottom="5" readonly="true"/>
+                    <Button id="btn_address" taborder="3" text="우편번호 찾기" left="edt_post:5" top="5" width="79" height="28" onclick="div_data_div_no00_01_00_btn_address_onclick" cssclass="btn_goMain"/>
+                    <Edit id="edt_address" taborder="2" left="btn_address:5" top="5" bottom="5" right="10" readonly="true"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Div id="div_no00_01_00_00" taborder="8" left="0" top="div_no00_01_00:-1" background="white" right="1" border="1px solid slategray, 0px none" height="40">
+                <Layouts>
+                  <Layout>
+                    <Static id="sta_detail" taborder="0" text="  상세주소" left="0" top="1" width="120" bottom="1" background="#a78bfa"/>
+                    <Edit id="edt_detail" taborder="1" left="sta_detail:10" top="5" right="10" bottom="5"/>
+                  </Layout>
+                </Layouts>
+              </Div>
+              <Button id="btn_delete" taborder="10" text="회원탈퇴" width="100" height="35" top="div_no00_01_00_00:10" onclick="div_data_btn_delete_onclick" cssclass="btn_goMain" left="405"/>
+              <Button id="btn_save" text="저장" top="div_no00_01_00_00:10" height="35" taborder="9" width="100" onclick="div_data_btn_save_onclick" cssclass="btn_mymy" right="405"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <WebView id="webPost" taborder="2" left="822" top="431" width="161" height="142" visible="false" onusernotify="webPost_onusernotify"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	상품관리
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_Product.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/06
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/06		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Temp_Product_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	this.gfnFormOnLoad(this);
+	this.div_data.form.div_no.form.edt_id.set_value(this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fnCallback = function(id, nErrCode, sErrMsg) { 
+	if(nErrCode < 0) 
+	{
+		this.alert("error" + sErrMsg);
+		return;
+	}
+	
+	switch(id) 
+	{
+	case "save":
+		this.gfnAlert("msg.save");
+		break;
+	default:
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 우편번호 찾기
+this.div_data_div_no00_01_00_btn_address_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.gfnPostSearchDaum(this.webPost);
+};
+
+
+// WebView에서 값 가져오기
+this.webPost_onusernotify = function(obj:nexacro.WebView,e:nexacro.WebUserNotifyEventInfo)
+{
+	var sPost = e.userdata;
+	
+	if(sPost.indexOf("OK!!!:::") == 0)
+	{
+		var arrAdd = sPost.split(":::");
+		
+		this.div_data.form.div_no00_01_00.form.edt_post.set_value(arrAdd[3]);
+		this.div_data.form.div_no00_01_00.form.edt_address.set_value(arrAdd[6]);
+	}
+};
+
+// 저장(수정값 저장)
+this.div_data_btn_save_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var strSvcUrl = "edu/saveMember.do"
+	var inData = "dsMember=gdsMember:U"
+	var outData = ""
+	var strArg = ""
+
+	this.gfnTransaction("save", strSvcUrl, inData, outData, strArg, "fnCallback", false);	
+};
+
+// 회원 탈퇴
+this.div_data_btn_delete_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var CF = new ChildFrame();
+	var strName = "chf";
+	var nLeft = 0;
+	var nTop = 0;
+	var nWidth = 400;
+	var nHeight = 400;
+	var nRight = null;
+	var nBottom = null;
+	var strUrl = "Temp::Temp_Popup.xfdl";
+	
+	CF.init(strName, nLeft, nTop, nWidth, nHeight, nRight, nBottom, strUrl);
+	CF.set_openalign("center middle");
+	CF.set_titlebarheight("40px");
+	CF.showModal();	
+};
+]]></Script>
+    <Objects/>
+    <Bind>
+      <BindItem id="item0" compid="div_data.form.div_no.form.edt_id" propid="value" datasetid="gdsMember" columnid="USER_ID"/>
+      <BindItem id="item1" compid="div_data.form.div_no00.form.edt_pw" propid="value" datasetid="gdsMember" columnid="USER_PW"/>
+      <BindItem id="item2" compid="div_data.form.div_no00_01.form.edt_name" propid="value" datasetid="gdsMember" columnid="USER_NAME"/>
+      <BindItem id="item3" compid="div_data.form.div_no01.form.cal_birth" propid="value" datasetid="gdsMember" columnid="USER_BIRTH"/>
+      <BindItem id="item4" compid="div_data.form.div_no00_02_00.form.edt_brand" propid="value" datasetid="gdsMember" columnid="USER_BRAND"/>
+      <BindItem id="item5" compid="div_data.form.div_no00_02_01.form.edt_email" propid="value" datasetid="gdsMember" columnid="USER_EMAIL"/>
+      <BindItem id="item6" compid="div_data.form.div_no00_02.form.edt_phone" propid="value" datasetid="gdsMember" columnid="USER_PHONE"/>
+      <BindItem id="item7" compid="div_data.form.div_no00_01_00.form.edt_post" propid="value" datasetid="gdsMember" columnid="USER_ADDR_POST"/>
+      <BindItem id="item8" compid="div_data.form.div_no00_01_00.form.edt_address" propid="value" datasetid="gdsMember" columnid="USER_ADDR_MAIN"/>
+      <BindItem id="item9" compid="div_data.form.div_no00_01_00_00.form.edt_detail" propid="value" datasetid="gdsMember" columnid="USER_ADDR_DETAIL"/>
+    </Bind>
+  </Form>
+</FDL>

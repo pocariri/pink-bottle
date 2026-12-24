@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_Popup" width="400" height="400" titletext="회원탈퇴" onload="Temp_Popup_onload">
+    <Layouts>
+      <Layout height="400" mobileorientation="landscape" width="400">
+        <Static id="Static00" taborder="0" text="정말 탈퇴하시겠습니까?" left="0" top="30" height="100" right="0" textAlign="center"/>
+        <Button id="btn_yes" taborder="1" text="예" left="50" top="Static00:50" width="120" height="50" onclick="btn_yes_onclick" cssclass="btn_goMain"/>
+        <Button id="btn_no" taborder="2" text="아니요" top="Static00:50" width="120" height="50" right="50" onclick="btn_no_onclick" cssclass="btn_mymy"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	회원탈퇴 팝업
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_Popup.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/06
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/06		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Temp_Popup_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	this.gfnFormOnLoad(this);
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fnCallback = function(id, nErrCode, sErrMsg) { 
+	if(nErrCode < 0) 
+	{
+		this.alert("error" + sErrMsg);
+		return;
+	}
+	
+	switch(id) 
+	{
+	case "save":
+		this.fv_objApp.mainframe.VFrameSet00.set_separatesize("0,0,*");
+		//this.gfnAlert("msg.delete.member");
+		this.close();
+		break;
+	default:
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 회원탈퇴
+this.btn_yes_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{	
+	//this.fv_objApp.av_frameMain.div_main_category_btn_logout_onclick();
+	this.fv_objApp.gdsMember.deleteRow(this.fv_objApp.gdsMember.rowposition);
+	
+	var strSvcUrl = "edu/saveMember.do"
+	var inData = "dsMember=gdsMember:U"
+	var outData = ""
+	var strArg = ""
+
+	this.gfnTransaction("save", strSvcUrl, inData, outData, strArg, "fnCallback");
+};
+
+// 팝업종료
+this.btn_no_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.close();
+};
+
+
+]]></Script>
+  </Form>
+</FDL>

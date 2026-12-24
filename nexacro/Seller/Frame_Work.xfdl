@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Frame_Work" width="1040" height="680" titletext="New Form" onload="Frame_Work_onload" onactivate="Frame_Work_onactivate">
+    <Layouts>
+      <Layout height="680" mobileorientation="landscape" width="1040">
+        <Button id="btn_myMenu" taborder="0" left="5" top="5" width="20" height="20" cssclass="btn_WF_Mymnu" onclick="btn_my_onclick"/>
+        <Static id="sta_title" taborder="1" text="Static00" left="btn_myMenu:5" top="5" width="500" height="20"/>
+        <Div id="div_work" taborder="2" text="Div00" left="0" right="0" top="40" bottom="0"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	판매자 페이지 내용
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Seller
+*	@FileName Frame_Work.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/06
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/06		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_menuId = "";
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Frame_Work_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	var objCF = this.getOwnerFrame();
+	
+	trace("abc" + this.getOwnerFrame());
+	
+	this.fv_menuId = objCF.param.MENU_ID;
+	var sMenuName = objCF.param.MENU_NAME;
+	var sFormUrl = objCF.param.FORM_URL;
+	
+	this.sta_title.set_text(sMenuName);
+	this.div_work.set_url(sFormUrl);
+	
+	trace(this.fv_objApp.gdsmyMenu.findRow("MENU_ID", this.fv_menuId));
+	
+	var nRow = this.fv_objApp.gdsmyMenu.findRow("MENU_ID", this.fv_menuId);
+
+	if(nRow > -1)
+	{
+		this.btn_myMenu.set_cssclass("btn_WF_MymnuS");
+	}
+};
+
+this.Frame_Work_onactivate = function(obj:nexacro.Form,e:nexacro.ActivateEventInfo)
+{
+	var sId = this.getOwnerFrame().name;
+	this.fv_objApp.av_frameMdi.form.fnTabFocus(sId);
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 즐겨찾기 버튼
+this.btn_my_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var sCss = (obj.cssclass == "btn_WF_Mymnu" ? "btn_WF_MymnuS" : "btn_WF_Mymnu");
+	obj.set_cssclass(sCss);
+	
+	if(obj.cssclass == "btn_WF_MymnuS")
+	{
+		// 즐겨찾기 등록
+		var nRow = this.fv_objApp.gdsMenu.findRow("MENU_ID", this.fv_menuId);
+		var nNewRow = this.fv_objApp.gdsmyMenu.addRow();
+		this.fv_objApp.gdsmyMenu.copyRow(nNewRow, this.fv_objApp.gdsMenu, nRow);
+	} else{
+		//즐겨찾기 삭제
+		var nRow = this.fv_objApp.gdsmyMenu.findRow("MENU_ID", this.fv_menuId);
+		this.fv_objApp.gdsmyMenu.deleteRow(nRow);
+	}
+	
+	var sUserId = this.fv_objApp.gdsMember.getColumn(0, "USER_ID");
+	trace(sUserId);
+	
+	nexacro.setPrivateProfile(sUserId, this.fv_objApp.gdsmyMenu.saveXML());
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+]]></Script>
+  </Form>
+</FDL>

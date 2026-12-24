@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_QnA_Answer" width="800" height="300" titletext="New Form" onload="Temp_QnA_Answer_onload">
+    <Layouts>
+      <Layout height="300" mobileorientation="landscape" width="800">
+        <Static id="sta_title0" taborder="0" text="제목" left="20" top="20" width="36" height="30" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+        <Static id="sta_content0" taborder="1" text="답변" left="20" top="90" width="36" height="30" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+        <Button id="btn_confirm" taborder="2" text="확인" top="240" height="40" cssclass="btn_mymy" right="20" width="117" onclick="btn_confirm_onclick"/>
+        <Static id="sta_title" taborder="3" left="20" top="50" width="760" height="30" font="18px &quot;Arial&quot;" border="1px solid black"/>
+        <Static id="sta_content" taborder="4" left="20" top="120" width="760" height="100" border="1px solid black" font="18px &quot;Arial&quot;"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*   문의 답변 확인
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_QnA_Answer.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/19
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/19		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+this.fv_qnaNo = "";
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Temp_QnA_Answer_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	//공통함수 불러오기
+	this.gfnFormOnLoad(this);
+	
+	this.dsQnaNo.setColumn(0, "QNA_NO", this.fv_objApp.av_qnaNo);
+	
+	this.transaction("getMyQna",
+					 "SvcUrl::edu/getMyQna.do",
+					 "dsQnaNo=dsQnaNo",
+					 "dsQna=dsQna",
+					 "",
+					 "fn_callback",
+					 false)
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "getQna":
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 팝업 종료
+this.btn_confirm_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.close();
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsQna">
+        <ColumnInfo>
+          <Column id="QNA_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="QNA_TITLE" type="STRING" size="256"/>
+          <Column id="QNA_CONTENT" type="STRING" size="256"/>
+          <Column id="QNA_DATE" type="STRING" size="256"/>
+          <Column id="QNA_STATUS" type="STRING" size="256"/>
+          <Column id="QNA_ANSWER" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+      <Dataset id="dsQnaNo">
+        <ColumnInfo>
+          <Column id="QNA_NO" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+    </Objects>
+    <Bind>
+      <BindItem id="item0" compid="sta_title" propid="text" datasetid="dsQna" columnid="QNA_TITLE"/>
+      <BindItem id="item1" compid="sta_content" propid="text" datasetid="dsQna" columnid="QNA_ANSWER"/>
+    </Bind>
+  </Form>
+</FDL>

@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Frame_myPage" width="1600" height="920" titletext="New Form" onload="Frame_myPage_onload">
+    <Layouts>
+      <Layout height="920" width="1600">
+        <Div id="div_menu" taborder="0" left="0" top="140" width="220" bottom="20">
+          <Layouts>
+            <Layout>
+              <Button id="btn_purchase" taborder="0" text="주문/배송내역" left="0" height="50" right="0" cssclass="btn_menu" onclick="div_menu_btn_purchase_onclick" textAlign="left" top="0"/>
+              <Button id="btn_my" taborder="1" text="내 정보관리" left="0" top="49" height="50" right="0" cssclass="btn_menu" onclick="div_menu_btn_my_onclick" textAlign="left"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="div_contents" taborder="1" left="240" top="140" right="0" height="740"/>
+        <Div id="div_info" taborder="2" left="0" top="0" height="90" right="0" background="#343a3f" text="">
+          <Layouts>
+            <Layout>
+              <Static id="sta_name" taborder="0" left="10" top="20" width="200" height="30" color="white" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" text="관리자님"/>
+              <Static id="sta_name00" taborder="1" left="28" top="sta_name:0" width="200" height="18" color="#a78bfa" font="15px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" text="반가운 사이"/>
+              <Static id="Static00" taborder="2" text="★" left="10" top="50" width="18" height="15" color="#a78bfa"/>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Static id="Static00" taborder="3" text="   커피의 세상에 빠져보세요!" left="0" top="90" height="30" right="0" background="#21272a" color="white"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	마이페이지
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName Frame_myPage.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/17
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/17		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Frame_myPage_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	//공통함수 불러오기
+	this.gfnFormOnLoad(this);
+	
+	// 길이 조정
+	var nHeight = this.getLayoutInfo(this.getCurrentLayoutID(), "height");
+	this.parent.parent.fnMainPageOnLoad(nHeight);
+	
+	this.div_info.form.sta_name.set_text(this.fv_objApp.gdsMember.getColumn(0, "USER_NAME") + "님");
+	this.div_menu.form.btn_purchase.set_cssclass("btn_clicked");
+	this.div_contents.set_url("Temp::Temp_PurchaseC.xfdl");
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 주문/배송내역
+this.div_menu_btn_purchase_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.div_menu.form.btn_purchase.set_cssclass("btn_clicked");
+	this.div_menu.form.btn_my.set_cssclass("btn_menu");
+	this.div_contents.set_url("Temp::Temp_PurchaseC.xfdl");
+};
+//내 정보관리
+this.div_menu_btn_my_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.div_menu.form.btn_my.set_cssclass("btn_clicked");
+	this.div_menu.form.btn_purchase.set_cssclass("btn_menu");
+	this.div_contents.set_url("Temp::Temp_MypageC.xfdl");
+};
+]]></Script>
+    <Objects/>
+  </Form>
+</FDL>

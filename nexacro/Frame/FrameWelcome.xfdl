@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FrameSignUpC" width="1280" height="720" titletext="New Form" onload="FrameSignUp_onload">
+    <Layouts>
+      <Layout height="720" mobileorientation="landscape" width="1280" stepcount="0">
+        <Static id="Static00" taborder="1" text="Static00" left="0" top="0" width="50%" height="50%" background="pink" visible="false"/>
+        <Div id="div_signUp" taborder="0" left="Static00:-450" top="Static00:-350" width="900" height="700" onclick="div_signUp_onclick" background="white">
+          <Layouts>
+            <Layout>
+              <Button id="btn_home" taborder="0" text="메인으로 가기" left="265" top="625" width="180" height="50" onclick="div_signUp_btn_home_onclick" cssclass="btn_goMain"/>
+              <Static id="Static00" taborder="1" text="회원가입" left="402" top="40" width="96" height="64" textAlign="center" font="bold 24px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="Static00_00" taborder="2" text="가입완료" left="402" top="Static00:10" width="96" height="36" textAlign="center" font="bold 16px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" background="pink" borderRadius="10px"/>
+              <Button id="btn_login" taborder="3" text="로그인하기" left="btn_home:10" top="625" width="180" height="50" onclick="div_signUp_btnSave_onclick" cssclass="btn_goLogin"/>
+              <Static id="Static01_00" taborder="5" text="알차고 실속있는 서비스로 찾아뵙겠습니다." left="333" top="580" width="234" bottom="btn_home:31" height="14"/>
+              <Static id="Static01" taborder="4" text="회원가입을 축하드립니다." left="379" top="546" width="141" bottom="Static01_00:5"/>
+              <ImageViewer id="ImageViewer00" taborder="6" left="265" top="Static00_00:13" width="370" bottom="Static01:13" image="url('theme::NEDU/images/환영합니다2.jpg')" stretch="fit" border="0px none"/>
+            </Layout>
+          </Layouts>
+        </Div>
+      </Layout>
+    </Layouts>
+    <Objects>
+      <Dataset id="dsSignUp">
+        <ColumnInfo>
+          <Column id="USER_TYPE" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_PW" type="STRING" size="256"/>
+          <Column id="USER_NAME" type="STRING" size="256"/>
+          <Column id="USER_BIRTH" type="STRING" size="256"/>
+          <Column id="USER_GENDER" type="STRING" size="256"/>
+          <Column id="USER_EMAIL" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_ID" type="STRING" size="256"/>
+          <Column id="USER_EMAIL_DOMAIN" type="STRING" size="256"/>
+          <Column id="USER_PHONE" type="STRING" size="256"/>
+          <Column id="USER_ADDR_MAIN" type="STRING" size="256"/>
+          <Column id="USER_ADDR_DETAIL" type="STRING" size="256"/>
+          <Column id="USER_ADDR_POST" type="STRING" size="256"/>
+          <Column id="USER_BRAND" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="dsCheck">
+        <ColumnInfo>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="USER_EMAIL" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+    <Script type="xscript5.1"><![CDATA[/**
+*	회원가입 완료
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FrameSignUp.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/01/24
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/01/24		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 메인으로 가기
+this.div_signUp_btn_home_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.parent.parent.imageViewer_logo_onclick();
+};
+
+// 로그인 하기
+this.div_signUp_btnSave_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.go("Frame::FrameLogin.xfdl");
+};
+]]></Script>
+    <Bind>
+      <BindItem id="USER_ID" compid="div_signUp.form.edt_sighUp_id" propid="value" datasetid="dsSignUp" columnid="USER_ID"/>
+      <BindItem id="USER_PW" compid="div_signUp.form.edt_signUp_pw" propid="value" datasetid="dsSignUp" columnid="USER_PW"/>
+      <BindItem id="USER_NAME" compid="div_signUp.form.edt_signUp_name" propid="value" datasetid="dsSignUp" columnid="USER_NAME"/>
+      <BindItem id="USER_BIRTH" compid="div_signUp.form.cal_signUp_birth" propid="value" datasetid="dsSignUp" columnid="USER_BIRTH"/>
+      <BindItem id="USER_GENDER" compid="div_signUp.form.rdo_signUp_gender" propid="value" datasetid="dsSignUp" columnid="USER_GENDER"/>
+      <BindItem id="USER_EMAIL_ID" compid="div_signUp.form.edt_signUp_mail" propid="value" datasetid="dsSignUp" columnid="USER_EMAIL_ID"/>
+      <BindItem id="USER_EMAIL_DOMAIN" compid="div_signUp.form.cbo_signUp_mail" propid="value" datasetid="dsSignUp" columnid="USER_EMAIL_DOMAIN"/>
+      <BindItem id="USER_PHONE" compid="div_signUp.form.msk_signUp_phone" propid="value" datasetid="dsSignUp" columnid="USER_PHONE"/>
+      <BindItem id="USER_ADDR_MAIN" compid="div_signUp.form.edt_signUp_address" propid="value" datasetid="dsSignUp" columnid="USER_ADDR_MAIN"/>
+      <BindItem id="USER_ADDR_DETAIL" compid="div_signUp.form.edt_signUp_addressD" propid="value" datasetid="dsSignUp" columnid="USER_ADDR_DETAIL"/>
+      <BindItem id="USER_ADDR_POST" compid="div_signUp.form.edt_signUp_post" propid="value" datasetid="dsSignUp" columnid="USER_ADDR_POST"/>
+    </Bind>
+  </Form>
+</FDL>

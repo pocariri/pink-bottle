@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.edupack.edu.service.mapper.NexaEduMapper">
+
+<select id="getEmpList" resultType="map">
+	SELECT EMPL_ID, FULL_NAME, DEPT_CD, POS_CD, HIRE_DATE, SALARY, MARRIED, GENDER, MEMO
+	FROM tb_emp
+</select>
+
+<select id="getEmpListParam1" parameterType="String" resultType="map">
+	SELECT EMPL_ID, FULL_NAME, DEPT_CD, POS_CD, HIRE_DATE, SALARY, MARRIED, GENDER, MEMO
+	FROM tb_emp
+	<if test='_parameter != null and _parameter != "undefined" and _parameter != ""'>
+		WHERE DEPT_CD = #{sDeptCd}
+	</if>
+</select>
+
+<select id="getEmpListParam2" parameterType="com.edupack.edu.vo.NexaEduVO" resultType="map">
+	SELECT EMPL_ID, FULL_NAME, DEPT_CD, POS_CD, HIRE_DATE, SALARY, MARRIED, GENDER, MEMO
+	FROM tb_emp
+	<where>
+	<if test='deptCd != null and deptCd != "undefined" and deptCd != ""'>
+		AND DEPT_CD = #{deptCd}
+	</if>
+	<if test='fullName != null and fullName != "undefined" and fullName != ""'>
+		AND FULL_NAME LIKE CONCAT('%', #{fullName}, '%')	
+	</if>
+	</where>
+</select>
+
+<select id="getEmpListParamDs" parameterType="map" resultType="map">
+	SELECT EMPL_ID, FULL_NAME, DEPT_CD, POS_CD, HIRE_DATE, SALARY, MARRIED, GENDER, MEMO
+	FROM tb_emp
+	<where>
+	<if test='COL_DEPT != null and COL_DEPT != "undefined" and COL_DEPT != ""'>
+		AND DEPT_CD = #{deptCd}
+	</if>
+	<if test='COL_NAME != null and COL_NAME != "undefined" and COL_NAME != ""'>
+		AND FULL_NAME LIKE CONCAT('%', #{fullName}, '%')	
+	</if>
+	</where>
+</select>
+
+<select id="getDeptList" resultType="map">
+	SELECT DEPT_CD, DEPT_NAME
+	FROM tb_dept
+</select>
+
+<select id="getPosList" resultType="map">
+	SELECT POS_CD, POS_NAME
+	FROM tb_pos
+</select>
+
+<select id="checkId" resultType="int">
+	SELECT COUNT(*)
+	FROM tb_emp
+	WHERE EMPL_ID = #{empId}
+</select>
+
+<insert id="insertEmp" parameterType="map">
+	INSERT INTO tb_emp
+				(EMPL_ID   , FULL_NAME   , DEPT_CD   , POS_CD   , HIRE_DATE   , SALARY   , MARRIED   , GENDER   , MEMO)
+		 VALUES (#{EMPL_ID}, #{FULL_NAME}, #{DEPT_CD}, #{POS_CD}, #{HIRE_DATE}, #{SALARY}, #{MARRIED}, #{GENDER}, #{MEMO})
+</insert>
+
+<update id="updateEmp" parameterType="map">
+	UPDATE tb_emp
+	SET
+		EMPL_ID   = #{EMPL_ID},
+		FULL_NAME = #{FULL_NAME},
+		DEPT_CD   = #{DEPT_CD},
+		POS_CD    = #{POS_CD},
+		HIRE_DATE = #{HIRE_DATE},
+		SALARY    = #{SALARY},
+		MARRIED   = #{MARRIED},
+		GENDER    = #{GENDER},
+		MEMO      = #{MEMO}
+	WHERE EMPL_ID = #{ORG_EMPL_ID}
+</update>
+
+<delete id="deleteEmp" parameterType="map">
+	DELETE FROM tb_emp WHERE EMPL_ID = #{EMPL_ID} 
+</delete>
+
+<insert id="insertMember" parameterType="map">
+	INSERT INTO co_member
+	(         USER_TYPE,    USER_ID,    USER_PW,    USER_NAME,    USER_BIRTH,    USER_GENDER,    USER_EMAIL,    USER_EMAIL_ID,    USER_EMAIL_DOMAIN,    USER_PHONE,    USER_ADDR_MAIN,    USER_ADDR_DETAIL,    USER_ADDR_POST,    USER_BRAND)
+	VALUES (#{USER_TYPE}, #{USER_ID}, #{USER_PW}, #{USER_NAME}, #{USER_BIRTH}, #{USER_GENDER}, #{USER_EMAIL}, #{USER_EMAIL_ID}, #{USER_EMAIL_DOMAIN}, #{USER_PHONE}, #{USER_ADDR_MAIN}, #{USER_ADDR_DETAIL}, #{USER_ADDR_POST}, #{USER_BRAND})
+</insert>
+
+<update id="updateMember" parameterType="map">
+	UPDATE co_member
+	SET
+		USER_TYPE=  		#{USER_TYPE},
+		USER_PW=    		#{USER_PW},
+		USER_NAME=  		#{USER_NAME},
+		USER_BIRTH= 		#{USER_BIRTH},
+		USER_GENDER=		#{USER_GENDER},
+		USER_EMAIL= 		#{USER_EMAIL},
+		USER_EMAIL_ID = 	#{USER_EMAIL_ID},
+		USER_EMAIL_DOMAIN = #{USER_EMAIL_DOMAIN},
+		USER_PHONE=			#{USER_PHONE},
+		USER_ADDR_MAIN=		#{USER_ADDR_MAIN},
+		USER_ADDR_DETAIL=	#{USER_ADDR_DETAIL},
+		USER_ADDR_POST=		#{USER_ADDR_POST},
+		USER_BRAND=			#{USER_BRAND}
+		
+	WHERE USER_ID=#{USER_ID}
+</update>
+
+<delete id="deleteMember" parameterType="map">
+	DELETE FROM co_member WHERE USER_ID = #{USER_ID} 
+</delete>
+
+<select id="selectMember" resultType="map">
+	SELECT USER_TYPE, USER_ID, USER_PW, USER_NAME, USER_BIRTH, USER_GENDER, USER_EMAIL, USER_EMAIL_ID, USER_EMAIL_DOMAIN, USER_PHONE, USER_ADDR_MAIN, USER_ADDR_DETAIL, USER_ADDR_POST, USER_BRAND
+	FROM co_member
+</select>
+
+<select id="check" resultType="int">
+	SELECT COUNT(*)
+	FROM co_member
+	WHERE USER_ID = #{empId}
+</select>
+
+<select id="memberLogin" parameterType="map" resultType="map">
+	SELECT USER_TYPE, USER_ID, USER_PW, USER_NAME, USER_BIRTH, USER_GENDER, USER_EMAIL, USER_EMAIL_ID, USER_EMAIL_DOMAIN, USER_PHONE, USER_ADDR_MAIN, USER_ADDR_DETAIL, USER_ADDR_POST, USER_BRAND
+	FROM co_member
+	<where>
+	<if test='USER_ID != "undefined" and USER_PW != "undefined"'>
+		AND USER_ID = #{USER_ID}
+	</if>
+	<if test='USER_ID != "undefined" and USER_PW != "undefined"'>
+		AND USER_PW = #{USER_PW}	
+	</if>
+	</where>
+</select>
+
+<select id="check_email" resultType="int">
+	SELECT COUNT(*)
+	FROM co_member
+	WHERE USER_EMAIL = #{empEmail}
+</select>
+
+<select id="findId" parameterType="map" resultType="map">
+	SELECT USER_ID
+	FROM co_member
+	<where>
+	<if test='USER_NAME != "undefined" and USER_PHONE != "undefined"'>
+		AND USER_NAME = #{USER_NAME}
+		AND USER_PHONE = #{USER_PHONE}
+	</if>
+	</where>
+</select>
+
+<select id="findPw" parameterType="map" resultType="map">
+	SELECT USER_PW
+	FROM co_member
+	<where>
+	<if test='USER_ID != "undefined" and USER_PHONE != "undefined"'>
+		AND USER_ID = #{USER_ID}
+		AND USER_PHONE = #{USER_PHONE}
+	</if>
+	</where>
+</select>
+
+<select id="getProduct" parameterType="map" resultType="map">
+	select b.* 
+	from
+	( select @rw:=@rw+1 as rownum, 
+					 a.* 
+	  from
+	  ( SELECT *
+	    FROM co_product
+	  )a,
+	    (select @rw:=0) as r 
+    ) b 
+	     where rownum limit #{records} offset #{recordsOffset}
+</select>
+
+<select id="selectPagingProduct" parameterType="map" resultType="map">
+	select count(*) as totalCount
+		  from co_product
+</select>
+
+<select id="getAllProduct" parameterType="map" resultType="map"> 
+	SELECT *
+	FROM co_product
+	WHERE PRODUCT_CATEGORY = #{PRODUCT_CATEGORY};
+</select>
+
+<select id="getBrandProduct" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_product
+	WHERE USER_ID = #{USER_ID};
+</select>
+
+<insert id="insertProduct" parameterType="map">
+	INSERT INTO co_product
+	(         PRODUCT_NAME,    PRODUCT_TITLE,    PRODUCT_DETAIL,    USER_ID ,   PRODUCT_PRICE,    PRODUCT_DISCOUNT,    PRODUCT_FINALPRICE,    PRODUCT_CATEGORY,    PRODUCT_STOCK,    PRODUCT_BRAND)
+	VALUES (#{PRODUCT_NAME}, #{PRODUCT_TITLE}, #{PRODUCT_DETAIL}, #{USER_ID}, #{PRODUCT_PRICE}, #{PRODUCT_DISCOUNT}, #{PRODUCT_FINALPRICE}, #{PRODUCT_CATEGORY}, #{PRODUCT_STOCK}, #{PRODUCT_BRAND})
+</insert>
+
+<update id="updateProduct" parameterType="map">
+	UPDATE co_product
+	SET
+		PRODUCT_NAME=    	 #{PRODUCT_NAME},
+		PRODUCT_TITLE=  	 #{PRODUCT_TITLE},
+		PRODUCT_DETAIL= 	 #{PRODUCT_DETAIL},
+		USER_ID=			 #{USER_ID},
+		PRODUCT_PRICE= 		 #{PRODUCT_PRICE},
+		PRODUCT_DISCOUNT = 	 #{PRODUCT_DISCOUNT},
+		PRODUCT_FINALPRICE = #{PRODUCT_FINALPRICE},
+		PRODUCT_CATEGORY=	 #{PRODUCT_CATEGORY},
+		PRODUCT_STOCK=		 #{PRODUCT_STOCK},
+		PRODUCT_BRAND=	     #{PRODUCT_BRAND}	
+	WHERE PRODUCT_NAME=#{PRODUCT_NAME}
+</update>
+
+<delete id="deleteProduct" parameterType="map">
+	DELETE FROM co_product WHERE PRODUCT_NAME = #{PRODUCT_NAME} 
+</delete>
+
+<select id="getSearchProduct" parameterType="map" resultType="map">
+	SELECT *
+ 	FROM co_product
+	WHERE PRODUCT_NAME LIKE CONCAT('%', #{PRODUCT_SEARCH}, '%');
+</select>
+
+<insert id="insertPurchase" parameterType="map">
+	INSERT INTO co_purchase
+	(         PURCHASE_NO,    PRODUCT_NO,    PRODUCT_NAME,    PRODUCT_FINALPRICE ,   PRODUCT_NUMBER,    PRODUCT_TOTALPRICE,    PRODUCT_CATEGORY,    PRODUCT_BRAND,    USER_ID,    CUSTOMER_NAME,   CUSTOMER_POST,    CUSTOMER_ADDR,    CUSTOMER_ADDRDETAIL,    CUSTOMER_PHONE,    CUSTOMER_MESSAGE,     PURCHASE_COMPLETE,    PURCHASE_END)
+	VALUES (#{PURCHASE_NO}, #{PRODUCT_NO}, #{PRODUCT_NAME}, #{PRODUCT_FINALPRICE}, #{PRODUCT_NUMBER}, #{PRODUCT_TOTALPRICE}, #{PRODUCT_CATEGORY}, #{PRODUCT_BRAND}, #{USER_ID}, #{CUSTOMER_NAME}, #{CUSTOMER_POST}, #{CUSTOMER_ADDR}, #{CUSTOMER_ADDRDETAIL}, #{CUSTOMER_PHONE}, #{CUSTOMER_MESSAGE}, #{PURCHASE_COMPLETE}, #{PURCHASE_END})
+</insert>
+
+<update id="updatePurchase" parameterType="map">
+	UPDATE co_purchase
+	SET
+		PURCHASE_COMPLETE=	#{PURCHASE_COMPLETE},
+		PURCHASE_END=		#{PURCHASE_END}
+		
+	WHERE PURCHASE_NO=#{PURCHASE_NO}
+</update>
+
+<delete id="deletePurchase" parameterType="map">
+	DELETE FROM co_purchase WHERE PURCHASE_NO = #{PURCHASE_NO} 
+</delete>
+
+<select id="getPurchase" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_purchase
+	<where>
+		<if test="PRODUCT_BRAND != null">
+			AND PURCHASE_COMPLETE = 'n'
+			AND PRODUCT_BRAND = #{PRODUCT_BRAND}
+		</if>
+	</where>
+</select>
+
+<update id="updateStock" parameterType="map">
+	UPDATE co_product
+	SET
+		PRODUCT_STOCK=	#{PRODUCT_STOCK}
+	WHERE PRODUCT_NAME=#{PRODUCT_NAME}
+</update>
+
+<select id="getMyPurchase" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_purchase
+	<where>
+		<if test="USER_ID != null">
+			AND PURCHASE_END = 'n'
+			AND USER_ID = #{USER_ID}
+		</if>
+	</where>
+</select>
+
+<select id="getAllPurchase" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_purchase
+	<where>
+		<if test="USER_ID != null">
+			AND PURCHASE_COMPLETE = 'y'
+			AND PURCHASE_END = 'y'
+			AND USER_ID = #{USER_ID}
+		</if>
+	</where>
+</select>
+
+<insert id="insertReview" parameterType="map">
+	INSERT INTO co_review
+	(         PURCHASE_NO,    PRODUCT_NO,    PRODUCT_NAME,    PRODUCT_BRAND,    USER_ID,    REVIEW)
+	VALUES (#{PURCHASE_NO}, #{PRODUCT_NO}, #{PRODUCT_NAME}, #{PRODUCT_BRAND}, #{USER_ID}, #{REVIEW})
+</insert>
+
+<select id="getReview" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_review
+	WHERE PRODUCT_NAME = #{PRODUCT_NAME};
+</select>
+
+<insert id="insertQna" parameterType="map">
+	INSERT INTO co_qna
+	(         QNA_NO,    PRODUCT_NO,    PRODUCT_NAME,    PRODUCT_BRAND,    USER_ID,    QNA_TITLE,    QNA_CONTENT,    QNA_DATE,    QNA_STATUS,    QNA_ANSWER)
+	VALUES (#{QNA_NO}, #{PRODUCT_NO}, #{PRODUCT_NAME}, #{PRODUCT_BRAND}, #{USER_ID}, #{QNA_TITLE}, #{QNA_CONTENT}, #{QNA_DATE}, #{QNA_STATUS}, #{QNA_ANSWER})
+</insert>
+
+<select id="getQna" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_qna
+	WHERE PRODUCT_NAME = #{PRODUCT_NAME};
+</select>
+
+<select id="getBrandQna" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_qna
+	<where>
+		<if test="PRODUCT_BRAND != null">
+			AND QNA_STATUS = 'n'
+			AND PRODUCT_BRAND = #{PRODUCT_BRAND}
+		</if>
+	</where>
+</select>
+
+<update id="updateQnaAnswer" parameterType="map">
+	UPDATE co_qna
+	SET
+		QNA_STATUS=		#{QNA_STATUS},
+		QNA_ANSWER=		#{QNA_ANSWER}
+		
+	WHERE QNA_NO = #{QNA_NO}
+</update>
+
+<select id="getMyQna" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_qna
+	WHERE QNA_NO = #{QNA_NO};
+</select>
+
+<select id="getCustomer" resultType="map">
+	SELECT *
+	FROM co_member
+	WHERE USER_TYPE = 'c';
+</select>
+
+<select id="getSeller" resultType="map">
+	SELECT *
+	FROM co_member
+	WHERE USER_TYPE = 's';
+</select>
+
+<delete id="deleteCustomer" parameterType="map">
+	DELETE FROM co_member WHERE USER_ID = #{USER_ID} 
+</delete>
+
+<delete id="deleteSeller" parameterType="map">
+	DELETE FROM co_member WHERE USER_ID = #{USER_ID} 
+</delete>
+
+<insert id="insertWishlist" parameterType="map">
+	INSERT INTO co_wishlist
+	(         PRODUCT_NO,    PRODUCT_NAME,    PRODUCT_TITLE,    PRODUCT_DETAIL,    USER_ID,    PRODUCT_PRICE,    PRODUCT_DISCOUNT,    PRODUCT_FINALPRICE,    PRODUCT_CATEGORY,    PRODUCT_STOCK,    PRODUCT_BRAND,    PRODUCT_IMAGE,    PRODUCT_DETAILIMAGE,    PRODUCT_NUMBER,    PRODUCT_TOTALPRICE,    CUSTOMER_ID)
+	VALUES (#{PRODUCT_NO}, #{PRODUCT_NAME}, #{PRODUCT_TITLE}, #{PRODUCT_DETAIL}, #{USER_ID}, #{PRODUCT_PRICE}, #{PRODUCT_DISCOUNT}, #{PRODUCT_FINALPRICE}, #{PRODUCT_CATEGORY}, #{PRODUCT_STOCK}, #{PRODUCT_BRAND}, #{PRODUCT_IMAGE}, #{PRODUCT_DETAILIMAGE}, #{PRODUCT_NUMBER}, #{PRODUCT_TOTALPRICE}, #{CUSTOMER_ID})
+</insert>
+
+<select id="getWishlist" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_wishlist
+	<where>
+		<if test="USER_ID != null">
+			AND PRODUCT_NAME = #{PRODUCT_NAME}
+			AND CUSTOMER_ID = #{USER_ID}
+		</if>
+	</where>
+</select>
+
+<select id="getAllwishlist" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_wishlist
+	<where>
+		<if test="USER_ID != null">
+			AND CUSTOMER_ID = #{USER_ID}
+		</if>
+	</where>
+</select>
+
+<delete id="deleteWishlist" parameterType="map">
+	DELETE FROM co_wishlist
+	<where>
+		<if test="USER_ID != null">
+			AND PRODUCT_NAME = #{PRODUCT_NAME}
+			AND CUSTOMER_ID = #{CUSTOMER_ID}
+		</if>
+	</where>
+</delete>
+
+<insert id="insertCart" parameterType="map">
+	INSERT INTO co_cart
+	(         PRODUCT_NO,    PRODUCT_NAME,    PRODUCT_TITLE,    PRODUCT_DETAIL,    USER_ID,    PRODUCT_PRICE,    PRODUCT_DISCOUNT,    PRODUCT_FINALPRICE,    PRODUCT_CATEGORY,    PRODUCT_STOCK,    PRODUCT_BRAND,    PRODUCT_IMAGE,    PRODUCT_DETAILIMAGE,    PRODUCT_NUMBER,    PRODUCT_TOTALPRICE,    CUSTOMER_ID,    CART_CHK)
+	VALUES (#{PRODUCT_NO}, #{PRODUCT_NAME}, #{PRODUCT_TITLE}, #{PRODUCT_DETAIL}, #{USER_ID}, #{PRODUCT_PRICE}, #{PRODUCT_DISCOUNT}, #{PRODUCT_FINALPRICE}, #{PRODUCT_CATEGORY}, #{PRODUCT_STOCK}, #{PRODUCT_BRAND}, #{PRODUCT_IMAGE}, #{PRODUCT_DETAILIMAGE}, #{PRODUCT_NUMBER}, #{PRODUCT_TOTALPRICE}, #{CUSTOMER_ID}, #{CART_CHK})
+</insert>
+
+<select id="getCart" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_cart
+	WHERE CUSTOMER_ID = #{USER_ID};
+</select>
+
+<select id="getCartlist" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_cart
+	<where>
+		<if test="USER_ID != null">
+			AND PRODUCT_NAME = #{PRODUCT_NAME}
+			AND CUSTOMER_ID = #{USER_ID}
+		</if>
+	</where>
+</select>
+
+<delete id="deleteCart" parameterType="map">
+	DELETE FROM co_cart
+	<where>
+		<if test="USER_ID != null">
+			AND PRODUCT_NAME = #{PRODUCT_NAME}
+			AND CUSTOMER_ID = #{CUSTOMER_ID}
+		</if>
+	</where>
+</delete>
+
+<select id="getMoney" resultType="map" parameterType="map">
+	SELECT PRODUCT_CATEGORY, SUM(PRODUCT_TOTALPRICE) AS TOTAL_SALES
+	FROM edupackdb.co_purchase
+	WHERE PRODUCT_BRAND = #{PRODUCT_BRAND}
+	GROUP BY PRODUCT_CATEGORY
+	ORDER BY TOTAL_SALES DESC;
+</select>
+
+<update id="updateCart" parameterType="map">
+	UPDATE co_cart
+	SET
+		CART_CHK=		#{CART_CHK}
+	WHERE CUSTOMER_ID = #{CUSTOMER_ID}
+	  and PRODUCT_NO =  #{PRODUCT_NO}
+</update>
+
+<select id="getFinalCart" resultType="map" parameterType="map">
+	SELECT *
+	FROM co_cart
+	<where>
+		<if test="USER_ID != null">
+			AND CART_CHK = "1"
+			AND CUSTOMER_ID = #{USER_ID}
+		</if>
+	</where>
+</select>
+
+
+<select id="getBrandMoney" resultType="map" parameterType="map">
+	SELECT 
+    	PRODUCT_BRAND, SUM(PRODUCT_TOTALPRICE) AS TOTAL_SALES
+	FROM co_purchase
+	GROUP BY PRODUCT_BRAND
+	ORDER BY TOTAL_SALES DESC;
+</select>
+
+</mapper>

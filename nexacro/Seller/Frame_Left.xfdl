@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Frame_Left" width="240" height="720" titletext="New Form" onclick="Frame_Left_onclick">
+    <Layouts>
+      <Layout height="720" mobileorientation="landscape" width="240">
+        <Grid id="grd_menu" taborder="0" left="10" top="55" width="220" bottom="20" binddataset="gdsMenu" autofittype="col" treeinitstatus="expand,all" treeusecheckbox="false" oncelldblclick="grd_menu_oncelldblclick" formatid="default">
+          <Formats>
+            <Format id="default">
+              <Columns>
+                <Column size="164"/>
+              </Columns>
+              <Rows>
+                <Row size="30"/>
+              </Rows>
+              <Band id="body">
+                <Cell text="bind:MENU_NAME" displaytype="treeitemcontrol" edittype="tree" treelevel="bind:MENU_LEVEL"/>
+              </Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Button id="btn_menu" taborder="1" text="메뉴" top="10" width="105" height="35" left="10" onclick="btn_menu_onclick" cssclass="btn_goMain"/>
+        <Button id="btn_myMenu" taborder="2" text="즐겨찾기" top="10" width="105" height="35" right="10" onclick="btn_myMenu_onclick" cssclass="btn_goMain"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	판매자 메뉴
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Seller
+*	@FileName Frame_Left.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/05
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/05		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 메뉴 버튼
+this.btn_menu_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.grd_menu.set_formatid("default");
+	this.grd_menu.set_binddataset("gdsMenu");
+};
+
+// 즐겨찾기 버튼
+this.btn_myMenu_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.grd_menu.set_formatid("default");
+	this.grd_menu.set_binddataset("gdsmyMenu");
+};
+
+
+// 그리드의 셀 클릭
+this.grd_menu_oncelldblclick = function(obj:nexacro.Grid,e:nexacro.GridClickEventInfo)
+{
+	var objDs = this.grd_menu.getBindDataset();
+	var sMenuId = objDs.getColumn(e.row, "MENU_ID");
+	
+	this.fnOpenForm(sMenuId);
+};
+
+this.fnOpenForm = function(sMenuId)
+{
+	var objDs = this.grd_menu.getBindDataset();
+	var nRow = objDs.findRow("MENU_ID", sMenuId);
+	var sMenuName = objDs.getColumn(nRow, "MENU_NAME");
+	var sFormUrl = objDs.getColumn(nRow, "FORM_URL");
+	
+	if(typeof sFormUrl == "undefined" || sFormUrl == null || sFormUrl == "")
+	{
+		return;
+	}
+	
+	var arrObj = this.fv_objApp.av_frameWork.all;
+	
+	for(var i = 0; i < arrObj.length; i++)
+	{
+		if(arrObj[i].name == sMenuId)
+		{
+			arrObj[i].setFocus();
+			return;
+		}
+	}
+	
+	var objCF = new ChildFrame(sMenuId, 0, 0, null, null, 0, 0);
+	objCF.set_formurl("Seller::Frame_Work.xfdl");
+	objCF.set_openstatus("maximize");
+	objCF.set_showtitlebar(false);
+	objCF.set_resizable(true);
+	
+	var objParam = { MENU_ID : sMenuId, MENU_NAME : sMenuName, FORM_URL : sFormUrl};
+	objCF.param = objParam;
+	
+	this.fv_objApp.av_frameWork.addChild(objCF.name, objCF);
+	objCF.show();
+
+	this.fv_objApp.av_frameMdi.form.fnAddTabpage(objParam);
+	
+	this.fv_objApp.mainframe.VFrameSet00.HFrameSet00.VFrameSet01.set_separatesize("40,*,0");
+}
+
+
+
+
+
+
+
+
+
+
+]]></Script>
+    <Objects/>
+  </Form>
+</FDL>

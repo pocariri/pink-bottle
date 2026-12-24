@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Frame_Top" width="1280" height="50" titletext="New Form" border="0px none, 0px none, 1px solid black">
+    <Layouts>
+      <Layout height="50" mobileorientation="landscape" width="1280">
+        <ImageViewer id="imageViewer_logo" taborder="0" left="15" top="5" width="40" height="40" image="url('theme::NEDU/images/finallogo.png')" imagealign="center middle" onclick="div_main_top_ImageViewerLogo_onclick" stretch="fit" border="0px none"/>
+        <Button id="btn_logout" taborder="1" text="로그아웃" top="5" width="70" height="40" right="5" onclick="btn_logout_onclick" cssclass="btn_category_menu"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	판매자 페이지 상단
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Seller
+*	@FileName Frame_Top.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/07
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/07		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+//공통함수 불러오기
+this.gfnFormOnLoad(this);
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 로그아웃
+this.btn_logout_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.fv_objApp.gdsMember.clearData();
+	//this.fv_objApp.av_frameMain.div_main_category_btn_logout_onclick();
+	this.fv_objApp.mainframe.VFrameSet00.set_separatesize("0, 0, *");
+};
+]]></Script>
+  </Form>
+</FDL>

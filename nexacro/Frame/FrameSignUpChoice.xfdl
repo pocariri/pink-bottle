@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FramdSIgnUpChoice" width="1280" height="720" titletext="New Form" background="">
+    <Layouts>
+      <Layout height="720" width="1280">
+        <Static id="Static00" taborder="1" text="Static00" left="0" top="0" width="50%" height="50%" background="pink" visible="false"/>
+        <Div id="div_signUp" taborder="0" left="Static00:-450" top="Static00:-350" width="900" height="700" onclick="div_signUp_onclick" text="">
+          <Layouts>
+            <Layout>
+              <Button id="btn_sc_seller" taborder="0" text="판매자" left="100" top="150" width="300" height="400" onclick="div_signUp_btn_sc_seller_onclick" font="24px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" cssclass="btn_goMain" border="1px solid black" background="url('theme::NEDU/images/판매자2.jpg') no-repeat center" verticalAlign="bottom" padding="0px 0px 10px 0px"/>
+              <Button id="btn_sc_customer" taborder="1" text="구매자" top="150" width="300" height="400" right="100" font="24px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" cssclass="btn_goMain" border="1px solid black" onclick="div_signUp_btn_sc_customer_onclick" background="url('theme::NEDU/images/구매자2.jpg') no-repeat center" verticalAlign="bottom" padding="0px 0px 10px 0px"/>
+              <Static id="Static00" taborder="2" text="회원가입" left="378" top="20" width="144" height="64" textAlign="center" font="bold 36px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+            </Layout>
+          </Layouts>
+        </Div>
+      </Layout>
+    </Layouts>
+    <Bind>
+      <BindItem id="item0" compid="div_signUp.form.edt_sighUp_id" propid="value" datasetid="dsSignUp" columnid="USER_ID"/>
+      <BindItem id="item1" compid="div_signUp.form.edt_signUp_pw" propid="value" datasetid="dsSignUp" columnid="USER_PW"/>
+      <BindItem id="item2" compid="div_signUp.form.edt_signUp_name" propid="value" datasetid="dsSignUp" columnid="USER_NAME"/>
+      <BindItem id="item3" compid="div_signUp.form.cal_signUp_birth" propid="value" datasetid="dsSignUp" columnid="USER_BIRTH"/>
+      <BindItem id="item4" compid="div_signUp.form.rdo_signUp_gender" propid="value" datasetid="dsSignUp" columnid="USER_GRADE"/>
+      <BindItem id="item5" compid="div_signUp.form.msk_signUp_phone" propid="value" datasetid="dsSignUp" columnid="USER_PHONE"/>
+      <BindItem id="item6" compid="div_signUp.form.edt_signUp_addressD" propid="value" datasetid="dsSignUp" columnid="ADDR_DETAIL"/>
+      <BindItem id="item7" compid="div_signUp.form.edt_signUp_mail" propid="value" datasetid="dsSignUp" columnid="USER_EMAIL_ID"/>
+      <BindItem id="item8" compid="div_signUp.form.cbo_signUp_mail" propid="value" datasetid="dsSignUp" columnid="USER_EMAIL_DOMAIN"/>
+      <BindItem id="item9" compid="div_signUp.form.edt_signUp_post" propid="value" datasetid="dsSignUp" columnid="ADDR_POST"/>
+      <BindItem id="item10" compid="div_signUp.form.edt_signUp_address" propid="value" datasetid="dsSignUp" columnid="ADDR_MAIN"/>
+    </Bind>
+    <Script type="xscript5.1"><![CDATA[/**
+*	회원가입 선택
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FramdSIgnUpChoice.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/03
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/03		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+this.div_signUp_btn_sc_seller_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.go("Frame::FrameSignUpS.xfdl");
+};
+
+
+
+
+
+this.div_signUp_btn_sc_customer_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.go("Frame::FrameSIgnUpCustomer.xfdl");
+	//this.go("Frame::FrameWelcome.xfdl");
+};
+]]></Script>
+  </Form>
+</FDL>

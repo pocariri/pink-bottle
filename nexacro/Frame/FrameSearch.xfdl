@@ -1,0 +1,317 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="FrameSearch" width="1600" height="1430" titletext="New Form" onload="FrameSearch_onload">
+    <Layouts>
+      <Layout height="1430" width="1600" stepcount="0">
+        <Div id="div_search_text" taborder="0" left="0" top="0" height="60" right="0" border="0px none, 0px none, 1px solid black">
+          <Layouts>
+            <Layout>
+              <Static id="sta_search_word" taborder="0" left="10" top="10" width="200" background="white" bottom="10" font="bold 20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+              <Static id="sta_search_text" taborder="1" text="에 대한 검색결과" left="sta_search_word:0" top="10" width="155" bottom="10" font="20px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" height="39"/>
+              <Combo id="cbo_search" taborder="2" text="추천순" top="10" bottom="10" width="100" right="10" onitemchanged="div_search_text_cbo_search_onitemchanged" innerdataset="innerdataset" codecolumn="codecolumn" datacolumn="datacolumn" popuptype="normal" value="1" index="0">
+                <Dataset id="innerdataset">
+                  <ColumnInfo>
+                    <Column id="codecolumn" size="256"/>
+                    <Column id="datacolumn" size="256"/>
+                  </ColumnInfo>
+                  <Rows>
+                    <Row>
+                      <Col id="codecolumn">1</Col>
+                      <Col id="datacolumn">추천순</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">2</Col>
+                      <Col id="datacolumn">낮은 가격순</Col>
+                    </Row>
+                    <Row>
+                      <Col id="codecolumn">3</Col>
+                      <Col id="datacolumn">높은 가격순</Col>
+                    </Row>
+                  </Rows>
+                </Dataset>
+              </Combo>
+            </Layout>
+          </Layouts>
+        </Div>
+        <Div id="div_search_product" taborder="1" left="400" top="60" height="1190" right="0"/>
+        <Static id="Static00" taborder="2" left="400" top="60" height="1240" visible="false" right="0"/>
+        <Div id="divPage" taborder="3" left="0" top="Static00:100" height="30" right="0" url="Cmm::CmmPaging.xfdl"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	검색 결과 화면
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Frame
+*	@FileName FrameSearch.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/01
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/01		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+this.fvRecords=0; 			//목록갯수
+this.fvPage=0;	 			//페이지번호
+this.fvRecordsOffset=0;		//시작rownum
+this.fvTotalCount=0;		//전체데이터갯수
+this.fvPageCount=0; 		//실제표출페이지갯수
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.FrameSearch_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	// 정렬
+	this.fv_objApp.gdsFilter.addColumn("REAL_FINAL_PRICE", "INT");  // 새로운 INT 컬럼 추가
+	
+	for(var i = 0; i < this.fv_objApp.gdsFilter.getRowCount(); i++)
+	{
+		var nPrice = parseInt(this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_FINALPRICE"));
+		this.fv_objApp.gdsFilter.setColumn(i, "REAL_FINAL_PRICE", nPrice);
+	}
+	
+	this.div_search_text.form.sta_search_word.set_text("'" + this.fv_objApp.av_search + "'");
+	this.div_search_text.form.sta_search_word.set_fittocontents("width");
+	this.gfnFormOnLoad(this);
+	var nHeight = this.getLayoutInfo(this.getCurrentLayoutID(), "height");
+	this.parent.parent.fnMainPageOnLoad(nHeight);
+	
+	// 상품 동적 생성
+	this.fn_create_product();
+	
+	// 페이징
+	this.fnPageInit();
+	this.resetScroll();
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+// @description 최초조회시, 전역변수 초기화
+this.fnPageInit = function()
+{
+	var nHeight = this.getLayoutInfo(this.getCurrentLayoutID(), "height");
+	this.parent.parent.fnMainPageOnLoad(nHeight);
+	
+	this.fvTotalCount = this.fv_objApp.gdsFilter.getRowCount();
+	
+	this.fvRecords=15; 								 //목록갯수
+	this.fvPage=0;	 								 //페이지번호
+	this.fvRecordsOffset=0;							 //시작rownum
+	this.fvPageCount = 10;							 //실제표출페이지갯수
+	this.fnPagingSetting();    
+};
+
+// @description 페이징만들기
+this.fnPagingSetting = function()
+{
+	this.fvTotalCount = this.fv_objApp.gdsFilter.getRowCount();
+	
+	this.divPage.form.fnCreatePage("fnPagingCallback",
+									this.fvTotalCount,
+									this.fvRecords,
+									this.fvPage,
+									this.fvPageCount
+	);
+};
+
+this.fnPagingCallback = function(nPage, nRecordsOffset)
+{	
+	this.fvPage = nPage; 				
+	this.fvRecordsOffset = nRecordsOffset;
+	this.fnPagingSetting();
+	this.fn_create_product();
+};
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+//상품 동적 생성
+this.fn_create_product = function()
+{
+	if(this.isValidObject(this.div_search_product))
+	{
+		var objDivMain = this.removeChild("div_search_product"); 
+		objDivMain.destroy(); 
+		objDivMain = null;
+		
+		var objDivMain = new Div();  //내가 만들려고하는 오브젝트, 그리드를 만들고싶으면 new grid(); 콤보도 마찬가지로 표현.. 
+		objDivMain.init("div_search_product", 0, 60, 1600, 1240); // 컴포넌트에 대한 초기값, (아이디, left, top, width, height) 
+		this.addChild("div_search_product", objDivMain); // 생성했는데 화면에다가 붙여주는 것
+		objDivMain.show();  // 화면에보여줄려고 하는 메소드 show 
+	}
+	
+	var startIdx = this.fvRecordOffset;
+	var endIdx = Math.min(startIdx + this.fvRecords, this.fv_objApp.gdsFilter.getRowCount());
+	
+	var xPos = 0;  //left 
+	var yPos = 0;  //top 
+	this.fv_objApp.gdsFilter.set_rowposition(0);
+	
+	var total = this.fv_objApp.gdsFilter.getRowCount();
+	var start = nexacro.toNumber(this.fvRecordsOffset);
+	var end = 0;
+	
+	if(start + 15 <= total)
+	{
+		var end = start + 15;
+	} else {
+		var end = total;
+	}
+	
+	for(var i = start; i < end; i++)
+	{	
+		if (((i)%5) == 0)
+		{
+			if((i % 15) == 0) yPos = 20;
+			else yPos = yPos + 430;
+			
+			xPos = 10;	
+ 		}else {	
+			xPos = xPos + 330;
+		}
+
+		var objDiv = "objDiv" + i;
+		objDiv = new Div();  //내가 만들려고하는 오브젝트, 그리드를 만들고싶으면 new grid(); 콤보도 마찬가지로 표현.. 
+		objDiv.init("div" + i, xPos, yPos, 280, 380); // 컴포넌트에 대한 초기값, (아이디, left, top, width, height) 
+		this.div_search_product.form.addChild("div" + i, objDiv); // 생성했는데 화면에다가 붙여주는 것
+		//objDiv.set_border("1px solid pink");  // 배경색깔 
+		objDiv.show();  // 화면에보여줄려고 하는 메소드 show 
+		
+		var objDivTmp = "div"+i;
+		objDivTmp = this.div_search_product.form.components[objDivTmp];
+		
+		var objImageViewer0 = new ImageViewer();   
+		objImageViewer0.init("ima0", 0, 0, 280, 280); 
+		objDivTmp.form.addChild("ima0", objImageViewer0);
+		
+		// 이미지 불러오기
+		var sImg = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_TITLE");
+		var sImageUrl = "";
+		if(!this.gfnIsNull(sImg)){
+			var serverUrl  = this.gfnGetServerUrl();	
+			var sImageUrl  = serverUrl + "upload_file/Coffee/productImage/image/"	
+			sImageUrl += sImg;	
+		}
+		
+		objImageViewer0.set_image(sImageUrl);
+		objImageViewer0.PRODUCT_NO = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NO"); // 이미지뷰어에 class_no값 넣어주기
+		objImageViewer0.PRODUCT_NAME = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NAME");
+		objImageViewer0.set_stretch("fit");
+		objImageViewer0.set_borderRadius("10px");
+		//objImageViewer0.set_text( this.dsClass.getColumn(i, "class_no"));
+		//objImageViewer0.set_border("1px solid gray");
+		objImageViewer0.show();
+		objDivTmp.form.ima0.addEventHandler("onclick", this.fnProduct, this);
+		
+		var objStatic0 = new Static();
+		var sText = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NAME");
+		objStatic0.init("sta0", 0, 280, 280, 55);
+		objDivTmp.form.addChild("sta0", objStatic0);
+		objStatic0.set_text(sText);
+		objStatic0.set_font("20px Arial");
+		objStatic0.PRODUCT_NO = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NO");
+		objStatic0.PRODUCT_NAME = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NAME");
+		objStatic0.show();
+		objDivTmp.form.sta0.addEventHandler("onclick", this.fnProduct, this);
+		
+		var objStatic1 = new Static();
+		var sPrice = parseInt(this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_FINALPRICE")).toLocaleString();
+		objStatic1.init("sta1", 50, 335, 230, 30);
+		objDivTmp.form.addChild("sta1", objStatic1);
+		objStatic1.set_text(sPrice + "원");
+		objStatic1.set_font("bold 20px Arial");
+		objStatic1.PRODUCT_NO = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NO");
+		objStatic1.PRODUCT_NAME = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NAME");
+		objStatic1.set_textAlign("left");
+		objStatic1.show();
+		objDivTmp.form.sta1.addEventHandler("onclick", this.fnProduct, this);
+		
+		var objStatic2 = new Static();
+		var sDiscount = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_DISCOUNT");
+		if(sDiscount < 10)
+		{
+			sDiscount = "  " + sDiscount;
+		}
+		objStatic2.init("sta2", 0, 335, 50, 30);
+		objDivTmp.form.addChild("sta2", objStatic2);
+		objStatic2.set_text(sDiscount + "%");
+		objStatic2.set_font("bold 24px Arial");
+		objStatic2.set_color("red");
+		objStatic2.PRODUCT_NO = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NO");
+		objStatic2.PRODUCT_NAME = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NAME");
+		objStatic2.set_textAlign("left");
+		objStatic2.show();
+		objDivTmp.form.sta1.addEventHandler("onclick", this.fnProduct, this);
+		
+		var objStatic3 = new Static();
+		var sOriginPrice = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_PRICE");
+		objStatic3.init("sta3", 0, 365, 280, 15);
+		objDivTmp.form.addChild("sta3", objStatic3);
+		objStatic3.set_text(sOriginPrice + "원");
+		objStatic3.set_color("gray");
+		objStatic3.set_textDecoration("line-through");
+		objStatic3.PRODUCT_NO = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NO");
+		objStatic3.PRODUCT_NAME = this.fv_objApp.gdsFilter.getColumn(i, "PRODUCT_NAME");
+		objStatic3.set_textAlign("left");
+		objStatic3.show();
+		objDivTmp.form.sta3.addEventHandler("onclick", this.fnProduct, this);
+	}
+}
+
+// 상품 상세페이지로 넘어가기
+this.fnProduct = function(obj, e)
+{
+	var objParam = {PRODUCT_NAME : obj.PRODUCT_NAME};
+ 	this.parent.objParam = objParam;
+	this.go("Frame::FrameDetail.xfdl");
+}
+
+// 상품 정렬
+this.div_search_text_cbo_search_onitemchanged = function(obj:nexacro.Combo,e:nexacro.ItemChangeEventInfo)
+{
+	var choice = this.div_search_text.form.cbo_search.value;
+	
+	switch(choice)
+	{
+		case "1":
+			this.fn_create_product();
+		case "2":
+			this.fv_objApp.gdsFilter.set_keystring("S:+REAL_FINAL_PRICE");
+			this.fn_create_product();
+			break;
+		case "3":
+			this.fv_objApp.gdsFilter.set_keystring("S:-REAL_FINAL_PRICE");
+			this.fn_create_product();
+			break;
+	}
+};]]></Script>
+    <Objects>
+      <Dataset id="dsSearch">
+        <ColumnInfo>
+          <Column id="records" type="INT" size="256"/>
+          <Column id="page" type="INT" size="256"/>
+          <Column id="recordsOffset" type="INT" size="256"/>
+          <Column id="pageCount" type="INT" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>

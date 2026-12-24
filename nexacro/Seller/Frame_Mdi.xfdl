@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Frame_Mdi" width="1040" height="40" titletext="New Form" onload="Frame_Mdi_onload" cssclass="btn_MDI_Max">
+    <Layouts>
+      <Layout height="40" mobileorientation="landscape" width="1040">
+        <Tab id="tabMdi" taborder="0" tabindex="0" left="90" top="9" width="800" height="31" showextrabutton="true" onextrabuttonclick="tabMdi_onextrabuttonclick" onchanged="tabMdi_onchanged">
+          <Tabpages>
+            <Tabpage id="Tabpage1" text="Tabpage1"/>
+          </Tabpages>
+        </Tab>
+        <Button id="btnCascade" taborder="2" top="10" height="20" right="85" width="20" cssclass="btn_MDI_Min" onclick="fnArrange"/>
+        <Button id="btnMaximize" taborder="1" top="10" height="20" right="btnCascade:5" width="20" cssclass="btn_MDI_Max" onclick="fnArrange"/>
+        <Button id="btnHorizontal" taborder="3" top="10" height="20" right="60" width="20" cssclass="btn_MDI_H" onclick="fnArrange"/>
+        <Button id="btnTilevertical" taborder="4" top="10" height="20" right="35" width="20" cssclass="btn_MDI_V" onclick="fnArrange"/>
+        <Button id="btnCloseAll" taborder="5" top="10" width="20" height="20" right="10" cssclass="btn_MDI_Allx" onclick="fnArrange"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	판매자 페이지 Mdi
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Seller
+*	@FileName Frame_Mdi.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/05
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/05		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Frame_Mdi_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	this.tabMdi.removeTabpage(0);
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+
+// 탭페이지 추가
+this.fnAddTabpage = function(objParam)
+{
+	this.tabMdi.insertTabpage(objParam.MENU_ID, -1,  "", objParam.MENU_NAME);
+}
+
+// 선택한 탭 페이지로 전환
+this.tabMdi_onchanged = function(obj:nexacro.Tab,e:nexacro.TabIndexChangeEventInfo)
+{
+	var sMenuId = obj.tabpages[e.postindex].name;
+	this.fv_objApp.av_frameWork[sMenuId].form.setFocus();
+};
+
+// 탭 닫기
+this.tabMdi_onextrabuttonclick = function(obj:nexacro.Tab,e:nexacro.TabMouseEventInfo)
+{
+	var sMenuId = obj.tabpages[e.index].name;
+	this.fv_objApp.av_frameWork[sMenuId].form.close();
+	this.tabMdi.removeTabpage(e.index);
+};
+
+// 버튼(최대화, 최소화, H, V, 전체 닫기)
+this.fnArrange = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var sType = obj.id.replace("btn","");	// Cascade
+	sType = sType.toLowerCase();	// cascade
+	var objWork = this.fv_objApp.av_frameWork.frames;
+	
+	switch(sType){
+		case "maximize":
+			for(var i=0; i<objWork.length; i++){
+				objWork[i].set_openstatus("maximize");
+				objWork[i].set_showtitlebar(false);
+				objWork[i].set_border("0px none");
+			}
+		
+			break;
+		case "closeall":
+			for(var i= objWork.length-1; i>=0; i--){
+				objWork[i].form.close();
+				this.tabMdi.removeTabpage(i);
+			}
+		
+			break;
+		default:
+			this.fv_objApp.av_frameWork.arrange(sType);
+			for(var i=0; i<objWork.length; i++){
+				objWork[i].set_showtitlebar(true);
+				objWork[i].set_titlebarheight(30);
+				objWork[i].titlebar.closebutton.set_visible(false);
+				objWork[i].set_border("1px solid pink");
+			}
+			
+	}
+};
+
+this.fnTabFocus = function(sId)
+{
+	for(var i = 0; i < this.tabMdi.getTabpageCount(); i++)
+	{
+		if(this.tabMdi.tabpages[i].name == sId)
+		{
+			this.tabMdi.set_tabindex(i);
+			return;
+		}
+	}
+}
+
+// 메인 버튼
+this.btn_main_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	this.fv_objApp.mainframe.VFrameSet00.set_separatesize("0, 0, *");
+};
+]]></Script>
+  </Form>
+</FDL>

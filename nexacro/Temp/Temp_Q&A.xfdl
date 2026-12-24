@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Temp_Review" width="800" height="300" titletext=" 문의작성" onload="Temp_Review_onload">
+    <Layouts>
+      <Layout height="300" mobileorientation="landscape" width="800">
+        <TextArea id="textArea" taborder="0" left="20" top="120" width="760" height="100" maxlength="50" font="18px/20px &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+        <Button id="btn_save" taborder="1" text="저장" top="240" height="40" cssclass="btn_mymy" right="20" width="117" onclick="btn_save_onclick"/>
+        <Static id="Static00" taborder="2" text="50자 이내로 입력하세요" top="170" width="132" height="40" right="25" verticalAlign="bottom"/>
+        <Static id="sta_title" taborder="3" text="제목" left="20" top="20" width="36" height="30" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+        <Edit id="edt_title" taborder="4" left="20" top="50" width="760" height="30" font="18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;" maxlength="30"/>
+        <Static id="sta_content" taborder="5" text="내용" left="20" top="90" width="36" height="30" font="bold 18px/normal &quot;Verdana&quot;,&quot;Malgun Gothic&quot;"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[/**
+*	리뷰작성
+*	@MenuPath C:\EduPack\workspace\edupack_egov\src\main\Coffee\Temp
+*	@FileName Temp_Review.xfdl
+*	@Creator 서승혁
+*	@CreateDate 2025/02/18
+*	@Desction 해당 폼 정보 설명
+******************소스 수정 이력**********************************************
+*	date		Modifier	Description
+********************************************************************************
+*	2025/02/18		서승혁		최초 생성
+*	
+*
+*/
+/**************************************************************************
+* include 영역
+**************************************************************************/
+
+/**************************************************************************
+* FORM 변수 선언 영역 (fv)
+**************************************************************************/
+this.fv_objApp = nexacro.getApplication();
+/**************************************************************************
+* FORM EVENT 영역(onload, onbeforeclose)
+**************************************************************************/
+this.Temp_Review_onload = function(obj:nexacro.Form,e:nexacro.LoadEventInfo)
+{
+	//공통함수 불러오기
+	this.gfnFormOnLoad(this);
+// 	this.dsReview.setColumn(0, "PURCHASE_NO", this.fv_objApp.av_purchaseNO);
+// 	this.dsReview.setColumn(0, "PRODUCT_NO", this.fv_objApp.av_productNo);
+// 	this.dsReview.setColumn(0, "PRODUCT_NAME", this.fv_objApp.av_productName);
+// 	this.dsReview.setColumn(0, "PRODUCT_BRAND", this.fv_objApp.av_brand);
+// 	this.dsReview.setColumn(0, "USER_ID", this.fv_objApp.av_id);
+};
+/**************************************************************************
+* CRUD 및 TRANSACTION 서비스 호출 처리
+**************************************************************************/
+
+/**************************************************************************
+* CALLBACK 콜백 처리부분(Transaction, Popup)
+**************************************************************************/
+this.fn_callback = function(id, nCode, sMsg)
+{
+	if(nCode <0) {
+		this.alert("error" + sMsg);
+		return;
+	} else {
+		switch(id)
+		{
+			case "saveQna":
+				this.gfnAlert("msg.save");
+				this.close();
+				break;
+		}
+		
+	}
+}
+/**************************************************************************
+* 사용자 FUNCTION 영역
+**************************************************************************/
+// 주문번호 랜덤 생성
+this.fnCreateUUID = function()
+{
+	var dt = new Date().getTime();
+	var uuid = 'xxxxxxxx'.replace(/[xy]/g, function(c)
+	{
+		var r = (dt + Math.random()*16)%16|0;
+		dt = Math.floor(dt/16);
+		return (c=='x'?r:(r%0x3|0x8)).toString(16);
+	});
+	return uuid;
+}
+/**************************************************************************
+* 각 COMPONENT 별 EVENT 영역
+**************************************************************************/
+// 저장
+this.btn_save_onclick = function(obj:nexacro.Button,e:nexacro.ClickEventInfo)
+{
+	var today = new Date();
+	var year = today.getFullYear();
+	var month = today.getMonth() + 1;
+	var day = today.getDate();
+	var formattedDate = year + "/" + (month < 10 ? "0" + month : month) + "/" + (day < 10 ? "0" + day : day);
+	
+	this.dsQna.setColumn(0, "QNA_NO", this.fnCreateUUID());
+	this.dsQna.setColumn(0, "PRODUCT_NO", this.fv_objApp.av_productNo);
+	this.dsQna.setColumn(0, "PRODUCT_NAME", this.fv_objApp.av_productName);
+	this.dsQna.setColumn(0, "PRODUCT_BRAND", this.fv_objApp.av_brand);
+	this.dsQna.setColumn(0, "USER_ID", this.fv_objApp.gdsMember.getColumn(0, "USER_ID"));
+	this.dsQna.setColumn(0, "QNA_TITLE", this.edt_title.value);
+	this.dsQna.setColumn(0, "QNA_CONTENT", this.textArea.value);
+	this.dsQna.setColumn(0, "QNA_DATE", formattedDate);
+	this.dsQna.setColumn(0, "QNA_STATUS", 'n');
+	
+	var strSvcUrl = "edu/saveQna.do"
+	var inData = "dsQna=dsQna"
+	var outData = ""
+	var strArg = ""
+
+	this.gfnTransaction("saveQna", strSvcUrl, inData, outData, strArg, "fn_callback", false);
+};
+]]></Script>
+    <Objects>
+      <Dataset id="dsQna">
+        <ColumnInfo>
+          <Column id="QNA_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NO" type="STRING" size="256"/>
+          <Column id="PRODUCT_NAME" type="STRING" size="256"/>
+          <Column id="PRODUCT_BRAND" type="STRING" size="256"/>
+          <Column id="USER_ID" type="STRING" size="256"/>
+          <Column id="QNA_TITLE" type="STRING" size="256"/>
+          <Column id="QNA_CONTENT" type="STRING" size="256"/>
+          <Column id="QNA_DATE" type="STRING" size="256"/>
+          <Column id="QNA_STATUS" type="STRING" size="256"/>
+          <Column id="QNA_ANSWER" type="STRING" size="256"/>
+        </ColumnInfo>
+        <Rows>
+          <Row/>
+        </Rows>
+      </Dataset>
+    </Objects>
+  </Form>
+</FDL>
